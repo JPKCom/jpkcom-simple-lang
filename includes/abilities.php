@@ -231,6 +231,39 @@ if ( ! function_exists( function: 'jpkcom_simplelang_ability_json_object' ) ) {
 }
 
 
+if ( ! function_exists( function: 'jpkcom_simplelang_ability_capability_name' ) ) {
+
+	/**
+	 * Capability required to run an ability, after the filter.
+	 *
+	 * The one place the capability filter is read: the permission check uses it
+	 * on every call, and from WordPress 7.2 on it is also declared as the
+	 * ability's `required_capabilities`
+	 * (jpkcom_simplelang_ability_required_capabilities()).
+	 *
+	 * @since 1.3.4
+	 *
+	 * @param string $ability Ability name.
+	 * @return string Capability name.
+	 */
+	function jpkcom_simplelang_ability_capability_name( string $ability ): string {
+
+		/**
+		 * Filter the capability required to run a JPKCom Simple Lang ability.
+		 *
+		 * @since 1.3.0
+		 *
+		 * @param string $capability Capability name.
+		 * @param string $ability    Ability name.
+		 */
+		$capability = apply_filters( 'jpkcom_simplelang_ability_capability', 'edit_posts', $ability );
+
+		return is_string( value: $capability ) ? $capability : 'edit_posts';
+
+	}
+
+}
+
 if ( ! function_exists( function: 'jpkcom_simplelang_ability_capability' ) ) {
 
 	/**
@@ -248,17 +281,41 @@ if ( ! function_exists( function: 'jpkcom_simplelang_ability_capability' ) ) {
 	 */
 	function jpkcom_simplelang_ability_capability( string $ability ): bool {
 
-		/**
-		 * Filter the capability required to run a JPKCom Simple Lang ability.
-		 *
-		 * @since 1.3.0
-		 *
-		 * @param string $capability Capability name.
-		 * @param string $ability    Ability name.
-		 */
-		$capability = apply_filters( 'jpkcom_simplelang_ability_capability', 'edit_posts', $ability );
+		return current_user_can( jpkcom_simplelang_ability_capability_name( $ability ) );
 
-		return current_user_can( is_string( value: $capability ) ? $capability : 'edit_posts' );
+	}
+
+}
+
+if ( ! function_exists( function: 'jpkcom_simplelang_ability_required_capabilities' ) ) {
+
+	/**
+	 * Capabilities the ability declares as `required_capabilities` (WordPress 7.2).
+	 *
+	 * From 7.2 on core checks each of them with current_user_can() before the
+	 * permission callback, and its REST list reports them, so a client can ask for
+	 * only the abilities the current user may run (`has_required_capabilities`).
+	 * The value is the capability the permission callback checks
+	 * (jpkcom_simplelang_ability_capability_name()), read once at registration;
+	 * the permission callback stays and both must pass. Empty before 7.2,
+	 * where WP_Ability knows no such property and reports it through
+	 * _doing_it_wrong(), and for a blank capability, which core would refuse
+	 * together with the whole registration.
+	 *
+	 * @since 1.3.4
+	 *
+	 * @param string $ability Ability name.
+	 * @return list<string> Capabilities, or an empty list.
+	 */
+	function jpkcom_simplelang_ability_required_capabilities( string $ability ): array {
+
+		if ( ! class_exists( 'WP_Ability', false ) || ! method_exists( 'WP_Ability', 'get_required_capabilities' ) ) {
+			return [];
+		}
+
+		$capability = jpkcom_simplelang_ability_capability_name( $ability );
+
+		return '' === trim( $capability ) ? [] : [ $capability ];
 
 	}
 
@@ -1200,6 +1257,10 @@ if ( ! function_exists( function: 'jpkcom_simplelang_register_abilities' ) ) {
 		}
 
 		foreach ( jpkcom_simplelang_get_ability_definitions() as $name => $args ) {
+			$required = jpkcom_simplelang_ability_required_capabilities( $name );
+			if ( [] !== $required ) {
+				$args['required_capabilities'] = $required;
+			}
 
 			if ( wp_register_ability( $name, $args ) === null ) {
 

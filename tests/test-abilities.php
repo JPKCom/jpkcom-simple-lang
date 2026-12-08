@@ -216,7 +216,8 @@ foreach ( [ 'list_languages', 'check_sets' ] as $slug ) {
 
 chk(
 	'the default capability is edit_posts, not read',
-	str_contains( (string) body_of( $src, 'function jpkcom_simplelang_ability_capability(' ), "'edit_posts'" ),
+	str_contains( (string) body_of( $src, 'function jpkcom_simplelang_ability_capability_name(' ), "'edit_posts'" )
+		&& str_contains( (string) body_of( $src, 'function jpkcom_simplelang_ability_capability(' ), 'jpkcom_simplelang_ability_capability_name(' ),
 	'This reports an editorial and SEO condition and names unpublished and dangling posts while doing so. That is not visitor-facing content.'
 );
 
