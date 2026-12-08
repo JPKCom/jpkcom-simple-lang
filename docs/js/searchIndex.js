@@ -51,10 +51,20 @@ Search.appendIndex(
             "summary": "Wrap\u0020an\u0020empty\u0020map\u0020so\u0020it\u0020encodes\u0020as\u0020\u007B\u007D\u0020rather\u0020than\u0020\u005B\u005D.",
             "url": "namespaces/default.html#function_jpkcom_simplelang_ability_json_object"
         },                {
+            "fqsen": "\\jpkcom_simplelang_ability_capability_name\u0028\u0029",
+            "name": "jpkcom_simplelang_ability_capability_name",
+            "summary": "Capability\u0020required\u0020to\u0020run\u0020an\u0020ability,\u0020after\u0020the\u0020filter.",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_ability_capability_name"
+        },                {
             "fqsen": "\\jpkcom_simplelang_ability_capability\u0028\u0029",
             "name": "jpkcom_simplelang_ability_capability",
             "summary": "Check\u0020the\u0020capability\u0020required\u0020to\u0020run\u0020an\u0020ability.",
             "url": "namespaces/default.html#function_jpkcom_simplelang_ability_capability"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_ability_required_capabilities\u0028\u0029",
+            "name": "jpkcom_simplelang_ability_required_capabilities",
+            "summary": "Capabilities\u0020the\u0020ability\u0020declares\u0020as\u0020\u0060required_capabilities\u0060\u0020\u0028WordPress\u00207.2\u0029.",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_ability_required_capabilities"
         },                {
             "fqsen": "\\jpkcom_simplelang_ability_meta\u0028\u0029",
             "name": "jpkcom_simplelang_ability_meta",
