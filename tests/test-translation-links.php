@@ -603,6 +603,11 @@ site( [ 1 => [ 'de_DE', [ 2, 3 ] ], 2 => [ 'fr_FR', [ 1, 3 ], 'trash' ], 3 => [ 
 save( 4, [ 1 ] );
 check( 'a page changes over although a foreign post in the trash links to it', links(), [ 1 => [ 2, 4, 5 ], 2 => [ 1, 3 ], 3 => [ 2 ], 4 => [ 1, 5 ], 5 => [ 1, 4 ] ] );
 
+// The same, and in the new set nobody else has the language of the old version.
+site( [ 1 => [ 'it_IT', [ 2, 5 ] ], 2 => [ 'en_US', [ 1, 5 ] ], 3 => [ 'it_IT', [ 5 ], 'private' ], 5 => [ 'es_ES', [ 1, 2, 3 ] ], 6 => [ 'en_US' ] ], [ 3 ] );
+save( 6, [ 5 ] );
+check( 'it counts again when the page changes over to a set without its language', links(), [ 1 => [ 2 ], 2 => [ 1 ], 3 => [ 5, 6 ], 5 => [ 3, 6 ], 6 => [ 3, 5 ] ] );
+
 // A private page does not push the live version of its language out.
 site( [ 1 => [ 'fr_FR', [ 2, 3 ], 'private' ], 2 => [ 'de_DE', [ 1, 3 ] ], 3 => [ 'fr_FR', [ 1, 2 ] ] ] );
 $before = links();

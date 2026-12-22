@@ -685,7 +685,12 @@ function jpkcom_simplelang_resolve_translation_set( int $post_id, array $selecte
 		$old    = jpkcom_simplelang_get_translation_set( $id, $left );
 		$behind = array_values( array_diff( $old, [ $id ], $set, $aside ) );
 		$held   = array_filter( $foreign( $behind ), static fn( int $member ): bool => in_array( $id, jpkcom_simplelang_get_linked_ids( $member ), true ) );
-		$held   = array_diff( $held, $idle( $held, array_merge( $taken, [ $locale( $id ) ] ) ), jpkcom_simplelang_get_replaced( $old ) );
+		$held   = array_diff( $held, $idle( $held, array_merge( $taken, [ $locale( $id ) ] ) ) );
+
+		// A replaced post comes along, so it must not meet foreign posts here.
+		if ( $foreign( $set ) === [] ) {
+			$held = array_diff( $held, jpkcom_simplelang_get_replaced( $old ) );
+		}
 
 		if ( ! $can_edit( $id ) || $held !== [] ) {
 			$refused[ $id ] = $reason === 'language' ? 'set' : $reason;
@@ -694,12 +699,13 @@ function jpkcom_simplelang_resolve_translation_set( int $post_id, array $selecte
 
 		$give_way( $idle( $set, [ $locale( $id ) ] ), true );
 
-		// These could not be taken out of the old set, and hold no language in the new one.
+		// These cannot be taken off the post. In the new set they stand aside when their
+		// language is taken, and are treated like any other linked post below when not.
 		$stay = array_filter( $foreign( $behind ), static fn( int $member ): bool => in_array( $id, jpkcom_simplelang_get_linked_ids( $member ), true ) );
 
-		$aside        = array_merge( $aside, array_values( $stay ) );
 		$set[]        = $id;
 		$taken[]      = $locale( $id );
+		$aside        = array_merge( $aside, array_values( $idle( $stay, $taken ) ) );
 		$moved[ $id ] = array_values( array_diff( $behind, $stay ) );
 	}
 
