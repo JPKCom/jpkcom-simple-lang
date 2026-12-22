@@ -80,6 +80,22 @@ if ( ! function_exists( function: 'get_post_types' ) ) {
     }
 }
 
+if ( ! function_exists( function: '_prime_post_caches' ) ) {
+    function _prime_post_caches( array $ids, bool $terms = true, bool $meta = true ): void {}
+}
+
+if ( ! function_exists( function: 'get_post_type' ) ) {
+    function get_post_type( mixed $post = null ): string {
+        return 'post';
+    }
+}
+
+if ( ! function_exists( function: 'is_post_type_viewable' ) ) {
+    function is_post_type_viewable( string $post_type ): bool {
+        return true;
+    }
+}
+
 if ( ! function_exists( function: 'sanitize_key' ) ) {
     function sanitize_key( string $key ): string {
         return strtolower( (string) preg_replace( '/[^a-z0-9_\-]/i', '', $key ) );

@@ -152,7 +152,8 @@ function jpkcom_simplelang_validate_translations( int $post_id, array $translati
 /**
  * Get translation posts efficiently
  *
- * Fetches multiple posts in a single query to avoid N+1 query problems.
+ * Fetches multiple posts in a single query to avoid N+1 query problems. Returns
+ * published posts of viewable types, and never a post that was not asked for.
  *
  * @since 1.1.0
  *
@@ -160,21 +161,49 @@ function jpkcom_simplelang_validate_translations( int $post_id, array $translati
  * @return WP_Post[] Array of post objects.
  */
 function jpkcom_simplelang_get_translation_posts( array $post_ids ): array {
+	$post_ids = array_values( array_unique( array_filter( array_map( 'intval', $post_ids ) ) ) );
+
 	if ( empty( $post_ids ) ) {
 		return [];
 	}
 
+	/*
+	 * The post types of the given posts, not 'any': 'any' leaves out every type
+	 * registered with exclude_from_search, although such a type can be enabled
+	 * in the settings and its posts can be linked.
+	 */
+	_prime_post_caches( $post_ids, false, false );
+
+	$post_types = array_filter( array_unique( array_map( 'get_post_type', $post_ids ) ) );
+	$post_types = array_values( array_filter( $post_types, 'is_post_type_viewable' ) );
+
+	if ( empty( $post_types ) ) {
+		return [];
+	}
+
+	/*
+	 * ignore_sticky_posts: a query with only post__in counts as is_home on the
+	 * front end, so WordPress would put every sticky post in front of the result.
+	 */
 	$query = new WP_Query(
 		[
-			'post__in'       => $post_ids,
-			'post_type'      => 'any',
-			'post_status'    => 'publish',
-			'posts_per_page' => -1,
-			'orderby'        => 'post__in',
+			'post__in'            => $post_ids,
+			'post_type'           => $post_types,
+			'post_status'         => 'publish',
+			'posts_per_page'      => -1,
+			'orderby'             => 'post__in',
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
 		]
 	);
 
-	return $query->posts;
+	// Whatever a filter adds to the query: only the requested posts may come back.
+	return array_values(
+		array_filter(
+			$query->posts,
+			static fn( mixed $post ): bool => $post instanceof WP_Post && in_array( (int) $post->ID, $post_ids, true )
+		)
+	);
 }
 
 /**
