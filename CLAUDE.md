@@ -210,12 +210,22 @@ Result after sync:
 
 1. **An explicit removal wins.** The post leaves the set for all members; the others stay linked.
 2. **One post per language** (compared on the raw locale, so `de_DE` and `de_DE_formal` may coexist). The saved post counts first: if its language changed to one another member has, that member leaves. A newly selected post whose language is taken is refused; the existing link stays.
-3. **A selected post brings its whole set.** If the two sets share a language, only the selected post changes over and the rest of its old set stays together. Before 1.4.0 the selected post's links were overwritten, which left its old partners with one-way links.
-4. **One-way links** (left behind by older versions, or by imports) are completed if the languages allow it and left alone otherwise. An unchanged save therefore never takes a post out of an intact set.
+3. **Only offered statuses hold a language** (`jpkcom_simplelang_holds_language()`: publish, draft, pending, future). A private or trashed member never blocks a new post; see "Replaced posts" below.
+4. **A selected post brings its whole set.** If the two sets share a language, only the selected post changes over and the rest of its old set stays together. Before 1.4.0 the selected post's links were overwritten, which left its old partners with one-way links.
+5. **One-way links** (left behind by older versions, or by imports) are completed if the languages allow it and left alone otherwise. An unchanged save therefore never takes a post out of an intact set.
 
-**Rights.** Links of a post the user may not edit are only added to. A post leaves a set only if the user may edit it and every remaining member that links to it (`jpkcom_simplelang_get_removable()`); the same holds for the partners a selected post would leave behind. Refusing every link to a foreign post would have broken the normal case of an author translating somebody else's article. A post may join one foreign set, but it does not connect two of them: otherwise a contributor's draft that links to two published posts would make these name each other as translations. The check is repeated in the place where links are deleted, because the set grows after `jpkcom_simplelang_get_removable()` has looked at it.
+**Rights.** Links of a post the user may not edit are only added to. A post leaves a set only if the user may edit it and every remaining member that links to it (`jpkcom_simplelang_get_removable()`); the same holds for the partners a selected post would leave behind. Refusing every link to a foreign post would have broken the normal case of an author translating somebody else's article. A post may join one foreign set, but it does not connect two of them: otherwise a contributor's draft that links to two published posts would make these name each other as translations. The exception is a link that already exists between a foreign post of one side and a foreign post of the other: these are no strangers, and without it an author could not complete a set that 1.3.4 broke. The check is repeated in the place where links are deleted, because the set grows after `jpkcom_simplelang_get_removable()` has looked at it.
 
-**What counts as removed.** The block editor renders the meta box once and submits the same form on every save. "Linked but not submitted" is therefore not a removal: the set may have grown in the meantime. The form carries the links it was rendered with (`..._linked`), the script records deselected options (`..._removed`), and only those are removals. A linked post that was not offered keeps its link. After a save the script replaces the box with the stored state.
+**Replaced posts.** A private or trashed member gives way to a newly selected post of its language. It leaves the set if the user may take it out. Otherwise it *stands aside*: not a single link of it changes, but nobody is linked to it any more, and it keeps no other member from leaving. There is no extra meta for this. The state is read from the links (`jpkcom_simplelang_get_replaced()`): two members of one language **without a link between them** are the old and the new post. If both hold the language again, because the old one was restored, **the replacement wins**, which is the one the other members linked to later. So the order of the meta rows carries meaning; `jpkcom_simplelang_sync_translations()` corrects it where needed. Decided this way because a page that comes back must not silently change the annotation of live pages; removing the replacement from the set brings the old post back in.
+
+- The emitter applies the same rule (`jpkcom_simplelang_drop_replaced_versions()`), so all pages agree: the replaced page prints nothing, the others name the replacement. A partner that names another post for this page's language is left out as well. Costs one query, and only when a partner links to a post this page does not link to. Two posts of one language that *are* linked (a language changed later) still follow "first one wins".
+- An unchanged save never takes a replaced post out. Saving the replaced post itself can only remove its own links.
+- The set walk ends at a post that holds no language or was replaced. Its old links may lead into the set its partner has left, and the two sets would be merged.
+- Locked options are not part of `..._linked`: a browser does not submit a disabled option, and several removals that are refused one by one may be allowed together.
+
+**Refused posts.** The resolver returns a reason per refused post (`language`, `foreign`, `set`), the save handler keeps them for five minutes in a transient per post and user, and the box shows one sentence per reason. The transient is **not** deleted when shown: in the block editor the browser follows the redirect of the meta box request and renders the whole edit screen unseen before the script asks for the box. The next save replaces or deletes it.
+
+**What counts as removed.** The block editor renders the meta box once and submits the same form on every save. "Linked but not submitted" is therefore not a removal: the set may have grown in the meantime. The form carries the removable links it was rendered with (`..._linked`), the script records deselected options (`..._removed`), and only those are removals. A linked post that was not offered keeps its link. After a save the script replaces the box with the stored state.
 
 **The hreflang query** (`jpkcom_simplelang_get_translation_posts()`) needs `ignore_sticky_posts`: a query with only `post__in` counts as `is_home` on the front end, and WordPress then puts every sticky post in front of the result. Measured before 1.4.0: one sticky post took over the default language and `x-default` on every linked page. It passes the types of the requested posts instead of `any`, which leaves out types with `exclude_from_search`.
 
@@ -252,7 +262,7 @@ Tags are generated for all posts in the translation set:
 **Performance:**
 - Meta box: two WP_Query runs for IDs plus one joined query per 1,000 listed posts
 - Save: one query per set member for posts linking to it, writes only for links that change
-- Frontend: 2 queries (get meta, get posts in single query)
+- Frontend: 2 queries (get meta, get posts in single query), one more for a set with a replaced post or one-way links
 - WordPress object cache handles meta caching automatically
 
 **UI/UX:**
@@ -326,6 +336,9 @@ An unpublished member alone does not put a set in the report. A draft translatio
 state of work in progress, and a report that flags every unfinished translation stops being read —
 the same cost as a guard with false positives. It stays in `issues` when the set qualifies on
 something else, because it explains a tag count below the member count.
+
+Missing links to a replaced post (see "Replaced posts") are not reported as `one_way_link`; they are
+intended. If the replaced post is published again, the `tag_collision` of the set names it.
 
 ### Verified against the markup, not against intent
 
@@ -547,8 +560,9 @@ $url = JPKCOM_SIMPLELANG_PLUGIN_URL . 'assets/css/styles.css';
   - Returns filtered array of valid translation post IDs
   - Not used by the plugin itself since 1.4.0 (the sync applies the rule); kept as public API
 
-- `jpkcom_simplelang_sync_translations( int $post_id, array $new_translations, ?array $removed = null, ?callable $can_edit = null ): void`
+- `jpkcom_simplelang_sync_translations( int $post_id, array $new_translations, ?array $removed = null, ?callable $can_edit = null ): array`
   - Sync translation links bidirectionally across all posts in set
+  - Returns the refused posts with the reason (since 1.4.0)
   - With two arguments: every current link missing from `$new_translations` is a removal, no restriction by rights
   - Creates complete translation set where all posts link to all others
   - Uses static flag to prevent infinite loops
@@ -720,7 +734,7 @@ php tests/test-language.php            # exit 0 = green
 php tests/test-translation-links.php
 ```
 
-`tests/test-translation-links.php` runs against a small in-memory WordPress and works on behaviour: it renders the meta box, submits what a browser would submit for it, fires the registered `save_post` callback and compares the stored links of all posts. Covers the hreflang query (sticky posts, types excluded from search), merging, removing and healing sets, foreign posts, linked posts in other statuses, repeated saves of one form and the search mode. 52 cases, 37 of them red against 1.3.4. The script itself was tested with Chromium in the block editor and the classic editor, with and without JavaScript.
+`tests/test-translation-links.php` runs against a small in-memory WordPress and works on behaviour: it renders the meta box, submits what a browser would submit for it, fires the registered `save_post` callback and compares the stored links of all posts. Covers the hreflang query (sticky posts, types excluded from search), merging, removing and healing sets, foreign posts, linked posts in other statuses, replaced and restored posts, the messages for refused posts, repeated saves of one form and the search mode. 162 cases, 101 of them red against 1.3.4. The rules were also run against random sets, rights and statuses: no link of a foreign post is lost, an unchanged save changes nothing, no refusal is silent, and after restoring every post the hreflang tags of all pages confirm each other. The script itself was tested with Chromium in the block editor and the classic editor, with and without JavaScript.
 
 What the suites cannot cover is `switch_to_locale()` itself — whether a pack is installed, and the fact that it also returns `false` for a no-op switch. That needs a real instance; see the note in the Frontend Language section.
 

@@ -100,10 +100,11 @@ Simple Lang includes a powerful translation linking system that helps search eng
 
 #### Rules for Translation Sets
 
-- A set holds **one post per language**. A post whose language is already taken is not added; remove the old one first.
+- A set holds **one post per language**. A post whose language is already taken is not added; remove the old one first. The meta box says after saving which post was not linked, and why.
+- **Replacing a post:** a post that is private or in the trash does not hold its language. Select the new post, and the old one leaves the set. If you may not edit the old post, its links stay as they are, but it no longer counts. Should it be published again, the new post keeps its place: the other pages name the new post, and the old one gets no hreflang tags. To bring the old post back, remove the new one from the set.
 - Selecting a post that already belongs to a set adds **the whole set**. If the two sets have a language in common, only the selected post changes over and the rest of its old set stays linked.
 - Removing a post takes it out of the set for all members.
-- **Posts you may not edit** can be linked, but such a link cannot be removed or replaced by you, and nothing can leave a set that one of these posts links to. These links are greyed out in the meta box. Your post can join one set of such posts, but it does not connect two of them with each other; only somebody who may edit one of the two sides can do that.
+- **Posts you may not edit** can be linked, but such a link cannot be removed or replaced by you, and nothing can leave a set that one of these posts links to. These links are greyed out in the meta box. Your post can join one set of such posts, but it does not connect two of them with each other; only somebody who may edit one of the two sides can do that. Sets that already have a link between them can be completed by anyone.
 - Linked posts stay in the list and stay linked when they become private or are moved to the trash. Only published posts appear in the hreflang tags.
 - On sites with more than 1,000 posts of a type the meta box lists the newest posts and has a search field for the others.
 
@@ -533,12 +534,14 @@ DELETE FROM wp_postmeta WHERE meta_key = '_jpkcom_simplelang_language';
 * Fixed: a sticky post replaced the page in the site's default language (or added a language of its own) in the hreflang tags and `x-default` of every page with translation links. If you use sticky posts together with translation links, clear your page cache after the update
 * Fixed: linking a post to one member of an existing translation set broke that set. The whole set is now joined, with one post per language. Sets that earlier versions left incomplete are completed the next time one of their posts is saved; the `jpkcom-simple-lang/check-translation-sets` ability lists them
 * Security: saving an own post could change or delete the translation links of posts the user is not allowed to edit, for example a contributor's draft those of a published page. Links to such posts can now only be added, never removed or replaced
-* Fixed: a linked post that was private or in the trash was missing from the "Translation Links" meta box, and the next save removed the link. Linked posts are now always listed; the title of a private post is shown only to users who may read it
+* Fixed: a linked post that was private or in the trash was missing from the "Translation Links" meta box, and the next save removed the link. Linked posts are now always listed; the title of a private post is shown only to users who may read it. Such a post does not hold its language: a newly selected post takes its place
+* Added: the "Translation Links" meta box says after saving which selected posts were not linked, and why (the language is taken, or the link would change sets of posts you may not edit)
+* Changed: when a linked post names another post for the language of the current page, and not the current page itself, it is left out of the hreflang tags of that page. Search engines ignore such one-sided links anyway. This happens in sets that earlier versions broke, and to a replaced post that is published again
 * Fixed: the "Translation Links" meta box loaded every post with its full content. With 20,000 posts the edit screen ran out of memory (256 MB); it now needs 8 MB. Above 1,000 posts of a type the box lists the newest posts and offers a search by title (filter `jpkcom_simplelang_translation_list_limit`)
 * Fixed: no hreflang tags for post types that are excluded from the search, although they were enabled in the settings
 * Fixed: in the block editor the meta box now shows the stored links after saving, instead of the selection before it
 * Changed: attachments are no longer offered in the settings. The meta boxes were shown there but could never save anything
-* Changed: `jpkcom_simplelang_sync_translations()` merges sets and accepts two new optional parameters; `jpkcom_simplelang_group_posts_by_language()` returns posts that carry only ID, title, status and type
+* Changed: `jpkcom_simplelang_sync_translations()` merges sets, accepts two new optional parameters and returns the posts it refused; `jpkcom_simplelang_group_posts_by_language()` returns posts that carry only ID, title, status and type
 * Added: German translations for the messages of the update check
 
 ### 1.3.4
