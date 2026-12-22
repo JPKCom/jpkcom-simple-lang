@@ -473,6 +473,19 @@ $before = links();
 save( 1 );
 check( 'nor when the language changes to a taken one', links(), $before );
 
+// One foreign set may gain a post, two foreign sets are not connected through it.
+site( [ 6 => [ 'de_DE', [] ], 7 => [ 'fr_FR', [] ], 9 => [ 'it_IT', [], 'draft' ] ], [ 6, 7 ] );
+save( 9, [ 6, 7 ] );
+check( 'an own post does not connect two foreign posts', links(), [ 6 => [ 9 ], 7 => [], 9 => [ 6 ] ] );
+site( [ 6 => [ 'de_DE', [] ], 7 => [ 'fr_FR', [] ], 9 => [ 'it_IT', [], 'draft' ] ], [ 6 ] );
+save( 9, [ 6, 7 ] );
+check( 'with the right to edit one of them it does', links(), [ 6 => [ 7, 9 ], 7 => [ 6, 9 ], 9 => [ 6, 7 ] ] );
+
+// 2 leaves in the same save in which 3 would join, and 3 may not be edited.
+site( [ 1 => [ 'de_DE', [ 2 ] ], 2 => [ 'en_US', [ 1 ] ], 3 => [ 'fr_FR', [ 2 ] ] ], [ 3 ] );
+save( 1, [ 3 ], [ 2 ] );
+check( 'a foreign post that joins keeps its link to a post that leaves', in_array( 2, links()[3], true ), true );
+
 /* --- what may be submitted -------------------------------------------------- */
 
 site( [ 1 => [ 'de_DE' ], 2 => [ 'en_US', [], 'private' ], 3 => [ 'fr_FR', [], 'publish', 'attachment' ], 4 => [ 'it_IT', [], 'trash' ] ] );

@@ -407,6 +407,8 @@ function jpkcom_simplelang_get_removable( int $post_id, array $leaving, callable
  * 3. A newly selected post brings its whole set along. If the two sets share a
  *    language, only the selected post changes over and the rest of its old set
  *    stays together - provided the user may edit the posts that lose a link.
+ *    A user who may not edit any of them can add a post to one foreign set, but not
+ *    connect two foreign sets through it.
  * 4. Links in one direction, which versions before 1.4.0 left behind, are
  *    completed when the languages allow it, and left alone otherwise.
  *
@@ -443,10 +445,28 @@ function jpkcom_simplelang_resolve_translation_set( int $post_id, array $selecte
 	$moved = [];
 	$taken = array_map( 'jpkcom_simplelang_get_effective_locale', $set );
 
+	// Members other than the saved post that the user may not edit.
+	$foreign = static fn( array $ids ): array => array_filter( $ids, static fn( int $id ): bool => $id !== $post_id && ! $can_edit( $id ) );
+
 	// Adds a whole other set when none of its languages is taken.
-	$merge = static function ( array $other ) use ( &$set, &$taken ): bool {
+	$merge = static function ( array $other ) use ( &$set, &$taken, $left, $foreign ): bool {
 		$other   = array_diff( $other, $set );
 		$locales = array_map( 'jpkcom_simplelang_get_effective_locale', $other );
+		$theirs  = $foreign( $other );
+
+		// An own post may join one foreign set, but not connect two of them: their
+		// pages would name each other as translations.
+		if ( $theirs !== [] && $foreign( $set ) !== [] ) {
+			return false;
+		}
+
+		// $left was checked against the set before it grew. A post that links to one
+		// of them and may not be edited would lose that link.
+		foreach ( $theirs as $member ) {
+			if ( array_intersect( $left, jpkcom_simplelang_get_linked_ids( $member ) ) !== [] ) {
+				return false;
+			}
+		}
 
 		if ( count( $locales ) !== count( array_unique( $locales ) ) || array_intersect( $locales, $taken ) !== [] ) {
 			return false;
@@ -544,9 +564,13 @@ function jpkcom_simplelang_sync_translations( int $post_id, array $new_translati
 
 		$result = jpkcom_simplelang_resolve_translation_set( $post_id, $new_translations, array_map( 'intval', $removed ), $can_edit );
 
-		$unlink = static function ( int $a, int $b ): void {
-			delete_post_meta( $a, '_jpkcom_simplelang_translations', $b );
-			delete_post_meta( $b, '_jpkcom_simplelang_translations', $a );
+		// The resolver only names links the user may remove. Checked again where they are deleted.
+		$unlink = static function ( int $a, int $b ) use ( $post_id, $can_edit ): void {
+			foreach ( [ [ $a, $b ], [ $b, $a ] ] as [ $from, $to ] ) {
+				if ( $from === $post_id || $can_edit( $from ) ) {
+					delete_post_meta( $from, '_jpkcom_simplelang_translations', $to );
+				}
+			}
 		};
 
 		foreach ( $result['left'] as $left_id ) {

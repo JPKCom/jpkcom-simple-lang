@@ -103,7 +103,7 @@ Simple Lang includes a powerful translation linking system that helps search eng
 - A set holds **one post per language**. A post whose language is already taken is not added; remove the old one first.
 - Selecting a post that already belongs to a set adds **the whole set**. If the two sets have a language in common, only the selected post changes over and the rest of its old set stays linked.
 - Removing a post takes it out of the set for all members.
-- **Posts you may not edit** can be linked, but such a link cannot be removed or replaced by you, and nothing can leave a set that one of these posts links to. These links are greyed out in the meta box.
+- **Posts you may not edit** can be linked, but such a link cannot be removed or replaced by you, and nothing can leave a set that one of these posts links to. These links are greyed out in the meta box. Your post can join one set of such posts, but it does not connect two of them with each other; only somebody who may edit one of the two sides can do that.
 - Linked posts stay in the list and stay linked when they become private or are moved to the trash. Only published posts appear in the hreflang tags.
 - On sites with more than 1,000 posts of a type the meta box lists the newest posts and has a search field for the others.
 
