@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T11:19:09+00:00\n"
+"POT-Creation-Date: 2026-12-22T11:28:36+00:00\n"
 "Project-Id-Version: JPKCom Simple Lang 1.3.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jpkcom-simple-lang\n"
 "X-Domain: jpkcom-simple-lang\n"
@@ -324,73 +324,73 @@ msgstr ""
 msgid "Default (Site Language)"
 msgstr ""
 
-#: includes/hreflang-translations.php:855
+#: includes/hreflang-translations.php:861
 msgid "Translation Links"
 msgstr ""
 
 #. translators: %s: one or more post titles.
-#: includes/hreflang-translations.php:1007
+#: includes/hreflang-translations.php:1013
 #, php-format
 msgid "Not linked, because the language is already taken: %s"
 msgstr ""
 
 #. translators: %s: one or more post titles.
-#: includes/hreflang-translations.php:1009
+#: includes/hreflang-translations.php:1015
 #, php-format
 msgid "Not linked, because this would connect two sets of posts you may not edit: %s"
 msgstr ""
 
 #. translators: %s: one or more post titles.
-#: includes/hreflang-translations.php:1011
+#: includes/hreflang-translations.php:1017
 #, php-format
 msgid "Not linked, because this would take apart a set of posts you may not edit: %s"
 msgstr ""
 
 #. translators: %d: post ID.
-#: includes/hreflang-translations.php:1045
+#: includes/hreflang-translations.php:1051
 #, php-format
 msgid "Post %d, not visible to you"
 msgstr ""
 
-#: includes/hreflang-translations.php:1123
+#: includes/hreflang-translations.php:1129
 msgid "No other posts available for translation linking."
 msgstr ""
 
-#: includes/hreflang-translations.php:1130
+#: includes/hreflang-translations.php:1136
 msgid "Select translations:"
 msgstr ""
 
-#: includes/hreflang-translations.php:1135
-#: includes/hreflang-translations.php:1136
+#: includes/hreflang-translations.php:1141
+#: includes/hreflang-translations.php:1142
 msgid "Search posts by title"
 msgstr ""
 
-#: includes/hreflang-translations.php:1138
+#: includes/hreflang-translations.php:1144
 msgid "The list shows the newest posts. Use the search to find others."
 msgstr ""
 
-#: includes/hreflang-translations.php:1138
+#: includes/hreflang-translations.php:1144
 msgid "No posts found."
 msgstr ""
 
-#: includes/hreflang-translations.php:1138
+#: includes/hreflang-translations.php:1144
 msgid "The search failed. Please reload the page and try again."
 msgstr ""
 
-#: includes/hreflang-translations.php:1158
+#: includes/hreflang-translations.php:1164
 msgid "Hold Ctrl (Cmd on Mac) to select multiple translations. Posts are grouped by language. Only published translations will appear in hreflang tags."
 msgstr ""
 
-#: includes/hreflang-translations.php:1165
+#: includes/hreflang-translations.php:1171
 msgid "Linked posts form a set with one post per language. Selecting a post adds its whole set, unless a language is taken; then only the selected post is added."
 msgstr ""
 
-#: includes/hreflang-translations.php:1169
+#: includes/hreflang-translations.php:1175
 msgid "Greyed out links can only be removed by someone who may edit all linked posts."
 msgstr ""
 
 #. translators: %d: number of linked translations.
-#: includes/hreflang-translations.php:1180
+#: includes/hreflang-translations.php:1186
 #, php-format
 msgid "%d translation linked"
 msgid_plural "%d translations linked"
