@@ -53,7 +53,7 @@ Provides a settings page under **Settings → Simple Lang** for controlling whic
 - Default value: `['post', 'page']`
 
 **Behavior:**
-- Lists all public post types with checkboxes
+- Lists all public post types except `attachment` with checkboxes (`jpkcom_simplelang_get_available_post_types()`). WordPress fires no `save_post` for attachments, so both meta boxes were shown there and never saved; a stored `attachment` setting is ignored by the meta boxes
 - Posts and Pages are enabled by default
 - Unchecking a post type hides the meta box and disables frontend language override
 
@@ -151,25 +151,27 @@ Handles bidirectional translation linking between posts and automatic hreflang m
 **Security:**
 - Nonce verification: `jpkcom_simplelang_translations_nonce`
 - Capability check: Uses post type's `edit_post` capability
-- Post ID sanitization: `absint()` on all post IDs
+- Post ID sanitization: `absint()` on all post IDs; a new link is accepted only to an existing post of an enabled type in an offered status
+- Per target: links of a post the user may not edit are only ever added (see "Rights" below)
 - Autosave check: Skips on `DOING_AUTOSAVE`
 
 **Hooks Used:**
 
 1. **`add_meta_boxes` (priority 10)** - Registers "Translation Links" meta box
    - Renders multi-select dropdown grouped by language using `<optgroup>`
-   - Shows all posts of same post type (except current)
-   - Displays post status (draft, pending, etc.) for unpublished posts
-   - Post selection is grouped alphabetically by language
+   - Lists all posts of the same post type (except current), up to a limit; see "Size of the meta box"
+   - Lists every linked post whatever its status, labelled with the status; without `read_post` only a neutral label
+   - Loads `assets/translation-links.js`
 
 2. **`save_post` (priority 10, 2 params)** - Handles translation link saving
-   - Validates selected translation IDs (no duplicates, no same-language posts)
-   - Calls `jpkcom_simplelang_sync_translations()` to create complete translation set
-   - Uses static flag to prevent infinite loops during bidirectional sync
+   - `jpkcom_simplelang_read_translation_form()` turns the form into selected and explicitly removed posts
+   - Calls `jpkcom_simplelang_sync_translations()` with the user's edit rights as `$can_edit`
 
 3. **`wp_head` (priority 1)** - Outputs hreflang tags in HTML `<head>`
    - Only on singular pages with enabled post types
    - Requires at least one translation link to output tags
+
+4. **`wp_ajax_jpkcom_simplelang_translation_box`** - Answers the meta box script: options for a search term, or the current content of the box
 
 #### hreflang values are BCP 47, not bare language subtags
 
@@ -204,14 +206,20 @@ Result after sync:
 - Post 3: [1, 2]  (automatically updated)
 ```
 
-**Algorithm:**
-1. Get current post's old translations
-2. Calculate removed translations
-3. Update current post with new translations
-4. Build complete translation set (current + new translations)
-5. Update ALL posts in set to link to ALL others (except themselves)
-6. Remove links from posts that were removed from set
-7. Static flag prevents infinite loops during updates
+`jpkcom_simplelang_resolve_translation_set()` decides (reads only), `jpkcom_simplelang_sync_translations()` writes. A **set** is what is connected through *mutual* links. Rules, in this order (since 1.4.0):
+
+1. **An explicit removal wins.** The post leaves the set for all members; the others stay linked.
+2. **One post per language** (compared on the raw locale, so `de_DE` and `de_DE_formal` may coexist). The saved post counts first: if its language changed to one another member has, that member leaves. A newly selected post whose language is taken is refused; the existing link stays.
+3. **A selected post brings its whole set.** If the two sets share a language, only the selected post changes over and the rest of its old set stays together. Before 1.4.0 the selected post's links were overwritten, which left its old partners with one-way links.
+4. **One-way links** (left behind by older versions, or by imports) are completed if the languages allow it and left alone otherwise. An unchanged save therefore never takes a post out of an intact set.
+
+**Rights.** Links of a post the user may not edit are only added to. A post leaves a set only if the user may edit it and every remaining member that links to it (`jpkcom_simplelang_get_removable()`); the same holds for the partners a selected post would leave behind. Refusing every link to a foreign post would have broken the normal case of an author translating somebody else's article. Two published posts can thus become alternates of each other through a contributor's draft that links to both, if they are not in conflicting sets.
+
+**What counts as removed.** The block editor renders the meta box once and submits the same form on every save. "Linked but not submitted" is therefore not a removal: the set may have grown in the meantime. The form carries the links it was rendered with (`..._linked`), the script records deselected options (`..._removed`), and only those are removals. A linked post that was not offered keeps its link. After a save the script replaces the box with the stored state.
+
+**The hreflang query** (`jpkcom_simplelang_get_translation_posts()`) needs `ignore_sticky_posts`: a query with only `post__in` counts as `is_home` on the front end, and WordPress then puts every sticky post in front of the result. Measured before 1.4.0: one sticky post took over the default language and `x-default` on every linked page. It passes the types of the requested posts instead of `any`, which leaves out types with `exclude_from_search`.
+
+**Size of the meta box.** WP_Query returns IDs only; title, status and language come from one joined query. Not the meta API: with its cache it loads all meta of all posts, without it it costs a query per post. Above `jpkcom_simplelang_translation_list_limit` (1,000) the box lists the newest 100 posts plus the linked ones and offers a search over admin-ajax. Without JavaScript only the listed posts can be selected; saving keeps the rest. Measured on WordPress 7.2 with 20,000 posts of 5,000 characters: 1.3.4 dies at 256 MB, 1.4.0 renders the edit screen with a peak of 8 MB; the full list (raised limit) costs 16 MB and 878 KB of HTML.
 
 **Hreflang Output:**
 
@@ -228,22 +236,22 @@ Tags are generated for all posts in the translation set:
 - Only published posts appear in tags
 - Deduplicated post IDs
 - Sorted by language code for deterministic output
-- Uses `jpkcom_simplelang_get_language_code()` from frontend-language.php
+- Uses `jpkcom_simplelang_get_bcp47()` from frontend-language.php
 - Single query for all posts (prevents N+1 problem)
 - HTML comments for debugging
 
 **Edge Cases Handled:**
 
-1. **Orphaned links:** WordPress auto-deletes meta on post deletion
+1. **Orphaned links:** WordPress deletes the meta of a deleted post, but not the links other posts hold to it; those are ignored everywhere and removed on the next save of a set member
 2. **Draft posts:** Only published posts in hreflang output
-3. **Duplicate languages:** Validation prevents multiple posts in same language
+3. **Duplicate languages:** A set takes one post per language; a duplicate the user has no right to remove stays and is reported by the ability
 4. **Circular references:** Not a problem - all posts show all versions
 5. **Default language detection:** Uses `jpkcom_simplelang_get_site_default_locale()` instead of `get_locale()` to avoid issues with `switch_to_locale()`
 6. **Type casting:** All post IDs cast to integers for proper array comparisons
 
 **Performance:**
-- Meta box: Single WP_Query for all posts
-- Save: 2-3 queries (delete old meta, add new meta, update related posts)
+- Meta box: two WP_Query runs for IDs plus one joined query per 1,000 listed posts
+- Save: one query per set member for posts linking to it, writes only for links that change
 - Frontend: 2 queries (get meta, get posts in single query)
 - WordPress object cache handles meta caching automatically
 
@@ -532,20 +540,22 @@ $url = JPKCOM_SIMPLELANG_PLUGIN_URL . 'assets/css/styles.css';
 
 - `jpkcom_simplelang_group_posts_by_language( array $query_args ): array`
   - Group posts by their language for meta box display
-  - Returns associative array: `$locale => $posts[]`
+  - Returns associative array: `$locale => $posts[]`; the posts carry ID, title, status and type only (since 1.4.0)
 
 - `jpkcom_simplelang_validate_translations( int $post_id, array $translation_ids ): array`
   - Validate translation links to prevent duplicate languages
   - Returns filtered array of valid translation post IDs
+  - Not used by the plugin itself since 1.4.0 (the sync applies the rule); kept as public API
 
-- `jpkcom_simplelang_sync_translations( int $post_id, array $new_translations ): void`
+- `jpkcom_simplelang_sync_translations( int $post_id, array $new_translations, ?array $removed = null, ?callable $can_edit = null ): void`
   - Sync translation links bidirectionally across all posts in set
+  - With two arguments: every current link missing from `$new_translations` is a removal, no restriction by rights
   - Creates complete translation set where all posts link to all others
   - Uses static flag to prevent infinite loops
 
 - `jpkcom_simplelang_get_translation_posts( array $post_ids ): array`
   - Fetch multiple posts in single query (prevents N+1)
-  - Only returns published posts
+  - Only returns published posts of viewable types, never one that was not requested
 
 - `jpkcom_simplelang_output_hreflang_tags( int $post_id, array $translation_ids ): void`
   - Generate and output hreflang link tags in HTML head
@@ -599,6 +609,10 @@ $url = JPKCOM_SIMPLELANG_PLUGIN_URL . 'assets/css/styles.css';
       return $paths;
   }, 10, 2 );
   ```
+
+**`jpkcom_simplelang_translation_list_limit`** (since 1.4.0)
+- Number of posts the "Translation Links" meta box lists before it switches to the search field
+- Parameters: `$limit` (int, default 1000), `$post_type` (string)
 
 **`locale`** (WordPress core filter)
 - The plugin uses this filter to override the locale
@@ -702,10 +716,13 @@ This plugin and WPML both hook the locale, and they are conceptually alternative
 `tests/test-language.php` runs standalone — no WordPress. It stubs the functions the modules touch, requires the four includes, and calls their functions directly; the hreflang assertions capture output from the real emitter, so they read the markup a visitor would get. 36 cases across locale validation, BCP 47 conversion, hreflang and `x-default`, the `language_attributes` filter and the settings sanitiser. 13 of them fail against 1.2.8.
 
 ```bash
-php tests/test-language.php   # exit 0 = green
+php tests/test-language.php            # exit 0 = green
+php tests/test-translation-links.php
 ```
 
-What the suite cannot cover is `switch_to_locale()` itself — whether a pack is installed, and the fact that it also returns `false` for a no-op switch. That needs a real instance; see the note in the Frontend Language section.
+`tests/test-translation-links.php` runs against a small in-memory WordPress and works on behaviour: it renders the meta box, submits what a browser would submit for it, fires the registered `save_post` callback and compares the stored links of all posts. Covers the hreflang query (sticky posts, types excluded from search), merging, removing and healing sets, foreign posts, linked posts in other statuses, repeated saves of one form and the search mode. 52 cases, 37 of them red against 1.3.4. The script itself was tested with Chromium in the block editor and the classic editor, with and without JavaScript.
+
+What the suites cannot cover is `switch_to_locale()` itself — whether a pack is installed, and the fact that it also returns `false` for a no-op switch. That needs a real instance; see the note in the Frontend Language section.
 
 ## Performance Considerations
 

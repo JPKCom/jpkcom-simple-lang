@@ -98,6 +98,15 @@ Simple Lang includes a powerful translation linking system that helps search eng
 4. **Complete Translation Sets**: If you link Post 1 (DE) to Post 2 (EN) and Post 3 (FR), all three posts are automatically linked together
 5. **Automatic Hreflang Generation**: Linked posts automatically get `<link rel="alternate" hreflang="XX">` tags in the HTML `<head>`
 
+#### Rules for Translation Sets
+
+- A set holds **one post per language**. A post whose language is already taken is not added; remove the old one first.
+- Selecting a post that already belongs to a set adds **the whole set**. If the two sets have a language in common, only the selected post changes over and the rest of its old set stays linked.
+- Removing a post takes it out of the set for all members.
+- **Posts you may not edit** can be linked, but such a link cannot be removed or replaced by you, and nothing can leave a set that one of these posts links to. These links are greyed out in the meta box.
+- Linked posts stay in the list and stay linked when they become private or are moved to the trash. Only published posts appear in the hreflang tags.
+- On sites with more than 1,000 posts of a type the meta box lists the newest posts and has a search field for the others.
+
 #### Example Scenario
 
 You have three versions of the same page:
@@ -244,6 +253,20 @@ add_filter( 'jpkcom_simplelang_file_paths', function( $paths, $filename ) {
 }, 10, 2 );
 ```
 
+#### Change when the "Translation Links" meta box switches to a search field
+```php
+/**
+ * Number of posts the meta box lists at once (default: 1000). Above it, the box
+ * lists the newest posts and offers a search by title.
+ *
+ * @param int    $limit     Number of posts
+ * @param string $post_type Post type being edited
+ */
+add_filter( 'jpkcom_simplelang_translation_list_limit', function( $limit, $post_type ) {
+    return $post_type === 'product' ? 200 : $limit;
+}, 10, 2 );
+```
+
 
 ## FAQ
 
@@ -322,7 +345,7 @@ Simple Lang automatically generates hreflang tags when you link posts together u
 
 ### Can I restrict which post types have language selection?
 
-Yes! Go to **Settings → Simple Lang** and check/uncheck the post types you want. By default, Posts and Pages have language selection enabled. Custom post types can be enabled individually.
+Yes! Go to **Settings → Simple Lang** and check/uncheck the post types you want. By default, Posts and Pages have language selection enabled. Custom post types can be enabled individually. Media attachments are not offered, because WordPress never saves the meta boxes on their edit screen.
 
 ### How do I install additional WordPress languages?
 
@@ -505,6 +528,18 @@ DELETE FROM wp_postmeta WHERE meta_key = '_jpkcom_simplelang_language';
 
 
 ## Changelog
+
+### 1.4.0 (unreleased)
+* Fixed: a sticky post replaced the page in the site's default language (or added a language of its own) in the hreflang tags and `x-default` of every page with translation links. If you use sticky posts together with translation links, clear your page cache after the update
+* Fixed: linking a post to one member of an existing translation set broke that set. The whole set is now joined, with one post per language. Sets that earlier versions left incomplete are completed the next time one of their posts is saved; the `jpkcom-simple-lang/check-translation-sets` ability lists them
+* Security: saving an own post could change or delete the translation links of posts the user is not allowed to edit, for example a contributor's draft those of a published page. Links to such posts can now only be added, never removed or replaced
+* Fixed: a linked post that was private or in the trash was missing from the "Translation Links" meta box, and the next save removed the link. Linked posts are now always listed; the title of a private post is shown only to users who may read it
+* Fixed: the "Translation Links" meta box loaded every post with its full content. With 20,000 posts the edit screen ran out of memory (256 MB); it now needs 8 MB. Above 1,000 posts of a type the box lists the newest posts and offers a search by title (filter `jpkcom_simplelang_translation_list_limit`)
+* Fixed: no hreflang tags for post types that are excluded from the search, although they were enabled in the settings
+* Fixed: in the block editor the meta box now shows the stored links after saving, instead of the selection before it
+* Changed: attachments are no longer offered in the settings. The meta boxes were shown there but could never save anything
+* Changed: `jpkcom_simplelang_sync_translations()` merges sets and accepts two new optional parameters; `jpkcom_simplelang_group_posts_by_language()` returns posts that carry only ID, title, status and type
+* Added: German translations for the messages of the update check
 
 ### 1.3.4
 * Added: on WordPress 7.2 the abilities declare the capability they need (`edit_posts`, or what the `jpkcom_simplelang_ability_capability` filter returns) as `required_capabilities`. WordPress checks it before the permission check of each ability, which stays as it is, and the abilities list over REST with `has_required_capabilities=true` shows each user only the abilities they may run. Nothing changes on WordPress 7.0 and 7.1
