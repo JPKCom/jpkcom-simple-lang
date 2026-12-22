@@ -717,6 +717,15 @@ status( 3, 'private' );
 $GLOBALS['unread'] = [ 3 ];
 check( 'without the title of a post that has become private', refused( 1 ), 'Not linked, because the language is already taken: Post 3, not visible to you, Title 4' );
 
+// The language of an own post is changed to that of a linked foreign post, which has to stay.
+site( [ 1 => [ 'de_DE', [ 2, 3 ] ], 2 => [ 'en_US', [ 1, 3 ] ], 3 => [ 'fr_FR', [ 1, 2 ] ] ], [ 2, 3 ] );
+check( 'three languages: nothing to report', refused( 1 ), '' );
+$GLOBALS['meta'][1]['_jpkcom_simplelang_language'] = [ 'fr_FR' ];
+save( 1 );
+check( 'a linked foreign post of the same language is named', refused( 1 ), 'Linked, but in the same language as this post: Title 3' );
+check( '  also in its own box', refused( 3 ), 'Linked, but in the same language as this post: Title 1' );
+check( '  and not in the box of the third post', refused( 2 ), '' );
+
 /* --- foreign posts that are linked already ---------------------------------------------- */
 
 // Broken by 1.3.4 when 3 was linked to 1 only.

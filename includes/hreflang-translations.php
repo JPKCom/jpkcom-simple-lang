@@ -1038,6 +1038,44 @@ function jpkcom_simplelang_render_refused_translations( int $post_id, array $lin
 }
 
 /**
+ * Say which linked posts have the same language as the post itself
+ *
+ * This happens when the language of a post is changed to one that a linked post
+ * of somebody else has: that post cannot be taken out of the set, and the other
+ * pages keep naming it for the language.
+ *
+ * @since 1.4.0
+ *
+ * @param int   $post_id Post being edited.
+ * @param int[] $linked  Linked posts.
+ * @return void
+ */
+function jpkcom_simplelang_render_same_language( int $post_id, array $linked ): void {
+	if ( ! jpkcom_simplelang_holds_language( $post_id ) ) {
+		return;
+	}
+
+	$locale = jpkcom_simplelang_get_effective_locale( $post_id );
+	$titles = [];
+
+	foreach ( $linked as $id ) {
+		$linked_post = get_post( $id );
+
+		if ( $linked_post instanceof WP_Post && jpkcom_simplelang_holds_language( $id ) && jpkcom_simplelang_get_effective_locale( $id ) === $locale ) {
+			$titles[] = jpkcom_simplelang_get_translation_label( $linked_post );
+		}
+	}
+
+	if ( $titles !== [] ) {
+		printf(
+			'<div class="notice notice-warning inline" role="alert"><p>%s</p></div>',
+			/* translators: %s: one or more post titles. */
+			esc_html( sprintf( __( 'Linked, but in the same language as this post: %s', 'jpkcom-simple-lang' ), implode( ', ', $titles ) ) )
+		);
+	}
+}
+
+/**
  * Get the label of a post in the translation links meta box
  *
  * @since 1.4.0
@@ -1112,6 +1150,7 @@ function jpkcom_simplelang_render_translation_fields( WP_Post $post ): void {
 	);
 
 	jpkcom_simplelang_render_refused_translations( $post->ID, $linked );
+	jpkcom_simplelang_render_same_language( $post->ID, $linked );
 
 	/*
 	 * What the form was rendered with. The save handler treats only a post that
