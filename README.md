@@ -543,6 +543,9 @@ DELETE FROM wp_postmeta WHERE meta_key = '_jpkcom_simplelang_language';
 * Changed: attachments are no longer offered in the settings. The meta boxes were shown there but could never save anything
 * Changed: `jpkcom_simplelang_sync_translations()` merges sets, accepts two new optional parameters and returns the posts it refused; `jpkcom_simplelang_group_posts_by_language()` returns posts that carry only ID, title, status and type
 * Added: German translations for the messages of the update check
+* Fixed: every JPKCom plugin looked up the address of the update server on every page view. That normally takes milliseconds, but while the name service (DNS) of the server did not answer, each plugin delayed every page by up to ten seconds. The lookup now only happens when updates are actually requested (updater 1.5.2)
+* Fixed: after a failed request to the update server, "View details" and a clicked update of a JPKCom plugin were refused for up to an hour with a message about a failed security verification, and `wp plugin update <plugin>` answered "already updated". All three now ask the server again, and say that the update information is not available if that is the reason; `wp plugin update <plugin>` then ends with an error (exit code 1) instead of success. The checksum check of every package is unchanged
+* Added: "Check again" on the Updates screen now also asks for new versions of the JPKCom plugins. Until now a new release could take up to 30 hours to appear there
 
 ### 1.3.4
 * Added: on WordPress 7.2 the abilities declare the capability they need (`edit_posts`, or what the `jpkcom_simplelang_ability_capability` filter returns) as `required_capabilities`. WordPress checks it before the permission check of each ability, which stays as it is, and the abilities list over REST with `has_required_capabilities=true` shows each user only the abilities they may run. Nothing changes on WordPress 7.0 and 7.1
