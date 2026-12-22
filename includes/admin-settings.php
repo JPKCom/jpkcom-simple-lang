@@ -77,6 +77,22 @@ add_action( 'admin_init', function(): void {
 } );
 
 /**
+ * Get the post types that can be enabled
+ *
+ * Every public type except attachments: WordPress fires no save_post for them,
+ * so neither meta box could ever save, and their status `inherit` keeps them out
+ * of the hreflang tags.
+ *
+ * @since 1.4.0
+ *
+ * @param string $output Either 'names' or 'objects', as for get_post_types().
+ * @return array<string, string|WP_Post_Type> Post types keyed by name.
+ */
+function jpkcom_simplelang_get_available_post_types( string $output = 'names' ): array {
+	return array_diff_key( get_post_types( [ 'public' => true ], $output ), [ 'attachment' => true ] );
+}
+
+/**
  * Sanitize post types array
  *
  * Ensures only valid post types are saved in the settings.
@@ -98,7 +114,7 @@ function jpkcom_simplelang_sanitize_post_types( mixed $value ): array {
 	}
 
 	$sanitized = [];
-	$all_post_types = get_post_types( [ 'public' => true ], 'names' );
+	$all_post_types = jpkcom_simplelang_get_available_post_types();
 
 	foreach ( $value as $post_type ) {
 		$post_type = sanitize_key( $post_type );
@@ -120,7 +136,7 @@ function jpkcom_simplelang_sanitize_post_types( mixed $value ): array {
  */
 function jpkcom_simplelang_enabled_post_types_field(): void {
 	$enabled = get_option( 'jpkcom_simplelang_enabled_post_types', [ 'post', 'page' ] );
-	$post_types = get_post_types( [ 'public' => true ], 'objects' );
+	$post_types = jpkcom_simplelang_get_available_post_types( 'objects' );
 
 	if ( empty( $post_types ) ) {
 		echo '<p>' . esc_html__( 'No public post types found.', 'jpkcom-simple-lang' ) . '</p>';

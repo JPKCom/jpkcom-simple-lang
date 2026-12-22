@@ -30,7 +30,8 @@ add_action( 'add_meta_boxes', function(): void {
 		return;
 	}
 
-	foreach ( $enabled_post_types as $post_type ) {
+	// WordPress fires no save_post for attachments, so the box could never save there.
+	foreach ( array_diff( $enabled_post_types, [ 'attachment' ] ) as $post_type ) {
 		add_meta_box(
 			'jpkcom_simplelang_language_select',
 			__( 'Frontend Language Select', 'jpkcom-simple-lang' ),

@@ -76,30 +76,103 @@ function jpkcom_simplelang_get_language_name( string $locale ): string {
  * Queries posts and groups them by their assigned language for display
  * in the translation links meta box.
  *
+ * Only the post IDs come from WP_Query, so filters other plugins put on the
+ * query keep working, while content and meta stay out of memory. The returned
+ * objects carry ID, post_title, post_status and post_type only; every other
+ * property has its default value.
+ *
  * @since 1.1.0
+ * @since 1.4.0 No longer loads the content and the meta of every post.
  *
  * @param array<string, mixed> $query_args WP_Query arguments.
  * @return array<string, array<int, WP_Post>> Posts grouped by locale.
  */
 function jpkcom_simplelang_group_posts_by_language( array $query_args ): array {
-	$query = new WP_Query( $query_args );
-	$grouped = [];
+	return jpkcom_simplelang_group_ids_by_language( jpkcom_simplelang_query_ids( $query_args ) );
+}
 
-	// Get site default language
+/**
+ * Run a post query that returns IDs only
+ *
+ * @since 1.4.0
+ *
+ * @param array<string, mixed> $query_args WP_Query arguments.
+ * @return int[] Post IDs in query order.
+ */
+function jpkcom_simplelang_query_ids( array $query_args ): array {
+	$query = new WP_Query(
+		array_merge(
+			$query_args,
+			[
+				'fields'              => 'ids',
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+			]
+		)
+	);
+
+	return array_map( 'intval', $query->posts );
+}
+
+/**
+ * Group post IDs by language
+ *
+ * Reads title, status and language in one joined query per 1,000 IDs. The meta
+ * API is avoided on purpose: priming its cache loads every meta row of every
+ * post, and without the cache it costs one query per post.
+ *
+ * @since 1.4.0
+ *
+ * @param int[] $post_ids Post IDs, in the order they should be listed.
+ * @return array<string, array<int, WP_Post>> Posts grouped by locale.
+ */
+function jpkcom_simplelang_group_ids_by_language( array $post_ids ): array {
+	global $wpdb;
+
+	$rows = [];
+
+	foreach ( array_chunk( array_unique( array_map( 'intval', $post_ids ) ), 1000 ) as $chunk ) {
+		$placeholders = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
+
+		$result = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT p.ID, p.post_title, p.post_status, p.post_type, l.meta_value AS locale
+				FROM {$wpdb->posts} p
+				LEFT JOIN {$wpdb->postmeta} l
+					ON l.post_id = p.ID AND l.meta_key = '_jpkcom_simplelang_language'
+				WHERE p.ID IN ( {$placeholders} )
+				ORDER BY l.meta_id ASC",
+				...$chunk
+			)
+		);
+
+		foreach ( (array) $result as $row ) {
+			// The first meta row counts, as in get_post_meta( ..., true ).
+			$rows[ (int) $row->ID ] ??= $row;
+		}
+	}
+
+	$grouped        = [];
 	$default_locale = jpkcom_simplelang_get_site_default_locale();
 
-	foreach ( $query->posts as $post ) {
-		// Get post language (or default)
-		$locale = get_post_meta( $post->ID, '_jpkcom_simplelang_language', true );
-		if ( empty( $locale ) ) {
-			$locale = $default_locale;
+	foreach ( $post_ids as $post_id ) {
+		if ( ! isset( $rows[ $post_id ] ) ) {
+			continue;
 		}
 
-		if ( ! isset( $grouped[ $locale ] ) ) {
-			$grouped[ $locale ] = [];
-		}
+		$row    = $rows[ $post_id ];
+		$locale = empty( $row->locale ) ? $default_locale : (string) $row->locale;
 
-		$grouped[ $locale ][] = $post;
+		$grouped[ $locale ][] = new WP_Post(
+			(object) [
+				'ID'          => (int) $row->ID,
+				'post_title'  => $row->post_title,
+				'post_status' => $row->post_status,
+				'post_type'   => $row->post_type,
+			]
+		);
+
+		unset( $rows[ $post_id ] );
 	}
 
 	// Sort by locale code for consistent ordering
@@ -207,19 +280,251 @@ function jpkcom_simplelang_get_translation_posts( array $post_ids ): array {
 }
 
 /**
+ * Get the locale a post counts as in a translation set
+ *
+ * @since 1.4.0
+ *
+ * @param int $post_id Post ID.
+ * @return string The post's own locale, or the site default.
+ */
+function jpkcom_simplelang_get_effective_locale( int $post_id ): string {
+	$locale = get_post_meta( $post_id, '_jpkcom_simplelang_language', true );
+
+	return empty( $locale ) ? jpkcom_simplelang_get_site_default_locale() : (string) $locale;
+}
+
+/**
+ * Get the posts a post links to
+ *
+ * @since 1.4.0
+ *
+ * @param int $post_id Post ID.
+ * @return int[] IDs of existing posts.
+ */
+function jpkcom_simplelang_get_linked_ids( int $post_id ): array {
+	$ids = array_map( 'intval', (array) get_post_meta( $post_id, '_jpkcom_simplelang_translations', false ) );
+	$ids = array_unique( array_diff( $ids, [ 0, $post_id ] ) );
+
+	return array_values( array_filter( $ids, static fn( int $id ): bool => get_post( $id ) instanceof WP_Post ) );
+}
+
+/**
+ * Get the posts that link to a post
+ *
+ * @since 1.4.0
+ *
+ * @param int $post_id Post ID.
+ * @return int[] IDs of existing posts.
+ */
+function jpkcom_simplelang_get_linking_ids( int $post_id ): array {
+	global $wpdb;
+
+	$ids = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT DISTINCT m.post_id
+			FROM {$wpdb->postmeta} m
+			INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id
+			WHERE m.meta_key = '_jpkcom_simplelang_translations' AND m.meta_value = %s
+			ORDER BY m.post_id ASC",
+			(string) $post_id
+		)
+	);
+
+	return array_values( array_diff( array_map( 'intval', $ids ), [ $post_id ] ) );
+}
+
+/**
+ * Get the translation set a post belongs to
+ *
+ * Follows mutual links only. A link in one direction does not make two posts a
+ * set; see jpkcom_simplelang_resolve_translation_set() for what happens to it.
+ *
+ * @since 1.4.0
+ *
+ * @param int   $post_id Post ID.
+ * @param int[] $exclude Posts to treat as not being in the set.
+ * @return int[] Members, the post itself first.
+ */
+function jpkcom_simplelang_get_translation_set( int $post_id, array $exclude = [] ): array {
+	$set = [ $post_id ];
+
+	// $set grows while it is walked.
+	for ( $i = 0; $i < count( $set ); $i++ ) {
+		foreach ( jpkcom_simplelang_get_linked_ids( $set[ $i ] ) as $id ) {
+			if (
+				! in_array( $id, $set, true )
+				&& ! in_array( $id, $exclude, true )
+				&& in_array( $set[ $i ], jpkcom_simplelang_get_linked_ids( $id ), true )
+			) {
+				$set[] = $id;
+			}
+		}
+	}
+
+	return $set;
+}
+
+/**
+ * Decide which posts may leave the translation set of a post
+ *
+ * A post leaves only when the user may edit it and every remaining post that
+ * links to it: taking it out changes the links of all of them.
+ *
+ * @since 1.4.0
+ *
+ * @param int                  $post_id  The post being saved.
+ * @param int[]                $leaving  Posts that should leave the set.
+ * @param callable(int): bool  $can_edit Whether the user may edit a post.
+ * @return int[] Posts that may leave.
+ */
+function jpkcom_simplelang_get_removable( int $post_id, array $leaving, callable $can_edit ): array {
+	$leaving = array_values( array_filter( $leaving, $can_edit ) );
+
+	do {
+		$refused = [];
+
+		foreach ( jpkcom_simplelang_get_translation_set( $post_id, $leaving ) as $member ) {
+			if ( $member !== $post_id && ! $can_edit( $member ) ) {
+				$refused = array_merge( $refused, array_intersect( $leaving, jpkcom_simplelang_get_linked_ids( $member ) ) );
+			}
+		}
+
+		$leaving = array_values( array_diff( $leaving, $refused ) );
+	} while ( $refused !== [] );
+
+	return $leaving;
+}
+
+/**
+ * Work out the translation set of a post after a save
+ *
+ * Rules, in this order:
+ *
+ * 1. An explicit removal wins, as far as the user may take the set apart.
+ * 2. A set holds one post per language. When the saved post now has the language
+ *    of another member, that member leaves; a new post whose language is taken
+ *    is not added.
+ * 3. A newly selected post brings its whole set along. If the two sets share a
+ *    language, only the selected post changes over and the rest of its old set
+ *    stays together - provided the user may edit the posts that lose a link.
+ * 4. Links in one direction, which versions before 1.4.0 left behind, are
+ *    completed when the languages allow it, and left alone otherwise.
+ *
+ * Reads only; jpkcom_simplelang_sync_translations() writes the result.
+ *
+ * @since 1.4.0
+ *
+ * @param int                 $post_id  The post being saved.
+ * @param int[]               $selected Selected translations.
+ * @param int[]               $removed  Translations that were explicitly removed.
+ * @param callable(int): bool $can_edit Whether the user may edit a post.
+ * @return array{set: int[], left: int[], moved: array<int, int[]>} Members of the set, posts that
+ *         left it, and per newly added post the members of its old set it leaves behind.
+ */
+function jpkcom_simplelang_resolve_translation_set( int $post_id, array $selected, array $removed, callable $can_edit ): array {
+	$linked  = jpkcom_simplelang_get_linked_ids( $post_id );
+	$leaving = array_values( array_diff( $removed, $selected, [ $post_id ] ) );
+
+	// Members whose language another member already has. The saved post counts first.
+	$seen = [];
+
+	foreach ( jpkcom_simplelang_get_translation_set( $post_id, $leaving ) as $member ) {
+		$locale = jpkcom_simplelang_get_effective_locale( $member );
+
+		if ( isset( $seen[ $locale ] ) ) {
+			$leaving[] = $member;
+		}
+
+		$seen[ $locale ] = true;
+	}
+
+	$left  = jpkcom_simplelang_get_removable( $post_id, $leaving, $can_edit );
+	$set   = jpkcom_simplelang_get_translation_set( $post_id, $left );
+	$moved = [];
+	$taken = array_map( 'jpkcom_simplelang_get_effective_locale', $set );
+
+	// Adds a whole other set when none of its languages is taken.
+	$merge = static function ( array $other ) use ( &$set, &$taken ): bool {
+		$other   = array_diff( $other, $set );
+		$locales = array_map( 'jpkcom_simplelang_get_effective_locale', $other );
+
+		if ( count( $locales ) !== count( array_unique( $locales ) ) || array_intersect( $locales, $taken ) !== [] ) {
+			return false;
+		}
+
+		$set   = array_merge( $set, array_values( $other ) );
+		$taken = array_merge( $taken, array_values( $locales ) );
+
+		return true;
+	};
+
+	foreach ( $selected as $id ) {
+		// A link that already exists is no new selection, even if it is one-way.
+		if ( in_array( $id, $set, true ) || in_array( $id, $linked, true ) ) {
+			continue;
+		}
+
+		$other = jpkcom_simplelang_get_translation_set( $id, $left );
+
+		if ( $merge( $other ) || in_array( jpkcom_simplelang_get_effective_locale( $id ), $taken, true ) ) {
+			continue;
+		}
+
+		$behind = array_values( array_diff( $other, [ $id ], $set ) );
+
+		if ( ! $can_edit( $id ) ) {
+			continue;
+		}
+
+		foreach ( $behind as $member ) {
+			if ( ! $can_edit( $member ) && in_array( $id, jpkcom_simplelang_get_linked_ids( $member ), true ) ) {
+				continue 2;
+			}
+		}
+
+		$set[]        = $id;
+		$taken[]      = jpkcom_simplelang_get_effective_locale( $id );
+		$moved[ $id ] = $behind;
+	}
+
+	// $set grows while it is walked.
+	$behind = $moved === [] ? [] : array_merge( ...array_values( $moved ) );
+
+	for ( $i = 0; $i < count( $set ); $i++ ) {
+		$neighbours = array_merge( jpkcom_simplelang_get_linked_ids( $set[ $i ] ), jpkcom_simplelang_get_linking_ids( $set[ $i ] ) );
+
+		foreach ( array_diff( array_unique( $neighbours ), $set, $left, $behind ) as $id ) {
+			$merge( jpkcom_simplelang_get_translation_set( $id, array_merge( $left, $behind ) ) );
+		}
+	}
+
+	return [
+		'set'   => $set,
+		'left'  => $left,
+		'moved' => $moved,
+	];
+}
+
+/**
  * Sync translation links bidirectionally
  *
- * Updates translation links for the current post and ensures all posts in the
- * translation set are linked to each other. Creates a complete translation set
- * where every post links to all others in the set.
+ * Writes the translation set of a post so that every member links to all
+ * others. Sets are merged, not overwritten: linking to one member of an existing
+ * set joins the whole set. Rules: jpkcom_simplelang_resolve_translation_set().
  *
  * @since 1.1.0
+ * @since 1.4.0 Merges sets; added $removed and $can_edit.
  *
- * @param int   $post_id         The post ID to sync.
- * @param int[] $new_translations Array of translation post IDs.
+ * @param int                      $post_id          The post ID to sync.
+ * @param int[]                    $new_translations Array of translation post IDs.
+ * @param int[]|null               $removed          Translations that were explicitly removed. Default: every
+ *                                                   current translation missing from $new_translations.
+ * @param callable(int): bool|null $can_edit         Whether links of a post may be removed. Links are only
+ *                                                   ever added to a post for which it returns false.
+ *                                                   Default: no restriction.
  * @return void
  */
-function jpkcom_simplelang_sync_translations( int $post_id, array $new_translations ): void {
+function jpkcom_simplelang_sync_translations( int $post_id, array $new_translations, ?array $removed = null, ?callable $can_edit = null ): void {
 	// Prevent infinite loops
 	static $syncing = [];
 
@@ -230,46 +535,44 @@ function jpkcom_simplelang_sync_translations( int $post_id, array $new_translati
 	$syncing[ $post_id ] = true;
 
 	try {
-		// Get current translations (before update)
-		$old_translations = array_map( 'intval', get_post_meta( $post_id, '_jpkcom_simplelang_translations', false ) );
+		$can_edit       ??= static fn( int $id ): bool => true;
+		$new_translations = array_unique( array_diff( array_map( 'intval', $new_translations ), [ 0, $post_id ] ) );
+		$new_translations = array_values(
+			array_filter( $new_translations, static fn( int $id ): bool => get_post( $id ) instanceof WP_Post )
+		);
+		$removed        ??= array_diff( jpkcom_simplelang_get_linked_ids( $post_id ), $new_translations );
 
-		// Calculate removed translations
-		$removed = array_diff( $old_translations, $new_translations );
+		$result = jpkcom_simplelang_resolve_translation_set( $post_id, $new_translations, array_map( 'intval', $removed ), $can_edit );
 
-		// Update current post's translations
-		delete_post_meta( $post_id, '_jpkcom_simplelang_translations' );
-		foreach ( $new_translations as $translation_id ) {
-			add_post_meta( $post_id, '_jpkcom_simplelang_translations', $translation_id );
-		}
+		$unlink = static function ( int $a, int $b ): void {
+			delete_post_meta( $a, '_jpkcom_simplelang_translations', $b );
+			delete_post_meta( $b, '_jpkcom_simplelang_translations', $a );
+		};
 
-		// Build the complete translation set (current post + new translations)
-		$translation_set = array_merge( [ $post_id ], $new_translations );
-
-		// Update all posts in the set to link to all others in the set
-		foreach ( $translation_set as $set_post_id ) {
-			// Skip the current post (already updated above)
-			if ( $set_post_id === $post_id ) {
-				continue;
-			}
-
-			// This post should link to all others in the set (except itself)
-			$should_link_to = array_diff( $translation_set, [ $set_post_id ] );
-
-			// Overwrite this post's translations with the complete set
-			delete_post_meta( $set_post_id, '_jpkcom_simplelang_translations' );
-			foreach ( $should_link_to as $link_id ) {
-				add_post_meta( $set_post_id, '_jpkcom_simplelang_translations', $link_id );
+		foreach ( $result['left'] as $left_id ) {
+			foreach ( $result['set'] as $member ) {
+				$unlink( $left_id, $member );
 			}
 		}
 
-		// Remove links from posts that were removed from the set
-		foreach ( $removed as $removed_id ) {
-			// Remove the current post from the removed post
-			delete_post_meta( $removed_id, '_jpkcom_simplelang_translations', $post_id );
+		foreach ( $result['moved'] as $moved_id => $behind ) {
+			foreach ( $behind as $member ) {
+				$unlink( $moved_id, $member );
+			}
+		}
 
-			// Also remove all other posts in the current set from the removed post
-			foreach ( $new_translations as $translation_id ) {
-				delete_post_meta( $removed_id, '_jpkcom_simplelang_translations', $translation_id );
+		foreach ( $result['set'] as $member ) {
+			$linked = array_map( 'intval', (array) get_post_meta( $member, '_jpkcom_simplelang_translations', false ) );
+
+			// Links to posts that were deleted for good.
+			if ( $member === $post_id || $can_edit( $member ) ) {
+				foreach ( array_diff( $linked, jpkcom_simplelang_get_linked_ids( $member ) ) as $gone ) {
+					delete_post_meta( $member, '_jpkcom_simplelang_translations', $gone );
+				}
+			}
+
+			foreach ( array_diff( $result['set'], $linked, [ $member ] ) as $missing ) {
+				add_post_meta( $member, '_jpkcom_simplelang_translations', $missing );
 			}
 		}
 	} finally {
@@ -293,7 +596,8 @@ add_action( 'add_meta_boxes', function(): void {
 		return;
 	}
 
-	foreach ( $enabled_post_types as $post_type ) {
+	// WordPress fires no save_post for attachments, so the box could never save there.
+	foreach ( array_diff( $enabled_post_types, [ 'attachment' ] ) as $post_type ) {
 		add_meta_box(
 			'jpkcom_simplelang_translation_links',
 			__( 'Translation Links', 'jpkcom-simple-lang' ),
@@ -307,6 +611,128 @@ add_action( 'add_meta_boxes', function(): void {
 }, 10 );
 
 /**
+ * Post statuses offered in the translation links meta box
+ *
+ * Posts that are already linked are always listed, whatever their status.
+ *
+ * @since 1.4.0
+ *
+ * @return string[] Post statuses.
+ */
+function jpkcom_simplelang_get_offered_statuses(): array {
+	return [ 'publish', 'draft', 'pending', 'future' ];
+}
+
+/**
+ * Get the posts offered in the translation links meta box
+ *
+ * Up to the limit every post of the type is listed. Above it the list would be
+ * unusable and slow, so it holds the newest posts and the meta box shows a
+ * search field that finds the others.
+ *
+ * @since 1.4.0
+ *
+ * @param WP_Post $post   Post being edited.
+ * @param string  $search Search term, or '' for the initial list.
+ * @return array{ids: int[], complete: bool} Post IDs, and whether that is every post of the type.
+ */
+function jpkcom_simplelang_get_offered_ids( WP_Post $post, string $search = '' ): array {
+	/**
+	 * Filter how many posts the translation links meta box lists at once.
+	 *
+	 * Sites with more posts of a type get a search field instead of the full list.
+	 *
+	 * @since 1.4.0
+	 *
+	 * @param int    $limit     Number of posts. Default 1000.
+	 * @param string $post_type Post type being edited.
+	 */
+	$limit = max( 1, (int) apply_filters( 'jpkcom_simplelang_translation_list_limit', 1000, $post->post_type ) );
+
+	$query_args = [
+		'post_type'      => $post->post_type,
+		'post_status'    => jpkcom_simplelang_get_offered_statuses(),
+		'posts_per_page' => 100,
+		'post__not_in'   => [ $post->ID ],
+		'orderby'        => 'title',
+		'order'          => 'ASC',
+	];
+
+	if ( $search !== '' ) {
+		$query_args['s']              = $search;
+		$query_args['search_columns'] = [ 'post_title' ];
+
+		return [
+			'ids'      => jpkcom_simplelang_query_ids( $query_args ),
+			'complete' => false,
+		];
+	}
+
+	// Unsorted, so that the database can stop at the limit instead of sorting every title.
+	$probe = array_merge(
+		$query_args,
+		[
+			'posts_per_page' => $limit + 1,
+			'orderby'        => 'none',
+		]
+	);
+
+	$complete = count( jpkcom_simplelang_query_ids( $probe ) ) <= $limit;
+	$order    = $complete
+		? [ 'posts_per_page' => $limit ]
+		: [
+			'posts_per_page' => min( 100, $limit ),
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		];
+
+	return [
+		'ids'      => jpkcom_simplelang_query_ids( array_merge( $query_args, $order ) ),
+		'complete' => $complete,
+	];
+}
+
+/**
+ * Render the options of the translation links select
+ *
+ * @since 1.4.0
+ *
+ * @param int[] $post_ids Posts to list.
+ * @param int[] $linked   Linked posts, rendered as selected.
+ * @param int[] $locked   Linked posts the user cannot unlink, rendered as disabled.
+ * @return void
+ */
+function jpkcom_simplelang_render_translation_options( array $post_ids, array $linked, array $locked ): void {
+	foreach ( jpkcom_simplelang_group_ids_by_language( $post_ids ) as $locale => $posts ) {
+		printf( '<optgroup label="%s">', esc_attr( jpkcom_simplelang_get_language_name( (string) $locale ) ) );
+
+		foreach ( $posts as $translation_post ) {
+			$id     = $translation_post->ID;
+			$label  = $translation_post->post_title;
+			$status = $translation_post->post_status;
+
+			if ( ! in_array( $status, jpkcom_simplelang_get_offered_statuses(), true ) && ! current_user_can( 'read_post', $id ) ) {
+				/* translators: %d: post ID. */
+				$label = sprintf( __( 'Post %d, not visible to you', 'jpkcom-simple-lang' ), $id );
+			} elseif ( $status !== 'publish' ) {
+				$status_object = get_post_status_object( $status );
+				$label        .= ' (' . ( $status_object->label ?? $status ) . ')';
+			}
+
+			printf(
+				'<option value="%1$d"%2$s%3$s>%4$s</option>',
+				$id,
+				in_array( $id, $linked, true ) ? ' selected="selected"' : '',
+				in_array( $id, $locked, true ) ? ' disabled="disabled"' : '',
+				esc_html( $label )
+			);
+		}
+
+		echo '</optgroup>';
+	}
+}
+
+/**
  * Render translation links meta box
  *
  * Displays a multi-select dropdown with posts grouped by language.
@@ -318,27 +744,57 @@ add_action( 'add_meta_boxes', function(): void {
  */
 function jpkcom_simplelang_render_translations_meta_box( WP_Post $post ): void {
 
+	wp_enqueue_script(
+		'jpkcom-simplelang-translation-links',
+		JPKCOM_SIMPLELANG_PLUGIN_URL . 'assets/translation-links.js',
+		[],
+		JPKCOM_SIMPLELANG_VERSION,
+		true
+	);
+
+	printf( '<div id="jpkcom-simplelang-translation-box" data-post="%d">', $post->ID );
+	jpkcom_simplelang_render_translation_fields( $post );
+	echo '</div>';
+}
+
+/**
+ * Render the content of the translation links meta box
+ *
+ * Separate from the box itself because the block editor never renders a meta box
+ * again after saving: the script fetches this part when a save has finished.
+ *
+ * @since 1.4.0
+ *
+ * @param WP_Post $post Current post object.
+ * @return void
+ */
+function jpkcom_simplelang_render_translation_fields( WP_Post $post ): void {
+
 	// Add nonce for security
 	wp_nonce_field( 'jpkcom_simplelang_save_translations', 'jpkcom_simplelang_translations_nonce' );
 
-	// Get current translations (cast to int for proper comparison)
-	$current_translations = array_map( 'intval', get_post_meta( $post->ID, '_jpkcom_simplelang_translations', false ) );
+	$linked   = jpkcom_simplelang_get_linked_ids( $post->ID );
+	$offered  = jpkcom_simplelang_get_offered_ids( $post );
+	$can_edit = static fn( int $id ): bool => current_user_can( 'edit_post', $id );
+	$locked   = array_values(
+		array_filter(
+			$linked,
+			static fn( int $id ): bool => jpkcom_simplelang_get_removable( $post->ID, [ $id ], $can_edit ) === []
+		)
+	);
 
-	// Get all posts of same post type (exclude current)
-	$query_args = [
-		'post_type'      => $post->post_type,
-		'post_status'    => [ 'publish', 'draft', 'pending', 'future' ],
-		'posts_per_page' => -1,
-		'post__not_in'   => [ $post->ID ],
-		'orderby'        => 'title',
-		'order'          => 'ASC',
-	];
-
-	// Get posts grouped by language
-	$posts_by_language = jpkcom_simplelang_group_posts_by_language( $query_args );
+	/*
+	 * What the form was rendered with. The save handler treats only a post that
+	 * was offered as linked, or was deselected by the script, as removed.
+	 */
+	printf(
+		'<input type="hidden" name="jpkcom_simplelang_translations_linked" value="%s" />',
+		esc_attr( implode( ',', $linked ) )
+	);
+	echo '<input type="hidden" name="jpkcom_simplelang_translations_removed" value="" />';
 
 	// Check if we have any posts
-	if ( empty( $posts_by_language ) ) {
+	if ( $offered['ids'] === [] && $linked === [] ) {
 		echo '<p>' . esc_html__( 'No other posts available for translation linking.', 'jpkcom-simple-lang' ) . '</p>';
 		return;
 	}
@@ -349,6 +805,13 @@ function jpkcom_simplelang_render_translations_meta_box( WP_Post $post ): void {
 			<?php esc_html_e( 'Select translations:', 'jpkcom-simple-lang' ); ?>
 		</label>
 	</p>
+	<?php if ( ! $offered['complete'] ) : ?>
+		<p>
+			<label for="jpkcom_simplelang_translations_search" class="screen-reader-text"><?php esc_html_e( 'Search posts by title', 'jpkcom-simple-lang' ); ?></label>
+			<input type="search" id="jpkcom_simplelang_translations_search" autocomplete="off" style="width: 100%;" placeholder="<?php esc_attr_e( 'Search posts by title', 'jpkcom-simple-lang' ); ?>" />
+		</p>
+		<p class="description" role="status" data-initial="<?php esc_attr_e( 'The list shows the newest posts. Use the search to find others.', 'jpkcom-simple-lang' ); ?>" data-empty="<?php esc_attr_e( 'No posts found.', 'jpkcom-simple-lang' ); ?>" data-failed="<?php esc_attr_e( 'The search failed. Please reload the page and try again.', 'jpkcom-simple-lang' ); ?>"><?php esc_html_e( 'The list shows the newest posts. Use the search to find others.', 'jpkcom-simple-lang' ); ?></p>
+	<?php endif; ?>
 	<select
 		name="jpkcom_simplelang_translations[]"
 		id="jpkcom_simplelang_translations"
@@ -356,23 +819,14 @@ function jpkcom_simplelang_render_translations_meta_box( WP_Post $post ): void {
 		size="10"
 		style="width: 100%; height: auto;"
 	>
-		<?php foreach ( $posts_by_language as $locale => $posts ) : ?>
-			<?php $language_name = jpkcom_simplelang_get_language_name( $locale ); ?>
-			<optgroup label="<?php echo esc_attr( $language_name ); ?>">
-				<?php foreach ( $posts as $translation_post ) : ?>
-					<?php $selected = in_array( $translation_post->ID, $current_translations, true ); ?>
-					<option
-						value="<?php echo esc_attr( (string) $translation_post->ID ); ?>"
-						<?php selected( $selected, true ); ?>
-					>
-						<?php echo esc_html( $translation_post->post_title ); ?>
-						<?php if ( $translation_post->post_status !== 'publish' ) : ?>
-							(<?php echo esc_html( $translation_post->post_status ); ?>)
-						<?php endif; ?>
-					</option>
-				<?php endforeach; ?>
-			</optgroup>
-		<?php endforeach; ?>
+		<?php
+		jpkcom_simplelang_render_translation_options(
+			// Every linked post is listed, whatever its status; duplicates are dropped.
+			$offered['complete'] ? array_merge( $offered['ids'], $linked ) : array_merge( $linked, $offered['ids'] ),
+			$linked,
+			$locked
+		);
+		?>
 	</select>
 	<p class="description">
 		<?php
@@ -382,8 +836,16 @@ function jpkcom_simplelang_render_translations_meta_box( WP_Post $post ): void {
 		);
 		?>
 	</p>
+	<p class="description">
+		<?php esc_html_e( 'Linked posts form a set with one post per language. Selecting a post adds its whole set, unless a language is taken; then only the selected post is added.', 'jpkcom-simple-lang' ); ?>
+	</p>
+	<?php if ( $locked !== [] ) : ?>
+		<p class="description">
+			<?php esc_html_e( 'Greyed out links can only be removed by someone who may edit all linked posts.', 'jpkcom-simple-lang' ); ?>
+		</p>
+	<?php endif; ?>
 	<?php
-	if ( ! empty( $current_translations ) ) {
+	if ( ! empty( $linked ) ) {
 		?>
 		<p>
 			<?php
@@ -393,16 +855,107 @@ function jpkcom_simplelang_render_translations_meta_box( WP_Post $post ): void {
 					_n(
 						'%d translation linked',
 						'%d translations linked',
-						count( $current_translations ),
+						count( $linked ),
 						'jpkcom-simple-lang'
 					),
-					count( $current_translations )
+					count( $linked )
 				)
 			);
 			?>
 		</p>
 		<?php
 	}
+}
+
+/**
+ * Answer the script of the translation links meta box
+ *
+ * With a search term: the matching options. Without one: the whole content of
+ * the box as it is stored now.
+ *
+ * @since 1.4.0
+ * @return void
+ */
+add_action( 'wp_ajax_jpkcom_simplelang_translation_box', function(): void {
+
+	check_ajax_referer( 'jpkcom_simplelang_save_translations', 'nonce' );
+
+	$post               = get_post( isset( $_POST['post_id'] ) && is_scalar( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0 );
+	$enabled_post_types = (array) get_option( 'jpkcom_simplelang_enabled_post_types', [ 'post', 'page' ] );
+
+	if (
+		! $post instanceof WP_Post
+		|| ! in_array( $post->post_type, $enabled_post_types, true )
+		|| ! current_user_can( 'edit_post', $post->ID )
+	) {
+		wp_send_json_error( null, 403 );
+	}
+
+	$search = isset( $_POST['search'] ) && is_string( $_POST['search'] )
+		? sanitize_text_field( wp_unslash( $_POST['search'] ) )
+		: '';
+
+	ob_start();
+
+	if ( $search !== '' ) {
+		jpkcom_simplelang_render_translation_options( jpkcom_simplelang_get_offered_ids( $post, $search )['ids'], [], [] );
+	} else {
+		jpkcom_simplelang_render_translation_fields( $post );
+	}
+
+	wp_send_json_success( [ 'html' => (string) ob_get_clean() ] );
+
+} );
+
+/**
+ * Read the translation links from a submitted meta box
+ *
+ * @since 1.4.0
+ *
+ * @param array<string, mixed> $form    Submitted form fields.
+ * @param int                  $post_id The post being saved.
+ * @return array{selected: int[], removed: int[]} Selected and explicitly removed posts.
+ */
+function jpkcom_simplelang_read_translation_form( array $form, int $post_id ): array {
+	$to_ids = static fn( mixed $value ): array => array_values(
+		array_unique(
+			array_filter(
+				array_map( 'absint', array_filter( is_array( $value ) ? $value : explode( ',', (string) $value ), 'is_scalar' ) )
+			)
+		)
+	);
+
+	$selected = $to_ids( $form['jpkcom_simplelang_translations'] ?? [] );
+	$linked   = jpkcom_simplelang_get_linked_ids( $post_id );
+
+	if ( isset( $form['jpkcom_simplelang_translations_linked'] ) ) {
+		$removed = array_merge(
+			$to_ids( $form['jpkcom_simplelang_translations_linked'] ),
+			$to_ids( $form['jpkcom_simplelang_translations_removed'] ?? [] )
+		);
+	} else {
+		// A form that was opened before the update to 1.4.0: it listed only some statuses.
+		$removed = array_filter(
+			$linked,
+			static fn( int $id ): bool => in_array( get_post_status( $id ), jpkcom_simplelang_get_offered_statuses(), true )
+		);
+	}
+
+	$enabled_post_types = (array) get_option( 'jpkcom_simplelang_enabled_post_types', [ 'post', 'page' ] );
+
+	// New links only to what the meta box can offer; an existing link stays valid.
+	$selected = array_filter(
+		$selected,
+		static fn( int $id ): bool => in_array( $id, $linked, true ) || (
+			in_array( get_post_type( $id ), $enabled_post_types, true )
+			&& in_array( get_post_status( $id ), jpkcom_simplelang_get_offered_statuses(), true )
+		)
+	);
+
+	return [
+		'selected' => array_values( $selected ),
+		'removed'  => array_values( array_diff( array_unique( $removed ), $selected ) ),
+	];
 }
 
 /**
@@ -445,20 +998,15 @@ add_action( 'save_post', function( int $post_id, WP_Post $post ): void {
 		return;
 	}
 
-	// Get selected translation IDs
-	$new_translations = isset( $_POST['jpkcom_simplelang_translations'] )
-		? array_map( 'absint', (array) $_POST['jpkcom_simplelang_translations'] )
-		: [];
+	$form = jpkcom_simplelang_read_translation_form( $_POST, $post_id );
 
-	// Remove zero values and deduplicate
-	$new_translations = array_filter( $new_translations );
-	$new_translations = array_unique( $new_translations );
-
-	// Validate translations (prevent duplicate languages)
-	$new_translations = jpkcom_simplelang_validate_translations( $post_id, $new_translations );
-
-	// Sync bidirectionally
-	jpkcom_simplelang_sync_translations( $post_id, $new_translations );
+	// Sync bidirectionally. Links of posts the user may not edit are only added to.
+	jpkcom_simplelang_sync_translations(
+		$post_id,
+		$form['selected'],
+		$form['removed'],
+		static fn( int $id ): bool => current_user_can( 'edit_post', $id )
+	);
 
 }, 10, 2 );
 
