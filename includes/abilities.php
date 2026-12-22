@@ -811,12 +811,18 @@ if ( ! function_exists( function: 'jpkcom_simplelang_ability_inspect_set' ) ) {
 		// One-way links: the sync makes them mutual, but it only runs when a post
 		// is saved through the meta box. An import, a direct write, or a member
 		// whose links were rewritten elsewhere leaves the set asymmetric.
-		$one_way = [];
+		// A replaced post is left out: nobody is linked to it on purpose, see
+		// jpkcom_simplelang_get_replaced(). If it is published, the collision above
+		// names it.
+		$one_way  = [];
+		$existing = array_filter( $members, static fn( int $id ): bool => get_post( $id ) instanceof WP_Post );
+		// Missing when a site overrides the module with a copy from before 1.4.0.
+		$replaced = function_exists( function: 'jpkcom_simplelang_get_replaced' ) ? jpkcom_simplelang_get_replaced( $existing ) : [];
 
-		foreach ( $members as $id ) {
+		foreach ( array_diff( $members, $replaced ) as $id ) {
 
 			$targets = array_map( 'intval', (array) get_post_meta( post_id: $id, key: '_jpkcom_simplelang_translations', single: false ) );
-			$missing = array_values( array_diff( array_diff( $members, [ $id ] ), $targets ) );
+			$missing = array_values( array_diff( $members, [ $id ], $replaced, $targets ) );
 
 			if ( $missing !== [] && get_post( $id ) instanceof WP_Post ) {
 

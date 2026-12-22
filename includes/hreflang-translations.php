@@ -339,6 +339,9 @@ function jpkcom_simplelang_get_linking_ids( int $post_id ): array {
  * Follows mutual links only. A link in one direction does not make two posts a
  * set; see jpkcom_simplelang_resolve_translation_set() for what happens to it.
  *
+ * A post that holds no language or was replaced is a member, but the walk ends
+ * there: its old links may lead into another set.
+ *
  * @since 1.4.0
  *
  * @param int   $post_id Post ID.
@@ -346,29 +349,122 @@ function jpkcom_simplelang_get_linking_ids( int $post_id ): array {
  * @return int[] Members, the post itself first.
  */
 function jpkcom_simplelang_get_translation_set( int $post_id, array $exclude = [] ): array {
-	$set = [ $post_id ];
+	$ends = [];
 
-	// $set grows while it is walked.
-	for ( $i = 0; $i < count( $set ); $i++ ) {
-		foreach ( jpkcom_simplelang_get_linked_ids( $set[ $i ] ) as $id ) {
+	do {
+		$set = [ $post_id ];
+
+		// $set grows while it is walked.
+		for ( $i = 0; $i < count( $set ); $i++ ) {
+			if ( $i > 0 && ( in_array( $set[ $i ], $ends, true ) || ! jpkcom_simplelang_holds_language( $set[ $i ] ) ) ) {
+				continue;
+			}
+
+			foreach ( jpkcom_simplelang_get_linked_ids( $set[ $i ] ) as $id ) {
+				if (
+					! in_array( $id, $set, true )
+					&& ! in_array( $id, $exclude, true )
+					&& in_array( $set[ $i ], jpkcom_simplelang_get_linked_ids( $id ), true )
+				) {
+					$set[] = $id;
+				}
+			}
+		}
+
+		$found = array_diff( jpkcom_simplelang_get_replaced( $set ), $ends, [ $post_id ] );
+		$ends  = array_merge( $ends, $found );
+	} while ( $found !== [] );
+
+	return $set;
+}
+
+/**
+ * Check whether a post holds its language in a translation set
+ *
+ * Only posts that can appear in the hreflang tags or are still being worked on
+ * do. One in the trash or a private one stays linked, but never keeps another
+ * post of the same language out.
+ *
+ * @since 1.4.0
+ *
+ * @param int $post_id Post ID.
+ * @return bool Whether the post holds its language.
+ */
+function jpkcom_simplelang_holds_language( int $post_id ): bool {
+	return in_array( get_post_status( $post_id ), jpkcom_simplelang_get_offered_statuses(), true );
+}
+
+/**
+ * Check whether one of two posts links to the other
+ *
+ * @since 1.4.0
+ *
+ * @param int $a Post ID.
+ * @param int $b Post ID.
+ * @return bool Whether there is a link in at least one direction.
+ */
+function jpkcom_simplelang_are_linked( int $a, int $b ): bool {
+	return in_array( $b, jpkcom_simplelang_get_linked_ids( $a ), true ) || in_array( $a, jpkcom_simplelang_get_linked_ids( $b ), true );
+}
+
+/**
+ * Find the members of a set that were replaced by another post of their language
+ *
+ * A post in the trash or a private one that the user could not take out of the
+ * set keeps its links, and its replacement is linked to everybody but to it. Two
+ * posts of one language without a link between them are therefore the old and the
+ * new one. As long as only one holds the language, that one counts. When the old
+ * one comes back, the replacement wins: the other members linked to it later.
+ *
+ * @since 1.4.0
+ *
+ * @param int[] $members Members of a translation set.
+ * @return int[] Replaced members.
+ */
+function jpkcom_simplelang_get_replaced( array $members ): array {
+	$replaced = [];
+
+	foreach ( $members as $old ) {
+		foreach ( $members as $new ) {
 			if (
-				! in_array( $id, $set, true )
-				&& ! in_array( $id, $exclude, true )
-				&& in_array( $set[ $i ], jpkcom_simplelang_get_linked_ids( $id ), true )
+				$old === $new
+				|| jpkcom_simplelang_get_effective_locale( $old ) !== jpkcom_simplelang_get_effective_locale( $new )
+				|| jpkcom_simplelang_are_linked( $old, $new )
 			) {
-				$set[] = $id;
+				continue;
+			}
+
+			if ( jpkcom_simplelang_holds_language( $old ) !== jpkcom_simplelang_holds_language( $new ) ) {
+				if ( ! jpkcom_simplelang_holds_language( $old ) ) {
+					$replaced[] = $old;
+				}
+
+				continue;
+			}
+
+			foreach ( $members as $member ) {
+				$order = array_flip( jpkcom_simplelang_get_linked_ids( $member ) );
+
+				if ( isset( $order[ $old ], $order[ $new ] ) ) {
+					if ( $order[ $old ] < $order[ $new ] ) {
+						$replaced[] = $old;
+					}
+
+					break;
+				}
 			}
 		}
 	}
 
-	return $set;
+	return array_values( array_unique( $replaced ) );
 }
 
 /**
  * Decide which posts may leave the translation set of a post
  *
  * A post leaves only when the user may edit it and every remaining post that
- * links to it: taking it out changes the links of all of them.
+ * links to it: taking it out changes the links of all of them. A replaced post
+ * does not count; its links stay as they are.
  *
  * @since 1.4.0
  *
@@ -382,8 +478,9 @@ function jpkcom_simplelang_get_removable( int $post_id, array $leaving, callable
 
 	do {
 		$refused = [];
+		$members = jpkcom_simplelang_get_translation_set( $post_id, $leaving );
 
-		foreach ( jpkcom_simplelang_get_translation_set( $post_id, $leaving ) as $member ) {
+		foreach ( array_diff( $members, jpkcom_simplelang_get_replaced( $members ) ) as $member ) {
 			if ( $member !== $post_id && ! $can_edit( $member ) ) {
 				$refused = array_merge( $refused, array_intersect( $leaving, jpkcom_simplelang_get_linked_ids( $member ) ) );
 			}
@@ -403,13 +500,17 @@ function jpkcom_simplelang_get_removable( int $post_id, array $leaving, callable
  * 1. An explicit removal wins, as far as the user may take the set apart.
  * 2. A set holds one post per language. When the saved post now has the language
  *    of another member, that member leaves; a new post whose language is taken
- *    is not added.
- * 3. A newly selected post brings its whole set along. If the two sets share a
+ *    is refused.
+ * 3. Only posts for which jpkcom_simplelang_holds_language() is true take a
+ *    language. Any other member gives way to a newly selected post: it leaves the
+ *    set when the user may take it out, otherwise it stands aside. Its links stay
+ *    as they are, and nobody is linked to it any more.
+ * 4. A newly selected post brings its whole set along. If the two sets share a
  *    language, only the selected post changes over and the rest of its old set
  *    stays together - provided the user may edit the posts that lose a link.
  *    A user who may not edit any of them can add a post to one foreign set, but not
- *    connect two foreign sets through it.
- * 4. Links in one direction, which versions before 1.4.0 left behind, are
+ *    connect two foreign sets through it, unless they are linked already.
+ * 5. Links in one direction, which versions before 1.4.0 left behind, are
  *    completed when the languages allow it, and left alone otherwise.
  *
  * Reads only; jpkcom_simplelang_sync_translations() writes the result.
@@ -420,62 +521,147 @@ function jpkcom_simplelang_get_removable( int $post_id, array $leaving, callable
  * @param int[]               $selected Selected translations.
  * @param int[]               $removed  Translations that were explicitly removed.
  * @param callable(int): bool $can_edit Whether the user may edit a post.
- * @return array{set: int[], left: int[], moved: array<int, int[]>} Members of the set, posts that
- *         left it, and per newly added post the members of its old set it leaves behind.
+ * @return array{set: int[], aside: int[], left: int[], moved: array<int, int[]>, refused: array<int, string>}
+ *         Members of the set, members that stand aside, posts that left it, per newly added post the
+ *         members of its old set it leaves behind, and per refused post the reason: 'language' (taken),
+ *         'foreign' (would connect two foreign sets) or 'set' (would take a foreign set apart).
  */
 function jpkcom_simplelang_resolve_translation_set( int $post_id, array $selected, array $removed, callable $can_edit ): array {
-	$linked  = jpkcom_simplelang_get_linked_ids( $post_id );
-	$leaving = array_values( array_diff( $removed, $selected, [ $post_id ] ) );
+	$linked   = jpkcom_simplelang_get_linked_ids( $post_id );
+	$leaving  = array_values( array_diff( $removed, $selected, [ $post_id ] ) );
+	$members  = jpkcom_simplelang_get_translation_set( $post_id, $leaving );
+	$replaced = jpkcom_simplelang_get_replaced( $members );
+	$locale   = 'jpkcom_simplelang_get_effective_locale';
+	$holds    = 'jpkcom_simplelang_holds_language';
 
-	// Members whose language another member already has. The saved post counts first.
-	$seen = [];
+	// The result when the saved post was replaced itself: it may only give up its own links.
+	$outside = [
+		'set'     => [ $post_id ],
+		'aside'   => [],
+		'left'    => array_values( array_filter( array_intersect( $leaving, $linked ), $can_edit ) ),
+		'moved'   => [],
+		'refused' => array_fill_keys( array_diff( $selected, $linked ), 'language' ),
+	];
 
-	foreach ( jpkcom_simplelang_get_translation_set( $post_id, $leaving ) as $member ) {
-		$locale = jpkcom_simplelang_get_effective_locale( $member );
+	if ( in_array( $post_id, $replaced, true ) ) {
+		return $outside;
+	}
 
-		if ( isset( $seen[ $locale ] ) ) {
+	// Members whose language another member already has. The saved post counts first,
+	// but a post that holds no language does not push out one that does.
+	$members = array_values( array_diff( $members, $replaced ) );
+	$seen    = [];
+
+	usort( $members, static fn( int $a, int $b ): int => $holds( $b ) <=> $holds( $a ) );
+
+	foreach ( $members as $member ) {
+		if ( isset( $seen[ $locale( $member ) ] ) && $member !== $post_id ) {
 			$leaving[] = $member;
 		}
 
-		$seen[ $locale ] = true;
+		$seen[ $locale( $member ) ] = true;
 	}
 
-	$left  = jpkcom_simplelang_get_removable( $post_id, $leaving, $can_edit );
-	$set   = jpkcom_simplelang_get_translation_set( $post_id, $left );
-	$moved = [];
-	$taken = array_map( 'jpkcom_simplelang_get_effective_locale', $set );
+	$left    = jpkcom_simplelang_get_removable( $post_id, $leaving, $can_edit );
+	$set     = jpkcom_simplelang_get_translation_set( $post_id, $left );
+	$aside   = jpkcom_simplelang_get_replaced( $set );
+
+	// Some of the removals were refused, so the replacement is still around.
+	if ( in_array( $post_id, $aside, true ) ) {
+		return $outside;
+	}
+
+	$set     = array_values( array_diff( $set, $aside ) );
+	$moved   = [];
+	$refused = [];
+	$taken   = array_map( $locale, array_filter( $set, static fn( int $id ): bool => $id === $post_id || $holds( $id ) ) );
 
 	// Members other than the saved post that the user may not edit.
 	$foreign = static fn( array $ids ): array => array_filter( $ids, static fn( int $id ): bool => $id !== $post_id && ! $can_edit( $id ) );
 
-	// Adds a whole other set when none of its languages is taken.
-	$merge = static function ( array $other ) use ( &$set, &$taken, $left, $foreign ): bool {
-		$other   = array_diff( $other, $set );
-		$locales = array_map( 'jpkcom_simplelang_get_effective_locale', $other );
-		$theirs  = $foreign( $other );
+	// Members without a hold on their language that are in the way of these languages.
+	$idle = static fn( array $ids, array $locales ): array => array_filter(
+		$ids,
+		static fn( int $id ): bool => $id !== $post_id && ! $holds( $id ) && in_array( $locale( $id ), $locales, true )
+	);
 
-		// An own post may join one foreign set, but not connect two of them: their
-		// pages would name each other as translations.
-		if ( $theirs !== [] && $foreign( $set ) !== [] ) {
-			return false;
-		}
+	// Takes posts out of the set: for good when $leave is set and the user may do so.
+	$give_way = static function ( array $ids, bool $leave, array $around = [] ) use ( &$set, &$aside, &$left, $foreign, $can_edit ): void {
+		$around = $foreign( array_diff( array_merge( $set, $around ), $aside ) );
 
-		// $left was checked against the set before it grew. A post that links to one
-		// of them and may not be edited would lose that link.
-		foreach ( $theirs as $member ) {
-			if ( array_intersect( $left, jpkcom_simplelang_get_linked_ids( $member ) ) !== [] ) {
-				return false;
+		foreach ( $ids as $id ) {
+			$held = array_filter( $around, static fn( int $member ): bool => in_array( $id, jpkcom_simplelang_get_linked_ids( $member ), true ) );
+
+			if ( $leave && $held === [] && $can_edit( $id ) ) {
+				$left[] = $id;
+			} else {
+				$aside[] = $id;
 			}
 		}
 
+		$set = array_values( array_diff( $set, $ids ) );
+	};
+
+	$give_way( $idle( $set, $taken ), false );
+
+	// Adds a post with its whole set when none of the languages is taken. Returns why not, or ''.
+	$join = static function ( int $id, array $exclude, bool $leave ) use ( &$set, &$aside, &$left, &$taken, $foreign, $idle, $give_way, $locale, $holds ): string {
+		$other    = jpkcom_simplelang_get_translation_set( $id, $exclude );
+		$replaced = jpkcom_simplelang_get_replaced( $other );
+		$joining  = array_diff( $other, $replaced, $set, $aside );
+		$locales  = array_map( $locale, array_filter( $joining, $holds ) );
+
 		if ( count( $locales ) !== count( array_unique( $locales ) ) || array_intersect( $locales, $taken ) !== [] ) {
-			return false;
+			return 'language';
 		}
 
-		$set   = array_merge( $set, array_values( $other ) );
+		// Whoever holds no language gives way: ours to theirs, then theirs to all others.
+		$ours     = $idle( $set, $locales );
+		$occupied = array_merge( $taken, $locales, array_map( $locale, array_diff( $set, $ours ) ) );
+		$theirs   = [];
+
+		foreach ( $joining as $member ) {
+			if ( $idle( [ $member ], $occupied ) !== [] ) {
+				$theirs[] = $member;
+			}
+
+			$occupied[] = $locale( $member );
+		}
+
+		$joining = array_diff( $joining, $theirs );
+
+		if ( ! in_array( $id, $joining, true ) ) {
+			return 'language';
+		}
+
+		// An own post may join one foreign set, but not connect two of them: their
+		// pages would name each other as translations. Unless they do so already.
+		$strangers = $foreign( array_diff( $set, $ours ) );
+		$known     = $strangers === [];
+
+		foreach ( $foreign( $joining ) as $member ) {
+			// $left was checked against the set before it grew. A post that links to one
+			// of them and may not be edited would lose that link.
+			if ( array_intersect( $left, jpkcom_simplelang_get_linked_ids( $member ) ) !== [] ) {
+				return 'set';
+			}
+
+			foreach ( $strangers as $stranger ) {
+				$known = $known || jpkcom_simplelang_are_linked( $member, $stranger );
+			}
+		}
+
+		if ( ! $known && $foreign( $joining ) !== [] ) {
+			return 'foreign';
+		}
+
+		$give_way( array_merge( $ours, $theirs ), $leave, array_diff( $other, $replaced ) );
+
+		$aside = array_values( array_unique( array_merge( $aside, $replaced ) ) );
+		$set   = array_merge( $set, array_values( $joining ) );
 		$taken = array_merge( $taken, array_values( $locales ) );
 
-		return true;
+		return '';
 	};
 
 	foreach ( $selected as $id ) {
@@ -484,44 +670,61 @@ function jpkcom_simplelang_resolve_translation_set( int $post_id, array $selecte
 			continue;
 		}
 
-		$other = jpkcom_simplelang_get_translation_set( $id, $left );
-
-		if ( $merge( $other ) || in_array( jpkcom_simplelang_get_effective_locale( $id ), $taken, true ) ) {
+		if ( in_array( $locale( $id ), $taken, true ) ) {
+			$refused[ $id ] = 'language';
 			continue;
 		}
 
-		$behind = array_values( array_diff( $other, [ $id ], $set ) );
+		$reason = $join( $id, $left, true );
 
-		if ( ! $can_edit( $id ) ) {
+		if ( $reason === '' ) {
 			continue;
 		}
 
-		foreach ( $behind as $member ) {
-			if ( ! $can_edit( $member ) && in_array( $id, jpkcom_simplelang_get_linked_ids( $member ), true ) ) {
-				continue 2;
-			}
+		// Its set does not fit. The post alone changes over, if nobody else's links stand against it.
+		$old    = jpkcom_simplelang_get_translation_set( $id, $left );
+		$behind = array_values( array_diff( $old, [ $id ], $set, $aside ) );
+		$held   = array_filter( $foreign( $behind ), static fn( int $member ): bool => in_array( $id, jpkcom_simplelang_get_linked_ids( $member ), true ) );
+		$held   = array_diff( $held, $idle( $held, array_merge( $taken, [ $locale( $id ) ] ) ), jpkcom_simplelang_get_replaced( $old ) );
+
+		if ( ! $can_edit( $id ) || $held !== [] ) {
+			$refused[ $id ] = $reason === 'language' ? 'set' : $reason;
+			continue;
 		}
 
+		$give_way( $idle( $set, [ $locale( $id ) ] ), true );
+
+		// These could not be taken out of the old set, and hold no language in the new one.
+		$stay = array_filter( $foreign( $behind ), static fn( int $member ): bool => in_array( $id, jpkcom_simplelang_get_linked_ids( $member ), true ) );
+
+		$aside        = array_merge( $aside, array_values( $stay ) );
 		$set[]        = $id;
-		$taken[]      = jpkcom_simplelang_get_effective_locale( $id );
-		$moved[ $id ] = $behind;
+		$taken[]      = $locale( $id );
+		$moved[ $id ] = array_values( array_diff( $behind, $stay ) );
 	}
 
-	// $set grows while it is walked.
+	// $set changes while it is walked: it grows, and members may give way.
 	$behind = $moved === [] ? [] : array_merge( ...array_values( $moved ) );
+	$walked = [];
 
-	for ( $i = 0; $i < count( $set ); $i++ ) {
-		$neighbours = array_merge( jpkcom_simplelang_get_linked_ids( $set[ $i ] ), jpkcom_simplelang_get_linking_ids( $set[ $i ] ) );
+	while ( array_diff( $set, $walked ) !== [] ) {
+		$member     = array_values( array_diff( $set, $walked ) )[0];
+		$walked[]   = $member;
+		$neighbours = array_unique( array_merge( jpkcom_simplelang_get_linked_ids( $member ), jpkcom_simplelang_get_linking_ids( $member ) ) );
 
-		foreach ( array_diff( array_unique( $neighbours ), $set, $left, $behind ) as $id ) {
-			$merge( jpkcom_simplelang_get_translation_set( $id, array_merge( $left, $behind ) ) );
+		foreach ( $neighbours as $id ) {
+			if ( ! in_array( $id, array_merge( $set, $left, $behind, $aside ), true ) ) {
+				$join( $id, array_merge( $left, $behind ), false );
+			}
 		}
 	}
 
 	return [
-		'set'   => $set,
-		'left'  => $left,
-		'moved' => $moved,
+		'set'     => $set,
+		'aside'   => array_values( array_diff( array_unique( $aside ), $set, $left ) ),
+		'left'    => $left,
+		'moved'   => $moved,
+		'refused' => $refused,
 	];
 }
 
@@ -533,7 +736,7 @@ function jpkcom_simplelang_resolve_translation_set( int $post_id, array $selecte
  * set joins the whole set. Rules: jpkcom_simplelang_resolve_translation_set().
  *
  * @since 1.1.0
- * @since 1.4.0 Merges sets; added $removed and $can_edit.
+ * @since 1.4.0 Merges sets; added $removed, $can_edit and the return value.
  *
  * @param int                      $post_id          The post ID to sync.
  * @param int[]                    $new_translations Array of translation post IDs.
@@ -542,14 +745,15 @@ function jpkcom_simplelang_resolve_translation_set( int $post_id, array $selecte
  * @param callable(int): bool|null $can_edit         Whether links of a post may be removed. Links are only
  *                                                   ever added to a post for which it returns false.
  *                                                   Default: no restriction.
- * @return void
+ * @return array<int, string> Reason per new translation that was refused: 'language', 'foreign' or 'set',
+ *                            see jpkcom_simplelang_resolve_translation_set().
  */
-function jpkcom_simplelang_sync_translations( int $post_id, array $new_translations, ?array $removed = null, ?callable $can_edit = null ): void {
+function jpkcom_simplelang_sync_translations( int $post_id, array $new_translations, ?array $removed = null, ?callable $can_edit = null ): array {
 	// Prevent infinite loops
 	static $syncing = [];
 
 	if ( isset( $syncing[ $post_id ] ) ) {
-		return; // Already syncing this post
+		return []; // Already syncing this post
 	}
 
 	$syncing[ $post_id ] = true;
@@ -574,7 +778,8 @@ function jpkcom_simplelang_sync_translations( int $post_id, array $new_translati
 		};
 
 		foreach ( $result['left'] as $left_id ) {
-			foreach ( $result['set'] as $member ) {
+			// A post that stands aside and may not be edited keeps its links.
+			foreach ( array_merge( $result['set'], array_filter( $result['aside'], $can_edit ) ) as $member ) {
 				$unlink( $left_id, $member );
 			}
 		}
@@ -599,6 +804,29 @@ function jpkcom_simplelang_sync_translations( int $post_id, array $new_translati
 				add_post_meta( $member, '_jpkcom_simplelang_translations', $missing );
 			}
 		}
+
+		// A replacement has to be linked later than the post it replaces, see jpkcom_simplelang_get_replaced().
+		foreach ( $result['aside'] as $old ) {
+			foreach ( $result['set'] as $new ) {
+				if (
+					jpkcom_simplelang_get_effective_locale( $old ) !== jpkcom_simplelang_get_effective_locale( $new )
+					|| jpkcom_simplelang_are_linked( $old, $new )
+				) {
+					continue;
+				}
+
+				foreach ( $result['set'] as $member ) {
+					$order = array_flip( jpkcom_simplelang_get_linked_ids( $member ) );
+
+					if ( isset( $order[ $old ], $order[ $new ] ) && $order[ $new ] < $order[ $old ] && ( $member === $post_id || $can_edit( $member ) ) ) {
+						delete_post_meta( $member, '_jpkcom_simplelang_translations', $new );
+						add_post_meta( $member, '_jpkcom_simplelang_translations', $new );
+					}
+				}
+			}
+		}
+
+		return $result['refused'];
 	} finally {
 		unset( $syncing[ $post_id ] );
 	}
@@ -731,29 +959,99 @@ function jpkcom_simplelang_render_translation_options( array $post_ids, array $l
 		printf( '<optgroup label="%s">', esc_attr( jpkcom_simplelang_get_language_name( (string) $locale ) ) );
 
 		foreach ( $posts as $translation_post ) {
-			$id     = $translation_post->ID;
-			$label  = $translation_post->post_title;
-			$status = $translation_post->post_status;
-
-			if ( ! in_array( $status, jpkcom_simplelang_get_offered_statuses(), true ) && ! current_user_can( 'read_post', $id ) ) {
-				/* translators: %d: post ID. */
-				$label = sprintf( __( 'Post %d, not visible to you', 'jpkcom-simple-lang' ), $id );
-			} elseif ( $status !== 'publish' ) {
-				$status_object = get_post_status_object( $status );
-				$label        .= ' (' . ( $status_object->label ?? $status ) . ')';
-			}
+			$id = $translation_post->ID;
 
 			printf(
 				'<option value="%1$d"%2$s%3$s>%4$s</option>',
 				$id,
 				in_array( $id, $linked, true ) ? ' selected="selected"' : '',
 				in_array( $id, $locked, true ) ? ' disabled="disabled"' : '',
-				esc_html( $label )
+				esc_html( jpkcom_simplelang_get_translation_label( $translation_post ) )
 			);
 		}
 
 		echo '</optgroup>';
 	}
+}
+
+/**
+ * Get the name of the transient that holds the posts refused in the last save
+ *
+ * One per post and user. Not deleted when it is shown: the block editor follows
+ * the redirect after saving the meta boxes and renders the whole edit screen
+ * unseen, before the script asks for the box.
+ *
+ * @since 1.4.0
+ *
+ * @param int $post_id The post that was saved.
+ * @return string Transient name.
+ */
+function jpkcom_simplelang_get_refused_key( int $post_id ): string {
+	return 'jpkcom_simplelang_refused_' . $post_id . '_' . get_current_user_id();
+}
+
+/**
+ * Say which posts the last save refused to link, and why
+ *
+ * @since 1.4.0
+ *
+ * @param int   $post_id Post being edited.
+ * @param int[] $linked  Linked posts.
+ * @return void
+ */
+function jpkcom_simplelang_render_refused_translations( int $post_id, array $linked ): void {
+	$refused = get_transient( jpkcom_simplelang_get_refused_key( $post_id ) );
+	$refused = is_array( $refused ) ? array_diff_key( $refused, array_flip( $linked ) ) : [];
+	$reasons = [
+		/* translators: %s: one or more post titles. */
+		'language' => __( 'Not linked, because the language is already taken: %s', 'jpkcom-simple-lang' ),
+		/* translators: %s: one or more post titles. */
+		'foreign'  => __( 'Not linked, because this would connect two sets of posts you may not edit: %s', 'jpkcom-simple-lang' ),
+		/* translators: %s: one or more post titles. */
+		'set'      => __( 'Not linked, because this would take apart a set of posts you may not edit: %s', 'jpkcom-simple-lang' ),
+	];
+
+	foreach ( $reasons as $reason => $message ) {
+		$titles = [];
+
+		foreach ( array_keys( $refused, $reason, true ) as $id ) {
+			$refused_post = get_post( $id );
+
+			if ( $refused_post instanceof WP_Post ) {
+				$titles[] = jpkcom_simplelang_get_translation_label( $refused_post );
+			}
+		}
+
+		if ( $titles !== [] ) {
+			printf(
+				'<div class="notice notice-warning inline" role="alert"><p>%s</p></div>',
+				esc_html( sprintf( $message, implode( ', ', $titles ) ) )
+			);
+		}
+	}
+}
+
+/**
+ * Get the label of a post in the translation links meta box
+ *
+ * @since 1.4.0
+ *
+ * @param WP_Post $post Post to name.
+ * @return string Title with the status, or a neutral label when the user may not read the post.
+ */
+function jpkcom_simplelang_get_translation_label( WP_Post $post ): string {
+	if ( ! in_array( $post->post_status, jpkcom_simplelang_get_offered_statuses(), true ) && ! current_user_can( 'read_post', $post->ID ) ) {
+		/* translators: %d: post ID. */
+		return sprintf( __( 'Post %d, not visible to you', 'jpkcom-simple-lang' ), $post->ID );
+	}
+
+	if ( $post->post_status === 'publish' ) {
+		return $post->post_title;
+	}
+
+	$status_object = get_post_status_object( $post->post_status );
+
+	return $post->post_title . ' (' . ( $status_object->label ?? $post->post_status ) . ')';
 }
 
 /**
@@ -807,13 +1105,16 @@ function jpkcom_simplelang_render_translation_fields( WP_Post $post ): void {
 		)
 	);
 
+	jpkcom_simplelang_render_refused_translations( $post->ID, $linked );
+
 	/*
 	 * What the form was rendered with. The save handler treats only a post that
-	 * was offered as linked, or was deselected by the script, as removed.
+	 * was offered as linked, or was deselected by the script, as removed. Locked
+	 * posts are left out: a browser does not submit a disabled option.
 	 */
 	printf(
 		'<input type="hidden" name="jpkcom_simplelang_translations_linked" value="%s" />',
-		esc_attr( implode( ',', $linked ) )
+		esc_attr( implode( ',', array_diff( $linked, $locked ) ) )
 	);
 	echo '<input type="hidden" name="jpkcom_simplelang_translations_removed" value="" />';
 
@@ -1025,12 +1326,19 @@ add_action( 'save_post', function( int $post_id, WP_Post $post ): void {
 	$form = jpkcom_simplelang_read_translation_form( $_POST, $post_id );
 
 	// Sync bidirectionally. Links of posts the user may not edit are only added to.
-	jpkcom_simplelang_sync_translations(
+	$refused = jpkcom_simplelang_sync_translations(
 		$post_id,
 		$form['selected'],
 		$form['removed'],
 		static fn( int $id ): bool => current_user_can( 'edit_post', $id )
 	);
+
+	// The meta box is rendered in another request.
+	if ( $refused !== [] ) {
+		set_transient( jpkcom_simplelang_get_refused_key( $post_id ), $refused, 5 * MINUTE_IN_SECONDS );
+	} else {
+		delete_transient( jpkcom_simplelang_get_refused_key( $post_id ) );
+	}
 
 }, 10, 2 );
 
@@ -1076,6 +1384,71 @@ add_action( 'wp_head', function(): void {
 }, 1 );
 
 /**
+ * Leave out versions that were replaced by another post of their language
+ *
+ * Applies when a replaced post is published again, see
+ * jpkcom_simplelang_get_replaced(): its page gets no tags, and the other pages
+ * name the replacement. Works on the hreflang value and on published posts only.
+ * A linked page that names another post for the language of this one is left out
+ * as well: search engines ignore a pair that is not confirmed by both sides.
+ *
+ * A page that shares its language with a post it is linked with is not affected;
+ * there the first version wins, as before.
+ *
+ * @since 1.4.0
+ *
+ * @param int       $post_id  The current post ID.
+ * @param WP_Post[] $versions Published versions including the current post, in link order.
+ * @return WP_Post[] Versions to annotate. Empty when the current post was replaced.
+ */
+function jpkcom_simplelang_drop_replaced_versions( int $post_id, array $versions ): array {
+	$tag      = static fn( int $id ): string => jpkcom_simplelang_get_bcp47( jpkcom_simplelang_get_effective_locale( $id ) );
+	$links    = static fn( int $id ): array => array_map( 'intval', (array) get_post_meta( $id, '_jpkcom_simplelang_translations', false ) );
+	$ids      = array_map( static fn( WP_Post $post ): int => (int) $post->ID, $versions );
+	$partners = array_values( array_diff( $ids, [ $post_id ] ) );
+
+	// Whether $new, linked later by $member, replaced $old.
+	$replaces = static fn( int $new, int $old, int $member ): bool => $new !== $old
+		&& $tag( $new ) === $tag( $old )
+		&& in_array( $member, $links( $new ), true )
+		&& ! in_array( $old, $links( $new ), true )
+		&& ! in_array( $new, $links( $old ), true );
+
+	$dropped = [];
+
+	foreach ( $partners as $position => $old ) {
+		foreach ( array_slice( $partners, $position + 1 ) as $new ) {
+			if ( $replaces( $new, $old, $post_id ) ) {
+				$dropped[] = $old;
+			}
+		}
+	}
+
+	// Posts the partners link to and this page does not. None in a complete set.
+	$others = array_diff( array_merge( [], ...array_map( $links, $partners ) ), $links( $post_id ), [ $post_id ] );
+	$others = array_map( static fn( WP_Post $post ): int => (int) $post->ID, jpkcom_simplelang_get_translation_posts( $others ) );
+
+	foreach ( $others === [] ? [] : $partners as $partner ) {
+		$linked = $links( $partner );
+		$own    = array_search( $post_id, $linked, true );
+		$newer  = $own === false ? $linked : array_slice( $linked, $own + 1 );
+
+		foreach ( array_intersect( $newer, $others ) as $new ) {
+			if ( $replaces( $new, $post_id, $partner ) ) {
+				$dropped[] = $partner;
+			}
+		}
+	}
+
+	// Nobody is left who names this page.
+	if ( $partners !== [] && array_diff( $partners, $dropped ) === [] ) {
+		return [];
+	}
+
+	return array_values( array_filter( $versions, static fn( WP_Post $post ): bool => ! in_array( (int) $post->ID, $dropped, true ) ) );
+}
+
+/**
  * Generate and output hreflang tags
  *
  * Creates hreflang link tags for all translations including the current post.
@@ -1098,6 +1471,7 @@ function jpkcom_simplelang_output_hreflang_tags( int $post_id, array $translatio
 
 	// Get all posts in a single query
 	$version_posts = jpkcom_simplelang_get_translation_posts( $all_versions );
+	$version_posts = jpkcom_simplelang_drop_replaced_versions( $post_id, $version_posts );
 
 	$default_locale = jpkcom_simplelang_get_site_default_locale();
 

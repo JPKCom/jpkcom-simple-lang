@@ -29,6 +29,7 @@ register_shutdown_function(
 );
 define( 'JPKCOM_SIMPLELANG_PLUGIN_URL', 'https://example.test/' );
 define( 'JPKCOM_SIMPLELANG_VERSION', '0' );
+define( 'MINUTE_IN_SECONDS', 60 );
 
 /** Post types: name => exclude_from_search. */
 $GLOBALS['types']   = [ 'post' => false, 'page' => false, 'hidden' => true, 'attachment' => false ];
@@ -170,8 +171,8 @@ function get_post_status_object( string $status ): object {
 	return (object) [ 'label' => $status ];
 }
 function _prime_post_caches( array $ids, bool $terms = true, bool $meta = true ): void {}
-function get_post_meta( int $id, string $key = '', bool $single = false ): mixed {
-	$values = $GLOBALS['meta'][ $id ][ $key ] ?? [];
+function get_post_meta( int $post_id, string $key = '', bool $single = false ): mixed {
+	$values = $GLOBALS['meta'][ $post_id ][ $key ] ?? [];
 
 	return $single ? ( $values[0] ?? '' ) : array_values( $values );
 }
@@ -187,6 +188,9 @@ function current_user_can( string $cap, mixed ...$args ): bool {
 	}
 
 	return isset( $GLOBALS['posts'][ $args[0] ] ) && ! in_array( $args[0], $GLOBALS['locked'], true );
+}
+function get_the_title( WP_Post $post ): string {
+	return $post->post_title;
 }
 function get_permalink( mixed $id = 0 ): string {
 	return 'https://example.test/' . $id . '/';
@@ -246,6 +250,18 @@ function selected( mixed $a, mixed $b = true ): string {
 	echo $a === $b ? ' selected="selected"' : '';
 	return '';
 }
+function get_current_user_id(): int {
+	return 1;
+}
+function get_transient( string $name ): mixed {
+	return $GLOBALS['transients'][ $name ] ?? false;
+}
+function set_transient( string $name, mixed $value, int $seconds ): void {
+	$GLOBALS['transients'][ $name ] = $value;
+}
+function delete_transient( string $name ): void {
+	unset( $GLOBALS['transients'][ $name ] );
+}
 function checked( mixed $a, mixed $b = true ): void {}
 function wp_enqueue_script( mixed ...$args ): void {}
 function add_meta_box( string $id, string $title, callable $callback, string $type, mixed ...$args ): void {
@@ -255,6 +271,7 @@ function add_meta_box( string $id, string $title, callable $callback, string $ty
 require dirname( __DIR__ ) . '/includes/frontend-language.php';
 require dirname( __DIR__ ) . '/includes/admin-settings.php';
 require dirname( __DIR__ ) . '/includes/hreflang-translations.php';
+require dirname( __DIR__ ) . '/includes/abilities.php';
 
 $passed = 0;
 $failed = 0;
@@ -280,7 +297,7 @@ function site( array $posts, array $locked = [], array $unread = [] ): void {
 	$GLOBALS['meta']   = [];
 	$GLOBALS['locked'] = $locked;
 	$GLOBALS['unread'] = $unread;
-	unset( $GLOBALS['options']['sticky_posts'] );
+	unset( $GLOBALS['options']['sticky_posts'], $GLOBALS['transients'] );
 
 	foreach ( $posts as $id => $post ) {
 		$GLOBALS['posts'][ $id ] = new WP_Post(
@@ -358,6 +375,23 @@ function tags( int $id, array $links ): array {
 	jpkcom_simplelang_output_hreflang_tags( $id, $links );
 	preg_match_all( '/hreflang="([^"]+)" href="[^"]*\/(\d+)\/"/', (string) ob_get_clean(), $found );
 	return array_combine( $found[1], array_map( 'intval', $found[2] ) );
+}
+
+/** href per hreflang value on the page of a post with its stored links. */
+function page( int $id ): array {
+	$links = get_post_meta( $id, '_jpkcom_simplelang_translations' );
+	return $links === [] ? [] : tags( $id, $links );
+}
+
+/** Change the status of a post outside the meta box. */
+function status( int $id, string $status ): void {
+	$GLOBALS['posts'][ $id ]->post_status = $status;
+}
+
+/** What the box says about refused posts. */
+function refused( int $id ): string {
+	preg_match_all( '/<div class="notice[^>]*><p>(.*?)<\/p>/', box( $id ), $found );
+	return implode( ' | ', $found[1] );
 }
 
 echo "jpkcom-simple-lang: translation links\n";
@@ -506,6 +540,203 @@ foreach ( [ 'private', 'trash', 'archived' ] as $status ) {
 site( [ 1 => [ 'de_DE', [ 2 ] ], 2 => [ 'en_US', [ 1 ], 'private' ] ], [ 2 ], [ 2 ] );
 check( 'the title of a private post stays hidden from users who may not read it', str_contains( box( 1 ), 'Title 2' ), false );
 check( 'the post is still listed', str_contains( box( 1 ), 'value="2"' ), true );
+
+/* --- a replaced post gives its language free ------------------------------------ */
+
+$pair = static fn( string $status ): array => [ 1 => [ 'de_DE', [ 2 ] ], 2 => [ 'fr_FR', [ 1 ], $status ], 3 => [ 'fr_FR' ] ];
+foreach ( [ 'trash', 'private', 'archived' ] as $status ) {
+	foreach ( [ 'from the page' => [ 1, 3 ], 'from the replacement' => [ 3, 1 ] ] as $side => [ $saved, $add ] ) {
+		site( $pair( $status ) );
+		save( $saved, [ $add ] );
+		check( "a {$status} post leaves for its replacement, {$side}", links(), [ 1 => [ 3 ], 2 => [], 3 => [ 1 ] ] );
+		check( '  without a message', refused( $saved ), '' );
+
+		site( $pair( $status ), [ 2 ] );
+		save( $saved, [ $add ] );
+		check( "a foreign {$status} post keeps its links and does not count, {$side}", links(), [ 1 => [ 2, 3 ], 2 => [ 1 ], 3 => [ 1 ] ] );
+		check( '  without a message', refused( $saved ), '' );
+		check( '  and the page names the replacement', page( 1 ), [ 'de-DE' => 1, 'fr-FR' => 3, 'x-default' => 1 ] );
+		$before = links();
+		save( 1 );
+		save( 3 );
+		check( '  also after both were saved again', links(), $before );
+	}
+}
+
+foreach ( [ 'draft', 'pending', 'future', 'publish' ] as $status ) {
+	site( $pair( $status ) );
+	$before = links();
+	save( 1, [ 3 ] );
+	check( "a {$status} post holds its language", links(), $before );
+	check( '  and the box says so', refused( 1 ), 'Not linked, because the language is already taken: Title 3' );
+	site( $pair( $status ) );
+	save( 3, [ 1 ] );
+	check( '  from the other side the page changes over', links(), [ 1 => [ 3 ], 2 => [], 3 => [ 1 ] ] );
+	site( $pair( $status ), [ 2 ] );
+	$before = links();
+	save( 3, [ 1 ] );
+	check( '  unless the post is foreign', links(), $before );
+	check( '  which the box says as well', refused( 3 ), 'Not linked, because this would take apart a set of posts you may not edit: Title 1' );
+}
+
+// The whole set belongs to somebody else, only the replacement is the user's own.
+$three = [ 1 => [ 'de_DE', [ 2, 4 ] ], 2 => [ 'fr_FR', [ 1, 4 ], 'trash' ], 3 => [ 'fr_FR' ], 4 => [ 'en_US', [ 1, 2 ] ], 5 => [ 'it_IT' ] ];
+site( $three, [ 1, 2, 4 ] );
+save( 3, [ 1 ] );
+check( 'an own replacement joins a foreign set', links(), [ 1 => [ 2, 3, 4 ], 2 => [ 1, 4 ], 3 => [ 1, 4 ], 4 => [ 1, 2, 3 ], 5 => [] ] );
+save( 5, [ 4 ] );
+check( 'a post that joins later is not linked to the replaced one', links(), [ 1 => [ 2, 3, 4, 5 ], 2 => [ 1, 4 ], 3 => [ 1, 4, 5 ], 4 => [ 1, 2, 3, 5 ], 5 => [ 1, 3, 4 ] ] );
+site( $three );
+save( 3, [ 4 ] );
+check( 'with rights the replaced post leaves the whole set', links(), [ 1 => [ 3, 4 ], 2 => [], 3 => [ 1, 4 ], 4 => [ 1, 3 ], 5 => [] ] );
+site( $three, [ 4 ] );
+save( 1, [ 3 ] );
+check( 'a post that a foreign one links to stands aside instead', links(), [ 1 => [ 2, 3, 4 ], 2 => [ 1, 4 ], 3 => [ 1, 4 ], 4 => [ 1, 2, 3 ], 5 => [] ] );
+
+// Own page, foreign old version, foreign replacement: the old one is no stranger to protect.
+site( $pair( 'trash' ), [ 2, 3 ] );
+save( 1, [ 3 ] );
+check( 'a foreign replacement can be linked', links(), [ 1 => [ 2, 3 ], 2 => [ 1 ], 3 => [ 1 ] ] );
+
+// The rest of the set does not fit, and the old version is in the trash.
+site( [ 1 => [ 'de_DE', [ 2, 3 ] ], 2 => [ 'fr_FR', [ 1, 3 ], 'trash' ], 3 => [ 'en_US', [ 1, 2 ] ], 4 => [ 'fr_FR', [ 5 ] ], 5 => [ 'en_US', [ 4 ] ] ], [ 2 ] );
+save( 4, [ 1 ] );
+check( 'a page changes over although a foreign post in the trash links to it', links(), [ 1 => [ 2, 4, 5 ], 2 => [ 1, 3 ], 3 => [ 2 ], 4 => [ 1, 5 ], 5 => [ 1, 4 ] ] );
+
+// A private page does not push the live version of its language out.
+site( [ 1 => [ 'fr_FR', [ 2, 3 ], 'private' ], 2 => [ 'de_DE', [ 1, 3 ] ], 3 => [ 'fr_FR', [ 1, 2 ] ] ] );
+$before = links();
+save( 1 );
+check( 'saving a private post does not remove a published one', links(), $before );
+save( 2 );
+check( 'saving the page keeps the published one', links(), [ 1 => [], 2 => [ 3 ], 3 => [ 2 ] ] );
+
+/* --- a replaced post comes back ---------------------------------------------------- */
+
+site( $pair( 'trash' ) );
+save( 1, [ 3 ] );
+status( 2, 'publish' );
+check( 'restored after it left: the page names the replacement', page( 1 ), [ 'de-DE' => 1, 'fr-FR' => 3, 'x-default' => 1 ] );
+check( '  and the restored post nobody', page( 2 ), [] );
+
+foreach ( [ 'from the page' => [ 1, 3 ], 'from the replacement' => [ 3, 1 ] ] as $side => [ $saved, $add ] ) {
+	site( $three, [ 2 ] );
+	save( $saved, [ $add ] );
+	$tags = [ 'de-DE' => 1, 'en-US' => 4, 'fr-FR' => 3, 'x-default' => 1 ];
+
+	foreach ( [ 'draft', 'publish' ] as $status ) {
+		status( 2, $status );
+		check( "a foreign post restored as {$status} changes nothing, replaced {$side}", [ page( 1 ), page( 3 ), page( 4 ) ], [ $tags, $tags, $tags ] );
+	}
+
+	check( '  and gets no tags of its own', page( 2 ), [] );
+
+	$GLOBALS['locked'] = [];
+	$before            = links();
+	foreach ( [ 1, 2, 3, 4 ] as $id ) {
+		save( $id );
+	}
+	check( '  saving any of the posts keeps it that way', links(), $before );
+	save( 2, [ 5 ] );
+	check( '  the restored post brings nobody in', links(), $before );
+	check( '  and says why', refused( 2 ), 'Not linked, because the language is already taken: Title 5' );
+	save( 1, [], [ 3 ] );
+	check( '  without the replacement it is a member again', links(), [ 1 => [ 2, 4 ], 2 => [ 1, 4 ], 3 => [], 4 => [ 1, 2 ], 5 => [] ] );
+	check( '  with tags', page( 2 ), [ 'de-DE' => 1, 'en-US' => 4, 'fr-FR' => 2, 'x-default' => 1 ] );
+}
+
+site( $three, [ 2 ] );
+save( 1, [ 3 ] );
+status( 2, 'publish' );
+status( 3, 'draft' );
+check( 'as long as the replacement is a draft, the restored post is named', page( 1 )['fr-FR'], 2 );
+check( '  and has tags', page( 2 )['fr-FR'], 2 );
+status( 3, 'publish' );
+$GLOBALS['locked'] = [];
+save( 2, [], [ 1, 4 ] );
+check( 'a restored post can take its own links away', links(), [ 1 => [ 3, 4 ], 2 => [], 3 => [ 1, 4 ], 4 => [ 1, 3 ], 5 => [] ] );
+
+// Replaced with 1.3.4: the old post was overwritten on the page, but still links to it.
+site( [ 1 => [ 'de_DE', [ 3 ] ], 2 => [ 'fr_FR', [ 1 ] ], 3 => [ 'fr_FR', [ 1 ] ] ] );
+check( 'restored after an older version replaced it: no tags', page( 2 ), [] );
+
+// The new post was linked in one direction before the old one, which makes the order wrong.
+site( [ 1 => [ 'de_DE', [ 3, 2 ] ], 2 => [ 'fr_FR', [ 1 ], 'trash' ], 3 => [ 'fr_FR' ] ], [ 2 ] );
+save( 3, [ 1 ] );
+status( 2, 'publish' );
+check( 'the replacement wins whatever was linked first', [ page( 1 )['fr-FR'], page( 2 ), page( 3 )['fr-FR'] ], [ 3, [], 3 ] );
+
+// The replaced post still links to a page that has moved to another set.
+site( [ 1 => [ 'it_IT', [ 2, 4 ], 'trash' ], 2 => [ 'de_DE', [ 1, 4 ] ], 3 => [ 'fr_FR', [ 5 ] ], 4 => [ 'fr_FR', [ 1, 2 ] ], 5 => [ 'it_IT', [ 3 ] ] ], [ 1 ] );
+save( 3, [ 2 ] );
+$expected = [ 1 => [ 2, 4 ], 2 => [ 1, 3, 5 ], 3 => [ 2, 5 ], 4 => [ 1 ], 5 => [ 2, 3 ] ];
+check( 'a replaced post does not join its old set with the new one', links(), $expected );
+save( 3 );
+save( 4 );
+check( '  also when both are saved again', links(), $expected );
+status( 1, 'publish' );
+check( '  restored, it is named by its old set only', [ page( 1 ), page( 2 )['it-IT'], page( 4 )['it-IT'] ], [ [ 'fr-FR' => 4, 'it-IT' => 1 ], 5, 1 ] );
+
+// Greyed out options are not submitted; that is no removal.
+site( [ 1 => [ 'fr_FR', [ 4 ], 'trash' ], 2 => [ 'it_IT', [ 3, 4 ] ], 3 => [ 'fr_FR', [ 2, 4 ] ], 4 => [ 'de_DE', [ 1, 2, 3 ] ], 5 => [ 'en_US', [ 6 ] ], 6 => [ 'es_ES', [ 5 ] ] ], [ 1 ] );
+$before = links();
+foreach ( [ 2, 3, 4 ] as $id ) {
+	save( $id );
+}
+check( 'an unchanged save next to a replaced post keeps all links', links(), $before );
+save( 3, [], [ 4 ] );
+check( 'a replaced post does not keep others from leaving', links(), [ 1 => [ 4 ], 2 => [ 3 ], 3 => [ 2 ], 4 => [ 1 ], 5 => [ 6 ], 6 => [ 5 ] ] );
+
+// A broken set in which every single removal is refused, but not all of them together.
+site( [ 1 => [ 'de_DE', [ 2, 3 ] ], 2 => [ 'fr_FR', [ 1, 4 ] ], 3 => [ 'it_IT', [ 1, 4 ] ], 4 => [ 'de_DE', [ 2, 3 ] ] ], [ 4 ] );
+$before = links();
+save( 1 );
+check( 'greyed out links survive a save, whatever the set looks like', array_intersect_key( links(), [ 1 => 1 ] ), [ 1 => [ 2, 3 ] ] );
+
+// Two linked posts of one language, as before.
+site( [ 1 => [ 'de_DE', [ 2, 3 ] ], 2 => [ 'fr_FR', [ 1, 3 ] ], 3 => [ 'fr_FR', [ 1, 2 ] ] ] );
+check( 'of two linked posts of one language the first is named', [ page( 1 )['fr-FR'], page( 2 )['fr-FR'], page( 3 )['fr-FR'] ], [ 2, 2, 3 ] );
+
+/* --- why a post was not linked ------------------------------------------------------- */
+
+site( [ 6 => [ 'de_DE' ], 7 => [ 'fr_FR' ], 8 => [ 'fr_FR', [], 'draft' ], 9 => [ 'it_IT', [], 'draft' ] ], [ 6, 7 ] );
+save( 9, [ 6, 7 ] );
+check( 'the box names a post that would connect two foreign sets', refused( 9 ), 'Not linked, because this would connect two sets of posts you may not edit: Title 7' );
+check( '  once more when it is rendered again', refused( 9 ), 'Not linked, because this would connect two sets of posts you may not edit: Title 7' );
+save( 9 );
+check( '  and not after the next save', refused( 9 ), '' );
+site( [ 1 => [ 'de_DE' ], 2 => [ 'fr_FR' ], 3 => [ 'fr_FR', [], 'draft' ], 4 => [ 'de_DE' ] ] );
+save( 1, [ 2, 3, 4 ] );
+check( 'one sentence for all posts with the same reason', refused( 1 ), 'Not linked, because the language is already taken: Title 3 (draft), Title 4' );
+status( 3, 'private' );
+$GLOBALS['unread'] = [ 3 ];
+check( 'without the title of a post that has become private', refused( 1 ), 'Not linked, because the language is already taken: Post 3, not visible to you, Title 4' );
+
+/* --- foreign posts that are linked already ---------------------------------------------- */
+
+// Broken by 1.3.4 when 3 was linked to 1 only.
+$broken = [ 1 => [ 'de_DE', [ 3 ] ], 2 => [ 'en_US', [ 1 ] ], 3 => [ 'fr_FR', [ 1 ] ] ];
+$healed = [ 1 => [ 2, 3 ], 2 => [ 1, 3 ], 3 => [ 1, 2 ] ];
+foreach ( [ 'selected' => [ 2 ], 'not selected' => [] ] as $label => $add ) {
+	foreach ( [ 'without' => [ 1, 2 ], 'with' => [] ] as $rights => $locked ) {
+		site( $broken, $locked );
+		save( 3, $add );
+		check( "a broken set is completed {$rights} rights, the missing post {$label}", links(), $healed );
+	}
+}
+site( [ 1 => [ 'de_DE', [ 2 ] ], 2 => [ 'en_US' ], 3 => [ 'fr_FR' ] ], [ 1, 2 ] );
+save( 3, [ 1, 2 ] );
+check( 'the link may point in either direction', links(), $healed );
+check( '  and there is nothing to report', refused( 3 ), '' );
+
+/* --- the report of the ability ------------------------------------------------------------ */
+
+site( $three, [ 2 ] );
+save( 1, [ 3 ] );
+$report = static fn(): array => (array) jpkcom_simplelang_ability_inspect_set( [ 1, 2, 3, 4 ], 'de-DE', get_available_languages() );
+check( 'a replaced post in the trash is no finding', $report()['has_issues'], false );
+status( 2, 'publish' );
+check( 'a replaced post that is published again is one', array_keys( (array) $report()['issues'] ), [ 'tag_collision' ] );
 
 /* --- several saves from one block editor session -------------------------------- */
 
