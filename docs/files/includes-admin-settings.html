@@ -155,6 +155,13 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_available_post_types">jpkcom_simplelang_get_available_post_types()</a>
+    <span>
+                                &nbsp;: array&lt;string, string|<abbr title="\WP_Post_Type">WP_Post_Type</abbr>&gt;    </span>
+</dt>
+<dd>Get the post types that can be enabled</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_simplelang_sanitize_post_types">jpkcom_simplelang_sanitize_post_types()</a>
     <span>
                                 &nbsp;: array&lt;int, string&gt;    </span>
@@ -187,6 +194,70 @@
 
         </h3>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_available_post_types">
+        jpkcom_simplelang_get_available_post_types()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_available_post_types" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-settings.php"><a href="files/includes-admin-settings.html"><abbr title="includes/admin-settings.php">admin-settings.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">91</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the post types that can be enabled</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_available_post_types</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$output</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'names'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, string|<abbr title="\WP_Post_Type">WP_Post_Type</abbr>&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>Every public type except attachments: WordPress fires no save_post for them,
+so neither meta box could ever save, and their status <code class="prettyprint">inherit</code> keeps them out
+of the hreflang tags.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$output</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">'names'</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Either 'names' or 'objects', as for get_post_types().</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_available_post_types_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_available_post_types_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string, string|<abbr title="\WP_Post_Type">WP_Post_Type</abbr>&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Post types keyed by name.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_sanitize_post_types">
         jpkcom_simplelang_sanitize_post_types()
         <a href="namespaces/default.html#function_jpkcom_simplelang_sanitize_post_types" class="headerlink"><i class="fas fa-link"></i></a>
@@ -195,7 +266,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-settings.php"><a href="files/includes-admin-settings.html"><abbr title="includes/admin-settings.php">admin-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">89</span>
+    <span class="phpdocumentor-element-found-in__line">105</span>
 
     </aside>
 
@@ -257,7 +328,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-settings.php"><a href="files/includes-admin-settings.html"><abbr title="includes/admin-settings.php">admin-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">121</span>
+    <span class="phpdocumentor-element-found-in__line">137</span>
 
     </aside>
 
@@ -299,7 +370,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-settings.php"><a href="files/includes-admin-settings.html"><abbr title="includes/admin-settings.php">admin-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">164</span>
+    <span class="phpdocumentor-element-found-in__line">180</span>
 
     </aside>
 
@@ -355,6 +426,7 @@
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_enabled_post_types_field">jpkcom_simplelang_enabled_post_types_field()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_available_post_types">jpkcom_simplelang_get_available_post_types()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_sanitize_post_types">jpkcom_simplelang_sanitize_post_types()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_settings_page">jpkcom_simplelang_settings_page()</a></li>
                                             </ul>

@@ -146,6 +146,11 @@ Search.appendIndex(
             "summary": "Register\u0020both\u0020abilities.",
             "url": "namespaces/default.html#function_jpkcom_simplelang_register_abilities"
         },                {
+            "fqsen": "\\jpkcom_simplelang_get_available_post_types\u0028\u0029",
+            "name": "jpkcom_simplelang_get_available_post_types",
+            "summary": "Get\u0020the\u0020post\u0020types\u0020that\u0020can\u0020be\u0020enabled",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_available_post_types"
+        },                {
             "fqsen": "\\jpkcom_simplelang_sanitize_post_types\u0028\u0029",
             "name": "jpkcom_simplelang_sanitize_post_types",
             "summary": "Sanitize\u0020post\u0020types\u0020array",
@@ -251,6 +256,26 @@ Search.appendIndex(
             "summary": "Fetch\u0020and\u0020decode\u0020a\u0020remote\u0020manifest\u0020file.",
             "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#method_get_remote_manifest"
         },                {
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003Acheck_again\u0028\u0029",
+            "name": "check_again",
+            "summary": "\u0022Check\u0020again\u0022\u0020on\u0020the\u0020Updates\u0020screen\u003A\u0020ask\u0020for\u0020every\u0020member\u0027s\u0020manifest\u0020now.",
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#method_check_again"
+        },                {
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003Ais_due\u0028\u0029",
+            "name": "is_due",
+            "summary": "Whether\u0020\u0022Check\u0020again\u0022\u0020asked\u0020for\u0020this\u0020manifest\u0020and\u0020it\u0020was\u0020not\u0020fetched\u0020since.",
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#method_is_due"
+        },                {
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024recheck",
+            "name": "recheck",
+            "summary": "",
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#property_recheck"
+        },                {
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003Aset_recheck\u0028\u0029",
+            "name": "set_recheck",
+            "summary": "Store\u0020the\u0020state\u0020of\u0020\u0022Check\u0020again\u0022.",
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#method_set_recheck"
+        },                {
             "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003Aremember_failure\u0028\u0029",
             "name": "remember_failure",
             "summary": "Back\u0020off\u0020after\u0020a\u0020failed\u0020manifest\u0020fetch.",
@@ -275,6 +300,16 @@ Search.appendIndex(
             "name": "check_update",
             "summary": "Inject\u0020update\u0020information\u0020for\u0020every\u0020family\u0020member.",
             "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#method_check_update"
+        },                {
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003Ais_update_requested\u0028\u0029",
+            "name": "is_update_requested",
+            "summary": "Whether\u0020this\u0020request\u0020is\u0020an\u0020update\u0020of\u0020this\u0020plugin\u0020that\u0020someone\u0020clicked,\u0020or\nnamed\u0020on\u0020the\u0020command\u0020line\u0020of\u0020WP\u002DCLI.",
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#method_is_update_requested"
+        },                {
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003Ais_named_in_cli_update\u0028\u0029",
+            "name": "is_named_in_cli_update",
+            "summary": "Whether\u0020this\u0020process\u0020is\u0020\u0060wp\u0020plugin\u0020update\u0020\u003Cplugin\u003E...\u0060\u0020and\u0020names\u0020this\u0020plugin.",
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#method_is_named_in_cli_update"
         },                {
             "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003Aentry\u0028\u0029",
             "name": "entry",
@@ -358,13 +393,23 @@ Search.appendIndex(
         },                {
             "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003AREAD_FETCH_BUDGET",
             "name": "READ_FETCH_BUDGET",
-            "summary": "Uncached\u0020manifest\u0020fetches\u0020allowed\u0020per\u0020request\u0020while\u0020rendering\u0020update\u0020data.",
+            "summary": "Manifest\u0020fetches\u0020allowed\u0020per\u0020request\u0020while\u0020rendering\u0020update\u0020data.",
             "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#constant_READ_FETCH_BUDGET"
         },                {
             "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003ASLOW_FETCH_SECONDS",
             "name": "SLOW_FETCH_SECONDS",
             "summary": "A\u0020successful\u0020fetch\u0020slower\u0020than\u0020this\u0020\u0028seconds\u0029\u0020also\u0020trips\u0020the\u0020host\u0020breaker.",
             "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#constant_SLOW_FETCH_SECONDS"
+        },                {
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003ARECHECK_SECONDS",
+            "name": "RECHECK_SECONDS",
+            "summary": "\u0022Check\u0020again\u0022\u0020starts\u0020no\u0020further\u0020fetch\u0020after\u0020this\u0020many\u0020seconds.\u0020The\u0020value\u0020is\nwhat\u0020a\u0020cold\u0020read\u0020may\u0020already\u0020take\u0020before\u0020its\u0020last\u0020fetch\u003A\u0020READ_FETCH_BUDGET\u0020\u002D\u00201\nfetches\u0020just\u0020below\u0020SLOW_FETCH_SECONDS.",
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#constant_RECHECK_SECONDS"
+        },                {
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003ARECHECK_KEY",
+            "name": "RECHECK_KEY",
+            "summary": "Site\u0020transient\u0020with\u0020the\u0020state\u0020of\u0020\u0022Check\u0020again\u0022\u003A\u0020\u0060at\u0060\u0020\u0028time\u0020of\u0020the\u0020click\u0029\nand\u0020\u0060due\u0060\u0020\u0028slugs\u0020whose\u0020cached\u0020manifest\u0020still\u0020has\u0020to\u0020be\u0020replaced\u0029.",
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#constant_RECHECK_KEY"
         },                {
             "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024plugin_slug",
             "name": "plugin_slug",
@@ -411,10 +456,15 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#property_read_fetches"
         },                {
-            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024validated_urls",
-            "name": "validated_urls",
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024host_failed",
+            "name": "host_failed",
             "summary": "",
-            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#property_validated_urls"
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#property_host_failed"
+        },                {
+            "fqsen": "\\JPKComSimpleLangGitUpdate\\JPKComGitPluginUpdater\u003A\u003A\u0024asked",
+            "name": "asked",
+            "summary": "",
+            "url": "classes/JPKComSimpleLangGitUpdate-JPKComGitPluginUpdater.html#property_asked"
         },                {
             "fqsen": "\\jpkcom_simplelang_get_language_code\u0028\u0029",
             "name": "jpkcom_simplelang_get_language_code",
@@ -446,6 +496,16 @@ Search.appendIndex(
             "summary": "Group\u0020posts\u0020by\u0020language",
             "url": "namespaces/default.html#function_jpkcom_simplelang_group_posts_by_language"
         },                {
+            "fqsen": "\\jpkcom_simplelang_query_ids\u0028\u0029",
+            "name": "jpkcom_simplelang_query_ids",
+            "summary": "Run\u0020a\u0020post\u0020query\u0020that\u0020returns\u0020IDs\u0020only",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_query_ids"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_group_ids_by_language\u0028\u0029",
+            "name": "jpkcom_simplelang_group_ids_by_language",
+            "summary": "Group\u0020post\u0020IDs\u0020by\u0020language",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_group_ids_by_language"
+        },                {
             "fqsen": "\\jpkcom_simplelang_validate_translations\u0028\u0029",
             "name": "jpkcom_simplelang_validate_translations",
             "summary": "Validate\u0020translation\u0020links",
@@ -456,15 +516,110 @@ Search.appendIndex(
             "summary": "Get\u0020translation\u0020posts\u0020efficiently",
             "url": "namespaces/default.html#function_jpkcom_simplelang_get_translation_posts"
         },                {
+            "fqsen": "\\jpkcom_simplelang_get_effective_locale\u0028\u0029",
+            "name": "jpkcom_simplelang_get_effective_locale",
+            "summary": "Get\u0020the\u0020locale\u0020a\u0020post\u0020counts\u0020as\u0020in\u0020a\u0020translation\u0020set",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_effective_locale"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_get_linked_ids\u0028\u0029",
+            "name": "jpkcom_simplelang_get_linked_ids",
+            "summary": "Get\u0020the\u0020posts\u0020a\u0020post\u0020links\u0020to",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_linked_ids"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_get_linking_ids\u0028\u0029",
+            "name": "jpkcom_simplelang_get_linking_ids",
+            "summary": "Get\u0020the\u0020posts\u0020that\u0020link\u0020to\u0020a\u0020post",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_linking_ids"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_get_translation_set\u0028\u0029",
+            "name": "jpkcom_simplelang_get_translation_set",
+            "summary": "Get\u0020the\u0020translation\u0020set\u0020a\u0020post\u0020belongs\u0020to",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_translation_set"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_holds_language\u0028\u0029",
+            "name": "jpkcom_simplelang_holds_language",
+            "summary": "Check\u0020whether\u0020a\u0020post\u0020holds\u0020its\u0020language\u0020in\u0020a\u0020translation\u0020set",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_holds_language"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_are_linked\u0028\u0029",
+            "name": "jpkcom_simplelang_are_linked",
+            "summary": "Check\u0020whether\u0020one\u0020of\u0020two\u0020posts\u0020links\u0020to\u0020the\u0020other",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_are_linked"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_get_replaced\u0028\u0029",
+            "name": "jpkcom_simplelang_get_replaced",
+            "summary": "Find\u0020the\u0020members\u0020of\u0020a\u0020set\u0020that\u0020were\u0020replaced\u0020by\u0020another\u0020post\u0020of\u0020their\u0020language",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_replaced"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_get_removable\u0028\u0029",
+            "name": "jpkcom_simplelang_get_removable",
+            "summary": "Decide\u0020which\u0020posts\u0020may\u0020leave\u0020the\u0020translation\u0020set\u0020of\u0020a\u0020post",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_removable"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_resolve_translation_set\u0028\u0029",
+            "name": "jpkcom_simplelang_resolve_translation_set",
+            "summary": "Work\u0020out\u0020the\u0020translation\u0020set\u0020of\u0020a\u0020post\u0020after\u0020a\u0020save",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_resolve_translation_set"
+        },                {
             "fqsen": "\\jpkcom_simplelang_sync_translations\u0028\u0029",
             "name": "jpkcom_simplelang_sync_translations",
             "summary": "Sync\u0020translation\u0020links\u0020bidirectionally",
             "url": "namespaces/default.html#function_jpkcom_simplelang_sync_translations"
         },                {
+            "fqsen": "\\jpkcom_simplelang_get_offered_statuses\u0028\u0029",
+            "name": "jpkcom_simplelang_get_offered_statuses",
+            "summary": "Post\u0020statuses\u0020offered\u0020in\u0020the\u0020translation\u0020links\u0020meta\u0020box",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_offered_statuses"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_get_offered_ids\u0028\u0029",
+            "name": "jpkcom_simplelang_get_offered_ids",
+            "summary": "Get\u0020the\u0020posts\u0020offered\u0020in\u0020the\u0020translation\u0020links\u0020meta\u0020box",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_offered_ids"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_render_translation_options\u0028\u0029",
+            "name": "jpkcom_simplelang_render_translation_options",
+            "summary": "Render\u0020the\u0020options\u0020of\u0020the\u0020translation\u0020links\u0020select",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_render_translation_options"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_get_refused_key\u0028\u0029",
+            "name": "jpkcom_simplelang_get_refused_key",
+            "summary": "Get\u0020the\u0020name\u0020of\u0020the\u0020transient\u0020that\u0020holds\u0020the\u0020posts\u0020refused\u0020in\u0020the\u0020last\u0020save",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_refused_key"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_render_refused_translations\u0028\u0029",
+            "name": "jpkcom_simplelang_render_refused_translations",
+            "summary": "Say\u0020which\u0020posts\u0020the\u0020last\u0020save\u0020refused\u0020to\u0020link,\u0020and\u0020why",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_render_refused_translations"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_render_same_language\u0028\u0029",
+            "name": "jpkcom_simplelang_render_same_language",
+            "summary": "Say\u0020which\u0020linked\u0020posts\u0020have\u0020the\u0020same\u0020language\u0020as\u0020the\u0020post\u0020itself",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_render_same_language"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_get_translation_label\u0028\u0029",
+            "name": "jpkcom_simplelang_get_translation_label",
+            "summary": "Get\u0020the\u0020label\u0020of\u0020a\u0020post\u0020in\u0020the\u0020translation\u0020links\u0020meta\u0020box",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_get_translation_label"
+        },                {
             "fqsen": "\\jpkcom_simplelang_render_translations_meta_box\u0028\u0029",
             "name": "jpkcom_simplelang_render_translations_meta_box",
             "summary": "Render\u0020translation\u0020links\u0020meta\u0020box",
             "url": "namespaces/default.html#function_jpkcom_simplelang_render_translations_meta_box"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_render_translation_fields\u0028\u0029",
+            "name": "jpkcom_simplelang_render_translation_fields",
+            "summary": "Render\u0020the\u0020content\u0020of\u0020the\u0020translation\u0020links\u0020meta\u0020box",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_render_translation_fields"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_read_translation_form\u0028\u0029",
+            "name": "jpkcom_simplelang_read_translation_form",
+            "summary": "Read\u0020the\u0020translation\u0020links\u0020from\u0020a\u0020submitted\u0020meta\u0020box",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_read_translation_form"
+        },                {
+            "fqsen": "\\jpkcom_simplelang_drop_replaced_versions\u0028\u0029",
+            "name": "jpkcom_simplelang_drop_replaced_versions",
+            "summary": "Leave\u0020out\u0020versions\u0020that\u0020were\u0020replaced\u0020by\u0020another\u0020post\u0020of\u0020their\u0020language",
+            "url": "namespaces/default.html#function_jpkcom_simplelang_drop_replaced_versions"
         },                {
             "fqsen": "\\jpkcom_simplelang_output_hreflang_tags\u0028\u0029",
             "name": "jpkcom_simplelang_output_hreflang_tags",

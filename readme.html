@@ -4,7 +4,7 @@
 https://github.com/JPKCom/jpkcom-simple-lang<br />
 <strong>Description:</strong> Simple language selection for frontend
 pages.<br />
-<strong>Version:</strong> 1.3.4<br />
+<strong>Version:</strong> 1.4.0<br />
 <strong>Author:</strong> Jean Pierre Kolb <a href="mailto:jpk@jpkc.com"
 class="email">jpk@jpkc.com</a><br />
 <strong>Author URI:</strong> https://www.jpkc.com/<br />
@@ -15,7 +15,7 @@ Translation, i18n, Hreflang, SEO, Oxygen Builder<br />
 <strong>Tested up to:</strong> 7.2<br />
 <strong>Requires PHP:</strong> 8.3<br />
 <strong>Network:</strong> true<br />
-<strong>Stable tag:</strong> 1.3.4<br />
+<strong>Stable tag:</strong> 1.4.0<br />
 <strong>License:</strong> GPL-2.0-or-later<br />
 <strong>License URI:</strong>
 https://www.gnu.org/licenses/gpl-2.0.html<br />
@@ -158,6 +158,36 @@ automatically get
 <code>&lt;link rel="alternate" hreflang="XX"&gt;</code> tags in the HTML
 <code>&lt;head&gt;</code></li>
 </ol>
+<h4 id="rules-for-translation-sets">Rules for Translation Sets</h4>
+<ul>
+<li>A set holds <strong>one post per language</strong>. A post whose
+language is already taken is not added; remove the old one first. The
+meta box says after saving which post was not linked, and why.</li>
+<li><strong>Replacing a post:</strong> a post that is private or in the
+trash does not hold its language. Select the new post, and the old one
+leaves the set. If you may not edit the old post, its links stay as they
+are, but it no longer counts. Should it be published again, the new post
+keeps its place: the other pages name the new post, and the old one gets
+no hreflang tags. To bring the old post back, remove the new one from
+the set.</li>
+<li>Selecting a post that already belongs to a set adds <strong>the
+whole set</strong>. If the two sets have a language in common, only the
+selected post changes over and the rest of its old set stays
+linked.</li>
+<li>Removing a post takes it out of the set for all members.</li>
+<li><strong>Posts you may not edit</strong> can be linked, but such a
+link cannot be removed or replaced by you, and nothing can leave a set
+that one of these posts links to. These links are greyed out in the meta
+box. Your post can join one set of such posts, but it does not connect
+two of them with each other; only somebody who may edit one of the two
+sides can do that. Sets that already have a link between them can be
+completed by anyone.</li>
+<li>Linked posts stay in the list and stay linked when they become
+private or are moved to the trash. Only published posts appear in the
+hreflang tags.</li>
+<li>On sites with more than 1,000 posts of a type the meta box lists the
+newest posts and has a search field for the others.</li>
+</ul>
 <h4 id="example-scenario">Example Scenario</h4>
 <p>You have three versions of the same page: - <strong>Post 1</strong>:
 German version (de_DE) - <strong>Post 2</strong>: English version
@@ -291,6 +321,20 @@ class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#c
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">$paths</span>[] <span class="op">=</span> <span class="st">&#39;/custom/path/to/overrides/&#39;</span> <span class="op">.</span> <span class="va">$filename</span><span class="ot">;</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$paths</span><span class="ot">;</span></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>}<span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span> <span class="dv">2</span> )<span class="ot">;</span></span></code></pre></div>
+<h4
+id="change-when-the-translation-links-meta-box-switches-to-a-search-field">Change
+when the “Translation Links” meta box switches to a search field</h4>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Number of posts the meta box lists at once (default: 1000). Above it, the box</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * lists the newest posts and offers a search by title.</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">int</span><span class="co">    $limit     Number of posts</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">string</span><span class="co"> $post_type Post type being edited</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_simplelang_translation_list_limit&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$limit</span><span class="ot">,</span> <span class="va">$post_type</span> ) {</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$post_type</span> <span class="op">===</span> <span class="st">&#39;product&#39;</span> <span class="ot">?</span> <span class="dv">200</span> <span class="ot">:</span> <span class="va">$limit</span><span class="ot">;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>}<span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span> <span class="dv">2</span> )<span class="ot">;</span></span></code></pre></div>
 <h2 id="faq">FAQ</h2>
 <h3
 id="whats-the-difference-between-this-and-a-full-multilingual-plugin-like-wpml-or-polylang">What’s
@@ -376,7 +420,9 @@ suggestions - Language switcher widgets</p>
 restrict which post types have language selection?</h3>
 <p>Yes! Go to <strong>Settings → Simple Lang</strong> and check/uncheck
 the post types you want. By default, Posts and Pages have language
-selection enabled. Custom post types can be enabled individually.</p>
+selection enabled. Custom post types can be enabled individually. Media
+attachments are not offered, because WordPress never saves the meta
+boxes on their edit screen.</p>
 <h3 id="how-do-i-install-additional-wordpress-languages">How do I
 install additional WordPress languages?</h3>
 <p><strong>Important:</strong> The language dropdown only shows
@@ -484,9 +530,9 @@ Releases</a></li>
 </ol>
 <h3 id="method-3-github-installation-developers">Method 3: GitHub
 Installation (Developers)</h3>
-<div class="sourceCode" id="cb7"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/wordpress/wp-content/plugins/</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/JPKCom/jpkcom-simple-lang.git</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/wordpress/wp-content/plugins/</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/JPKCom/jpkcom-simple-lang.git</span></code></pre></div>
 <p>Then activate via WordPress admin.</p>
 <h3 id="post-installation-steps">Post-Installation Steps</h3>
 <ol type="1">
@@ -579,10 +625,75 @@ version is released:</p>
 </ol>
 <p><strong>Note:</strong> Language selection meta data will remain in
 the database. If you want to remove this data, run:</p>
-<div class="sourceCode" id="cb8"><pre
-class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> wp_postmeta <span class="kw">WHERE</span> meta_key <span class="op">=</span> <span class="st">&#39;_jpkcom_simplelang_language&#39;</span>;</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> wp_postmeta <span class="kw">WHERE</span> meta_key <span class="op">=</span> <span class="st">&#39;_jpkcom_simplelang_language&#39;</span>;</span></code></pre></div>
 <h2 id="changelog">Changelog</h2>
-<h3 id="section">1.3.4</h3>
+<h3 id="section">1.4.0</h3>
+<ul>
+<li>Fixed: a sticky post replaced the page in the site’s default
+language (or added a language of its own) in the hreflang tags and
+<code>x-default</code> of every page with translation links. If you use
+sticky posts together with translation links, clear your page cache
+after the update</li>
+<li>Fixed: linking a post to one member of an existing translation set
+broke that set. The whole set is now joined, with one post per language.
+Sets that earlier versions left incomplete are completed the next time
+one of their posts is saved; the
+<code>jpkcom-simple-lang/check-translation-sets</code> ability lists
+them</li>
+<li>Security: saving an own post could change or delete the translation
+links of posts the user is not allowed to edit, for example a
+contributor’s draft those of a published page. Links to such posts can
+now only be added, never removed or replaced</li>
+<li>Fixed: a linked post that was private or in the trash was missing
+from the “Translation Links” meta box, and the next save removed the
+link. Linked posts are now always listed; the title of a private post is
+shown only to users who may read it. Such a post does not hold its
+language: a newly selected post takes its place</li>
+<li>Added: the “Translation Links” meta box says after saving which
+selected posts were not linked, and why (the language is taken, or the
+link would change sets of posts you may not edit). It also names a
+linked post that has the same language as the post itself</li>
+<li>Changed: when a linked post names another post for the language of
+the current page, and not the current page itself, it is left out of the
+hreflang tags of that page. Search engines ignore such one-sided links
+anyway. This happens in sets that earlier versions broke, and to a
+replaced post that is published again</li>
+<li>Fixed: the “Translation Links” meta box loaded every post with its
+full content. With 20,000 posts the edit screen ran out of memory (256
+MB); it now needs 8 MB. Above 1,000 posts of a type the box lists the
+newest posts and offers a search by title (filter
+<code>jpkcom_simplelang_translation_list_limit</code>)</li>
+<li>Fixed: no hreflang tags for post types that are excluded from the
+search, although they were enabled in the settings</li>
+<li>Fixed: in the block editor the meta box now shows the stored links
+after saving, instead of the selection before it</li>
+<li>Changed: attachments are no longer offered in the settings. The meta
+boxes were shown there but could never save anything</li>
+<li>Changed: <code>jpkcom_simplelang_sync_translations()</code> merges
+sets, accepts two new optional parameters and returns the posts it
+refused; <code>jpkcom_simplelang_group_posts_by_language()</code>
+returns posts that carry only ID, title, status and type</li>
+<li>Added: German translations for the messages of the update check</li>
+<li>Fixed: every JPKCom plugin looked up the address of the update
+server on every page view. That normally takes milliseconds, but while
+the name service (DNS) of the server did not answer, each plugin delayed
+every page by up to ten seconds. The lookup now only happens when
+updates are actually requested (updater 1.5.2)</li>
+<li>Fixed: after a failed request to the update server, “View details”
+and a clicked update of a JPKCom plugin were refused for up to an hour
+with a message about a failed security verification, and
+<code>wp plugin update &lt;plugin&gt;</code> answered “already updated”.
+All three now ask the server again, and say that the update information
+is not available if that is the reason;
+<code>wp plugin update &lt;plugin&gt;</code> then ends with an error
+(exit code 1) instead of success. The checksum check of every package is
+unchanged</li>
+<li>Added: “Check again” on the Updates screen now also asks for new
+versions of the JPKCom plugins. Until now a new release could take up to
+30 hours to appear there</li>
+</ul>
+<h3 id="section-1">1.3.4</h3>
 <ul>
 <li>Added: on WordPress 7.2 the abilities declare the capability they
 need (<code>edit_posts</code>, or what the
@@ -600,7 +711,7 @@ release package, which would have replaced the working tree. WordPress
 <li>Changed: <code>Tested up to</code> raised to WordPress 7.2 (tested
 against 7.2-RC6), and tested with WP-CLI 3.0.1</li>
 </ul>
-<h3 id="section-1">1.3.3</h3>
+<h3 id="section-2">1.3.3</h3>
 <ul>
 <li>Added: updates for inactive JPKCom plugins. WordPress never runs the
 code of a deactivated plugin, so its own updater never ran and it was
@@ -623,14 +734,14 @@ the renamed folder. Update information is fetched only for users who can
 update plugins, in WordPress’s update cron and in WP-CLI, never for
 anonymous visitors</li>
 </ul>
-<h3 id="section-2">1.3.2</h3>
+<h3 id="section-3">1.3.2</h3>
 <ul>
 <li>Added: a plugin icon. The update manifest now points WordPress to
 the JPKCom logo, so the Updates screen (Dashboard → Updates) shows it
 next to this plugin instead of the generic pattern wordpress.org
 generates from the slug</li>
 </ul>
-<h3 id="section-3">1.3.1</h3>
+<h3 id="section-4">1.3.1</h3>
 <ul>
 <li>Security: the plugin header now carries
 <code>Update URI: https://github.com/JPKCom/jpkcom-simple-lang</code>.
@@ -649,7 +760,7 @@ GitHub release and verifies its SHA-256 before running it, instead of
 executing whatever phpdoc.org serves that day. No effect on the shipped
 plugin</li>
 </ul>
-<h3 id="section-4">1.3.0</h3>
+<h3 id="section-5">1.3.0</h3>
 <ul>
 <li>Added: two read-only WordPress Abilities, so an AI assistant, an MCP
 client or REST automation can read this site’s language setup as
@@ -681,7 +792,7 @@ and can be switched off entirely with
 through a filter</li>
 <li>Changed: WordPress 7.0 is now the minimum</li>
 </ul>
-<h3 id="section-5">1.2.9</h3>
+<h3 id="section-6">1.2.9</h3>
 <ul>
 <li>Fixed: WordPress variant locales could not be saved. The check was a
 regex, <code>/^[a-z]{2,3}(_[A-Z]{2})?$/</code>, which silently rejected
@@ -750,7 +861,7 @@ the catalogue down to the 47 strings this plugin actually has. The
 <code>.po</code> headers, including <code>Plural-Forms</code>, are
 unchanged</li>
 </ul>
-<h3 id="section-6">1.2.8</h3>
+<h3 id="section-7">1.2.8</h3>
 <ul>
 <li>Changed: the update manifest generator now defaults a missing
 <code>Network:</code> header to false instead of true, matching
@@ -764,7 +875,7 @@ repository are now English throughout, and the developer notes in
 <code>CLAUDE.md</code> were translated and trimmed. No effect on the
 shipped plugin</li>
 </ul>
-<h3 id="section-7">1.2.7</h3>
+<h3 id="section-8">1.2.7</h3>
 <ul>
 <li>Changed: <code>Tested up to</code> raised to WordPress 7.1</li>
 <li>Changed: the bundled updater’s runtime floor now matches the
@@ -778,14 +889,14 @@ and <code>tested</code> now say 6.9 and 7.1. They only apply when the
 README metadata cannot be read, but a stale fallback would have
 published a minimum the plugin no longer supports</li>
 </ul>
-<h3 id="section-8">1.2.6</h3>
+<h3 id="section-9">1.2.6</h3>
 <ul>
 <li>Changed: the plugin banners
 (<code>assets/banner-1544x500.avif</code>,
 <code>assets/banner-772x250.avif</code>) are now a plain
 <code>#3c4955</code> surface with no lettering</li>
 </ul>
-<h3 id="section-9">1.2.5</h3>
+<h3 id="section-10">1.2.5</h3>
 <ul>
 <li>CI: the release step no longer copies the staging directory into
 itself, so the ZIP has no empty
@@ -798,7 +909,7 @@ to full commit SHAs</li>
 <li>CI: security and regression tests now run on every pull request,
 where a plugin has them</li>
 </ul>
-<h3 id="section-10">1.2.4</h3>
+<h3 id="section-11">1.2.4</h3>
 <ul>
 <li>Security: update packages are now verified <em>before</em>
 installation — the verified file is handed to WordPress instead of being
@@ -825,14 +936,14 @@ check, YAML validation, action-pinning guard)</li>
 <li>Housekeeping: removed stray editor backups from the release
 package</li>
 </ul>
-<h3 id="section-11">1.2.3 - 2026-06-16</h3>
+<h3 id="section-12">1.2.3 - 2026-06-16</h3>
 <ul>
 <li>Raised the minimum WordPress version to 6.9 and “Tested up to” to
 WordPress 7.0</li>
 <li>Switched license metadata to the SPDX identifier
 <code>GPL-2.0-or-later</code> with the HTTPS license URI</li>
 </ul>
-<h3 id="section-12">1.2.2 - 2026-06-16</h3>
+<h3 id="section-13">1.2.2 - 2026-06-16</h3>
 <ul>
 <li>Security: updater prefers an exact match against the manifest
 <code>download_url</code> over the slug heuristic, so a tampered
@@ -849,7 +960,7 @@ completing the <code>no_update</code> transient entry
 (<code>new_version</code>, <code>package</code>, <code>tested</code>,
 <code>requires_php</code>)</li>
 </ul>
-<h3 id="section-13">1.2.1 - 2026-03-13</h3>
+<h3 id="section-14">1.2.1 - 2026-03-13</h3>
 <p><strong>Bug Fixes</strong></p>
 <ul>
 <li>Fixed manual ZIP upload failing with “No valid URL” error caused by
@@ -859,7 +970,7 @@ URLs</li>
 WordPress from recognizing it as an update to the existing
 installation</li>
 </ul>
-<h3 id="section-14">1.2.0 - 2026-03-13</h3>
+<h3 id="section-15">1.2.0 - 2026-03-13</h3>
 <p><strong>Bug Fixes</strong></p>
 <ul>
 <li>Fixed language selection not saving for locales without country code
@@ -867,7 +978,7 @@ installation</li>
 <li>Updated locale validation regex to accept both short
 (<code>xx</code>) and full (<code>xx_XX</code>) locale formats</li>
 </ul>
-<h3 id="section-15">1.1.1 - 2025-12-17</h3>
+<h3 id="section-16">1.1.1 - 2025-12-17</h3>
 <p><strong>Bug Fixes</strong></p>
 <ul>
 <li>Fixed duplicate “Settings saved” message on admin settings page</li>
@@ -900,7 +1011,7 @@ condition</li>
 <li>Removed redundant <code>settings_errors()</code> call in admin
 settings page</li>
 </ul>
-<h3 id="section-16">1.1.0 - 2025-12-17</h3>
+<h3 id="section-17">1.1.0 - 2025-12-17</h3>
 <p><strong>New Features</strong></p>
 <ul>
 <li><strong>Translation Links</strong>: New meta box for linking posts
@@ -939,7 +1050,7 @@ entries per post)</li>
 <li>All translation sync operations use loop prevention for data
 integrity</li>
 </ul>
-<h3 id="section-17">1.0.0 - 2025-12-16</h3>
+<h3 id="section-18">1.0.0 - 2025-12-16</h3>
 <p><strong>Initial Release</strong></p>
 <ul>
 <li>Language selection dropdown in post editor sidebar</li>

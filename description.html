@@ -130,6 +130,36 @@ automatically get
 <code>&lt;link rel="alternate" hreflang="XX"&gt;</code> tags in the HTML
 <code>&lt;head&gt;</code></li>
 </ol>
+<h4 id="rules-for-translation-sets">Rules for Translation Sets</h4>
+<ul>
+<li>A set holds <strong>one post per language</strong>. A post whose
+language is already taken is not added; remove the old one first. The
+meta box says after saving which post was not linked, and why.</li>
+<li><strong>Replacing a post:</strong> a post that is private or in the
+trash does not hold its language. Select the new post, and the old one
+leaves the set. If you may not edit the old post, its links stay as they
+are, but it no longer counts. Should it be published again, the new post
+keeps its place: the other pages name the new post, and the old one gets
+no hreflang tags. To bring the old post back, remove the new one from
+the set.</li>
+<li>Selecting a post that already belongs to a set adds <strong>the
+whole set</strong>. If the two sets have a language in common, only the
+selected post changes over and the rest of its old set stays
+linked.</li>
+<li>Removing a post takes it out of the set for all members.</li>
+<li><strong>Posts you may not edit</strong> can be linked, but such a
+link cannot be removed or replaced by you, and nothing can leave a set
+that one of these posts links to. These links are greyed out in the meta
+box. Your post can join one set of such posts, but it does not connect
+two of them with each other; only somebody who may edit one of the two
+sides can do that. Sets that already have a link between them can be
+completed by anyone.</li>
+<li>Linked posts stay in the list and stay linked when they become
+private or are moved to the trash. Only published posts appear in the
+hreflang tags.</li>
+<li>On sites with more than 1,000 posts of a type the meta box lists the
+newest posts and has a search field for the others.</li>
+</ul>
 <h4 id="example-scenario">Example Scenario</h4>
 <p>You have three versions of the same page: - <strong>Post 1</strong>:
 German version (de_DE) - <strong>Post 2</strong>: English version
@@ -263,3 +293,17 @@ class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#c
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">$paths</span>[] <span class="op">=</span> <span class="st">&#39;/custom/path/to/overrides/&#39;</span> <span class="op">.</span> <span class="va">$filename</span><span class="ot">;</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$paths</span><span class="ot">;</span></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>}<span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span> <span class="dv">2</span> )<span class="ot">;</span></span></code></pre></div>
+<h4
+id="change-when-the-translation-links-meta-box-switches-to-a-search-field">Change
+when the “Translation Links” meta box switches to a search field</h4>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Number of posts the meta box lists at once (default: 1000). Above it, the box</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * lists the newest posts and offers a search by title.</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">int</span><span class="co">    $limit     Number of posts</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">@param</span><span class="co"> </span><span class="cv">string</span><span class="co"> $post_type Post type being edited</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;jpkcom_simplelang_translation_list_limit&#39;</span><span class="ot">,</span> <span class="kw">function</span>( <span class="va">$limit</span><span class="ot">,</span> <span class="va">$post_type</span> ) {</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$post_type</span> <span class="op">===</span> <span class="st">&#39;product&#39;</span> <span class="ot">?</span> <span class="dv">200</span> <span class="ot">:</span> <span class="va">$limit</span><span class="ot">;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>}<span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span> <span class="dv">2</span> )<span class="ot">;</span></span></code></pre></div>

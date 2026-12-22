@@ -191,7 +191,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_JPKCOM_SIMPLELANG_VERSION">JPKCOM_SIMPLELANG_VERSION</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;1.3.4&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;1.4.0&#039;                            </span>
 </dt>
 
     </dl>
@@ -374,6 +374,13 @@
 <dd>Register both abilities.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_available_post_types">jpkcom_simplelang_get_available_post_types()</a>
+    <span>
+                                &nbsp;: array&lt;string, string|<abbr title="\WP_Post_Type">WP_Post_Type</abbr>&gt;    </span>
+</dt>
+<dd>Get the post types that can be enabled</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_simplelang_sanitize_post_types">jpkcom_simplelang_sanitize_post_types()</a>
     <span>
                                 &nbsp;: array&lt;int, string&gt;    </span>
@@ -437,6 +444,20 @@
 <dd>Group posts by language</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_query_ids">jpkcom_simplelang_query_ids()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, int&gt;    </span>
+</dt>
+<dd>Run a post query that returns IDs only</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_group_ids_by_language">jpkcom_simplelang_group_ids_by_language()</a>
+    <span>
+                                &nbsp;: array&lt;string, array&lt;int, <abbr title="\WP_Post">WP_Post</abbr>&gt;&gt;    </span>
+</dt>
+<dd>Group post IDs by language</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_simplelang_validate_translations">jpkcom_simplelang_validate_translations()</a>
     <span>
                                 &nbsp;: array&lt;string|int, int&gt;    </span>
@@ -451,11 +472,123 @@
 <dd>Get translation posts efficiently</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_effective_locale">jpkcom_simplelang_get_effective_locale()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Get the locale a post counts as in a translation set</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_linked_ids">jpkcom_simplelang_get_linked_ids()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, int&gt;    </span>
+</dt>
+<dd>Get the posts a post links to</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_linking_ids">jpkcom_simplelang_get_linking_ids()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, int&gt;    </span>
+</dt>
+<dd>Get the posts that link to a post</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_translation_set">jpkcom_simplelang_get_translation_set()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, int&gt;    </span>
+</dt>
+<dd>Get the translation set a post belongs to</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_holds_language">jpkcom_simplelang_holds_language()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Check whether a post holds its language in a translation set</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_are_linked">jpkcom_simplelang_are_linked()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Check whether one of two posts links to the other</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_replaced">jpkcom_simplelang_get_replaced()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, int&gt;    </span>
+</dt>
+<dd>Find the members of a set that were replaced by another post of their language</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_removable">jpkcom_simplelang_get_removable()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, int&gt;    </span>
+</dt>
+<dd>Decide which posts may leave the translation set of a post</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_resolve_translation_set">jpkcom_simplelang_resolve_translation_set()</a>
+    <span>
+                                &nbsp;: array{set: int[], aside: int[], left: int[], moved: array<int,int[]>, refused: array<int,string>}    </span>
+</dt>
+<dd>Work out the translation set of a post after a save</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_simplelang_sync_translations">jpkcom_simplelang_sync_translations()</a>
+    <span>
+                                &nbsp;: array&lt;int, string&gt;    </span>
+</dt>
+<dd>Sync translation links bidirectionally</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_offered_statuses">jpkcom_simplelang_get_offered_statuses()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, string&gt;    </span>
+</dt>
+<dd>Post statuses offered in the translation links meta box</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_offered_ids">jpkcom_simplelang_get_offered_ids()</a>
+    <span>
+                                &nbsp;: array{ids: int[], complete: bool}    </span>
+</dt>
+<dd>Get the posts offered in the translation links meta box</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_render_translation_options">jpkcom_simplelang_render_translation_options()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>Sync translation links bidirectionally</dd>
+<dd>Render the options of the translation links select</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_refused_key">jpkcom_simplelang_get_refused_key()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Get the name of the transient that holds the posts refused in the last save</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_render_refused_translations">jpkcom_simplelang_render_refused_translations()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Say which posts the last save refused to link, and why</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_render_same_language">jpkcom_simplelang_render_same_language()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Say which linked posts have the same language as the post itself</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_get_translation_label">jpkcom_simplelang_get_translation_label()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Get the label of a post in the translation links meta box</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_simplelang_render_translations_meta_box">jpkcom_simplelang_render_translations_meta_box()</a>
@@ -463,6 +596,27 @@
                                 &nbsp;: void    </span>
 </dt>
 <dd>Render translation links meta box</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_render_translation_fields">jpkcom_simplelang_render_translation_fields()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Render the content of the translation links meta box</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_read_translation_form">jpkcom_simplelang_read_translation_form()</a>
+    <span>
+                                &nbsp;: array{selected: int[], removed: int[]}    </span>
+</dt>
+<dd>Read the translation links from a submitted meta box</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_simplelang_drop_replaced_versions">jpkcom_simplelang_drop_replaced_versions()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, <abbr title="\WP_Post">WP_Post</abbr>&gt;    </span>
+</dt>
+<dd>Leave out versions that were replaced by another post of their language</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_simplelang_output_hreflang_tags">jpkcom_simplelang_output_hreflang_tags()</a>
@@ -892,7 +1046,7 @@ the failure this field exists to prevent.</p>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">JPKCOM_SIMPLELANG_VERSION</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;1.3.4&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;1.4.0&#039;</span>
 </code>
 
 
@@ -1972,7 +2126,7 @@ ignored.</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">869</span>
+    <span class="phpdocumentor-element-found-in__line">875</span>
 
     </aside>
 
@@ -2032,7 +2186,7 @@ ignored.</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">969</span>
+    <span class="phpdocumentor-element-found-in__line">975</span>
 
     </aside>
 
@@ -2092,7 +2246,7 @@ ignored.</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">988</span>
+    <span class="phpdocumentor-element-found-in__line">994</span>
 
     </aside>
 
@@ -2152,7 +2306,7 @@ ignored.</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1007</span>
+    <span class="phpdocumentor-element-found-in__line">1013</span>
 
     </aside>
 
@@ -2212,7 +2366,7 @@ ignored.</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1029</span>
+    <span class="phpdocumentor-element-found-in__line">1035</span>
 
     </aside>
 
@@ -2272,7 +2426,7 @@ ignored.</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1053</span>
+    <span class="phpdocumentor-element-found-in__line">1059</span>
 
     </aside>
 
@@ -2323,7 +2477,7 @@ harness assert the shape of these arrays without a WordPress installation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1204</span>
+    <span class="phpdocumentor-element-found-in__line">1210</span>
 
     </aside>
 
@@ -2363,7 +2517,7 @@ harness assert the shape of these arrays without a WordPress installation.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/abilities.php"><a href="files/includes-abilities.html"><abbr title="includes/abilities.php">abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1251</span>
+    <span class="phpdocumentor-element-found-in__line">1257</span>
 
     </aside>
 
@@ -2399,6 +2553,70 @@ debug log without WP_DEBUG.</p>
     
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_available_post_types">
+        jpkcom_simplelang_get_available_post_types()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_available_post_types" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-settings.php"><a href="files/includes-admin-settings.html"><abbr title="includes/admin-settings.php">admin-settings.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">91</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the post types that can be enabled</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_available_post_types</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$output</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'names'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, string|<abbr title="\WP_Post_Type">WP_Post_Type</abbr>&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>Every public type except attachments: WordPress fires no save_post for them,
+so neither meta box could ever save, and their status <code class="prettyprint">inherit</code> keeps them out
+of the hreflang tags.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$output</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">'names'</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Either 'names' or 'objects', as for get_post_types().</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_available_post_types_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_available_post_types_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string, string|<abbr title="\WP_Post_Type">WP_Post_Type</abbr>&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Post types keyed by name.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_sanitize_post_types">
         jpkcom_simplelang_sanitize_post_types()
         <a href="namespaces/default.html#function_jpkcom_simplelang_sanitize_post_types" class="headerlink"><i class="fas fa-link"></i></a>
@@ -2407,7 +2625,7 @@ debug log without WP_DEBUG.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-settings.php"><a href="files/includes-admin-settings.html"><abbr title="includes/admin-settings.php">admin-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">89</span>
+    <span class="phpdocumentor-element-found-in__line">105</span>
 
     </aside>
 
@@ -2469,7 +2687,7 @@ debug log without WP_DEBUG.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-settings.php"><a href="files/includes-admin-settings.html"><abbr title="includes/admin-settings.php">admin-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">121</span>
+    <span class="phpdocumentor-element-found-in__line">137</span>
 
     </aside>
 
@@ -2511,7 +2729,7 @@ debug log without WP_DEBUG.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-settings.php"><a href="files/includes-admin-settings.html"><abbr title="includes/admin-settings.php">admin-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">164</span>
+    <span class="phpdocumentor-element-found-in__line">180</span>
 
     </aside>
 
@@ -2847,7 +3065,7 @@ This is the locale set in Settings &gt; General.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">84</span>
+    <span class="phpdocumentor-element-found-in__line">90</span>
 
     </aside>
 
@@ -2860,6 +3078,10 @@ This is the locale set in Settings &gt; General.</p>
 
         <section class="phpdocumentor-description"><p>Queries posts and groups them by their assigned language for display
 in the translation links meta box.</p>
+<p>Only the post IDs come from WP_Query, so filters other plugins put on the
+query keep working, while content and meta stay out of memory. The returned
+objects carry ID, post_title, post_status and post_type only; every other
+property has its default value.</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -2889,6 +3111,136 @@ in the translation links meta box.</p>
                                             <span class="phpdocumentor-tag-link">1.1.0</span>
                                                                                                         
                                     </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                            <section class="phpdocumentor-description"><p>No longer loads the content and the meta of every post.</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string, array&lt;int, <abbr title="\WP_Post">WP_Post</abbr>&gt;&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Posts grouped by locale.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_query_ids">
+        jpkcom_simplelang_query_ids()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_query_ids" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">102</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Run a post query that returns IDs only</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_query_ids</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$query_args</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$query_args</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>WP_Query arguments.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_query_ids_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_query_ids_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Post IDs in query order.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_group_ids_by_language">
+        jpkcom_simplelang_group_ids_by_language()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_group_ids_by_language" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">129</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Group post IDs by language</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_group_ids_by_language</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_ids</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, array&lt;int, <abbr title="\WP_Post">WP_Post</abbr>&gt;&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>Reads title, status and language in one joined query per 1,000 IDs. The meta
+API is avoided on purpose: priming its cache loads every meta row of every
+post, and without the cache it costs one query per post.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_ids</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post IDs, in the order they should be listed.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_group_ids_by_language_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_group_ids_by_language_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
                         </dl>
 
             <section>
@@ -2910,7 +3262,7 @@ in the translation links meta box.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">122</span>
+    <span class="phpdocumentor-element-found-in__line">195</span>
 
     </aside>
 
@@ -2981,7 +3333,7 @@ in the translation links meta box.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">162</span>
+    <span class="phpdocumentor-element-found-in__line">236</span>
 
     </aside>
 
@@ -2992,7 +3344,8 @@ in the translation links meta box.</p>
     <span class="phpdocumentor-signature__visibility"></span>
                     <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_translation_posts</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_ids</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, <abbr title="\WP_Post">WP_Post</abbr>&gt;</span></code>
 
-        <section class="phpdocumentor-description"><p>Fetches multiple posts in a single query to avoid N+1 query problems.</p>
+        <section class="phpdocumentor-description"><p>Fetches multiple posts in a single query to avoid N+1 query problems. Returns
+published posts of viewable types, and never a post that was not asked for.</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -3035,6 +3388,650 @@ in the translation links meta box.</p>
 
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_effective_locale">
+        jpkcom_simplelang_get_effective_locale()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_effective_locale" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">290</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the locale a post counts as in a translation set</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_effective_locale</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post ID.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_effective_locale_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_effective_locale_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The post's own locale, or the site default.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_linked_ids">
+        jpkcom_simplelang_get_linked_ids()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_linked_ids" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">304</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the posts a post links to</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_linked_ids</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post ID.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_linked_ids_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_linked_ids_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>IDs of existing posts.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_linking_ids">
+        jpkcom_simplelang_get_linking_ids()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_linking_ids" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">319</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the posts that link to a post</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_linking_ids</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post ID.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_linking_ids_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_linking_ids_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>IDs of existing posts.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_translation_set">
+        jpkcom_simplelang_get_translation_set()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_translation_set" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">351</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the translation set a post belongs to</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_translation_set</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$exclude</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>Follows mutual links only. A link in one direction does not make two posts a
+set; see jpkcom_simplelang_resolve_translation_set() for what happens to it.</p>
+<p>A post that holds no language or was replaced is a member, but the walk ends
+there: its old links may lead into another set.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post ID.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$exclude</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Posts to treat as not being in the set.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_translation_set_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_translation_set_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Members, the post itself first.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_holds_language">
+        jpkcom_simplelang_holds_language()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_holds_language" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">393</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Check whether a post holds its language in a translation set</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_holds_language</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+        <section class="phpdocumentor-description"><p>Only posts that can appear in the hreflang tags or are still being worked on
+do. One in the trash or a private one stays linked, but never keeps another
+post of the same language out.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post ID.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_holds_language_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_holds_language_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Whether the post holds its language.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_are_linked">
+        jpkcom_simplelang_are_linked()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_are_linked" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">406</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Check whether one of two posts links to the other</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_are_linked</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$a</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$b</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$a</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post ID.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$b</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post ID.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_are_linked_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_are_linked_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Whether there is a link in at least one direction.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_replaced">
+        jpkcom_simplelang_get_replaced()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_replaced" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">424</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Find the members of a set that were replaced by another post of their language</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_replaced</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$members</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>A post in the trash or a private one that the user could not take out of the
+set keeps its links, and its replacement is linked to everybody but to it. Two
+posts of one language without a link between them are therefore the old and the
+new one. As long as only one holds the language, that one counts. When the old
+one comes back, the replacement wins: the other members linked to it later.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$members</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Members of a translation set.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_replaced_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_replaced_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Replaced members.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_removable">
+        jpkcom_simplelang_get_removable()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_removable" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">476</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Decide which posts may leave the translation set of a post</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_removable</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$leaving</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">callable(int): bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$can_edit</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>A post leaves only when the user may edit it and every remaining post that
+links to it: taking it out changes the links of all of them. A replaced post
+does not count; its links stay as they are.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The post being saved.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$leaving</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Posts that should leave the set.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$can_edit</span>
+                : <span class="phpdocumentor-argument-list__argument__type">callable(int): bool</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Whether the user may edit a post.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_removable_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_removable_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, int&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Posts that may leave.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_resolve_translation_set">
+        jpkcom_simplelang_resolve_translation_set()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_resolve_translation_set" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">529</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Work out the translation set of a post after a save</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_resolve_translation_set</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$selected</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$removed</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">callable(int): bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$can_edit</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{set: int[], aside: int[], left: int[], moved: array<int,int[]>, refused: array<int,string>}</span></code>
+
+        <section class="phpdocumentor-description"><p>Rules, in this order:</p>
+<ol>
+<li>An explicit removal wins, as far as the user may take the set apart.</li>
+<li>A set holds one post per language. When the saved post now has the language
+of another member, that member leaves; a new post whose language is taken
+is refused.</li>
+<li>Only posts for which jpkcom_simplelang_holds_language() is true take a
+language. Any other member gives way to a newly selected post: it leaves the
+set when the user may take it out, otherwise it stands aside. Its links stay
+as they are, and nobody is linked to it any more.</li>
+<li>A newly selected post brings its whole set along. If the two sets share a
+language, only the selected post changes over and the rest of its old set
+stays together - provided the user may edit the posts that lose a link.
+A user who may not edit any of them can add a post to one foreign set, but not
+connect two foreign sets through it, unless they are linked already.</li>
+<li>Links in one direction, which versions before 1.4.0 left behind, are
+completed when the languages allow it, and left alone otherwise.</li>
+</ol>
+<p>Reads only; jpkcom_simplelang_sync_translations() writes the result.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The post being saved.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$selected</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Selected translations.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$removed</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Translations that were explicitly removed.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$can_edit</span>
+                : <span class="phpdocumentor-argument-list__argument__type">callable(int): bool</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Whether the user may edit a post.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_resolve_translation_set_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_resolve_translation_set_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{set: int[], aside: int[], left: int[], moved: array<int,int[]>, refused: array<int,string>}</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Members of the set, members that stand aside, posts that left it, per newly added post the
+members of its old set it leaves behind, and per refused post the reason: 'language' (taken),
+'foreign' (would connect two foreign sets) or 'set' (would take a foreign set apart).</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_sync_translations">
         jpkcom_simplelang_sync_translations()
         <a href="namespaces/default.html#function_jpkcom_simplelang_sync_translations" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3043,7 +4040,7 @@ in the translation links meta box.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">193</span>
+    <span class="phpdocumentor-element-found-in__line">757</span>
 
     </aside>
 
@@ -3052,11 +4049,11 @@ in the translation links meta box.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_sync_translations</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$new_translations</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_sync_translations</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$new_translations</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$removed</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">callable(int): bool|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$can_edit</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span></code>
 
-        <section class="phpdocumentor-description"><p>Updates translation links for the current post and ensures all posts in the
-translation set are linked to each other. Creates a complete translation set
-where every post links to all others in the set.</p>
+        <section class="phpdocumentor-description"><p>Writes the translation set of a post so that every member links to all
+others. Sets are merged, not overwritten: linking to one member of an existing
+set joins the whole set. Rules: jpkcom_simplelang_resolve_translation_set().</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -3079,6 +4076,27 @@ where every post links to all others in the set.</p>
 </section>
 
             </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$removed</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Translations that were explicitly removed. Default: every
+current translation missing from $new_translations.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$can_edit</span>
+                : <span class="phpdocumentor-argument-list__argument__type">callable(int): bool|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Whether links of a post may be removed. Links are only
+ever added to a post for which it returns false.
+Default: no restriction.</p>
+</section>
+
+            </dd>
             </dl>
 
     
@@ -3095,9 +4113,467 @@ where every post links to all others in the set.</p>
                                             <span class="phpdocumentor-tag-link">1.1.0</span>
                                                                                                         
                                     </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                            <section class="phpdocumentor-description"><p>Merges sets; added $removed, $can_edit and the return value.</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Reason per new translation that was refused: 'language', 'foreign' or 'set',
+see jpkcom_simplelang_resolve_translation_set().</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_offered_statuses">
+        jpkcom_simplelang_get_offered_statuses()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_offered_statuses" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">880</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Post statuses offered in the translation links meta box</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_offered_statuses</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, string&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>Posts that are already linked are always listed, whatever their status.</p>
+</section>
+
+    
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_offered_statuses_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_offered_statuses_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, string&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Post statuses.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_offered_ids">
+        jpkcom_simplelang_get_offered_ids()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_offered_ids" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">897</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the posts offered in the translation links meta box</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_offered_ids</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\WP_Post">WP_Post</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$search</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">''</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{ids: int[], complete: bool}</span></code>
+
+        <section class="phpdocumentor-description"><p>Up to the limit every post of the type is listed. Above it the list would be
+unusable and slow, so it holds the newest posts and the meta box shows a
+search field that finds the others.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\WP_Post">WP_Post</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post being edited.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$search</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">''</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Search term, or '' for the initial list.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_offered_ids_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_offered_ids_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{ids: int[], complete: bool}</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Post IDs, and whether that is every post of the type.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_render_translation_options">
+        jpkcom_simplelang_render_translation_options()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_render_translation_options" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">963</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Render the options of the translation links select</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_render_translation_options</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_ids</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$linked</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locked</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_ids</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Posts to list.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$linked</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Linked posts, rendered as selected.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$locked</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Linked posts the user cannot unlink, rendered as disabled.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_render_translation_options_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_render_translation_options_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
                         </dl>
 
     
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_refused_key">
+        jpkcom_simplelang_get_refused_key()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_refused_key" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">995</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the name of the transient that holds the posts refused in the last save</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_refused_key</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+        <section class="phpdocumentor-description"><p>One per post and user. Not deleted when it is shown: the block editor follows
+the redirect after saving the meta boxes and renders the whole edit screen
+unseen, before the script asks for the box.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The post that was saved.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_refused_key_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_refused_key_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Transient name.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_render_refused_translations">
+        jpkcom_simplelang_render_refused_translations()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_render_refused_translations" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1008</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Say which posts the last save refused to link, and why</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_render_refused_translations</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$linked</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post being edited.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$linked</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Linked posts.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_render_refused_translations_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_render_refused_translations_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_render_same_language">
+        jpkcom_simplelang_render_same_language()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_render_same_language" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1053</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Say which linked posts have the same language as the post itself</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_render_same_language</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$linked</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+        <section class="phpdocumentor-description"><p>This happens when the language of a post is changed to one that a linked post
+of somebody else has: that post cannot be taken out of the set, and the other
+pages keep naming it for the language.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post being edited.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$linked</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Linked posts.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_render_same_language_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_render_same_language_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_get_translation_label">
+        jpkcom_simplelang_get_translation_label()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_translation_label" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1086</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the label of a post in the translation links meta box</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_get_translation_label</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\WP_Post">WP_Post</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\WP_Post">WP_Post</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Post to name.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_get_translation_label_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_get_translation_label_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Title with the status, or a neutral label when the user may not read the post.</p>
+</section>
+
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_render_translations_meta_box">
@@ -3108,7 +4584,7 @@ where every post links to all others in the set.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">290</span>
+    <span class="phpdocumentor-element-found-in__line">1111</span>
 
     </aside>
 
@@ -3154,6 +4630,207 @@ where every post links to all others in the set.</p>
     
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_render_translation_fields">
+        jpkcom_simplelang_render_translation_fields()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_render_translation_fields" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1137</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Render the content of the translation links meta box</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_render_translation_fields</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\WP_Post">WP_Post</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+        <section class="phpdocumentor-description"><p>Separate from the box itself because the block editor never renders a meta box
+again after saving: the script fetches this part when a save has finished.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\WP_Post">WP_Post</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Current post object.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_render_translation_fields_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_render_translation_fields_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_read_translation_form">
+        jpkcom_simplelang_read_translation_form()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_read_translation_form" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1289</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Read the translation links from a submitted meta box</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_read_translation_form</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$form</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{selected: int[], removed: int[]}</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$form</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Submitted form fields.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The post being saved.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_read_translation_form_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_read_translation_form_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{selected: int[], removed: int[]}</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Selected and explicitly removed posts.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_drop_replaced_versions">
+        jpkcom_simplelang_drop_replaced_versions()
+        <a href="namespaces/default.html#function_jpkcom_simplelang_drop_replaced_versions" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1449</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Leave out versions that were replaced by another post of their language</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_simplelang_drop_replaced_versions</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$post_id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, <abbr title="\WP_Post">WP_Post</abbr>&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$versions</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, <abbr title="\WP_Post">WP_Post</abbr>&gt;</span></code>
+
+        <section class="phpdocumentor-description"><p>Applies when a replaced post is published again, see
+jpkcom_simplelang_get_replaced(): its page gets no tags, and the other pages
+name the replacement. Works on the hreflang value and on published posts only.
+A linked page that names another post for the language of this one is left out
+as well: search engines ignore a pair that is not confirmed by both sides.</p>
+<p>A page that shares its language with a post it is linked with is not affected;
+there the first version wins, as before.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$post_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The current post ID.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$versions</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, <abbr title="\WP_Post">WP_Post</abbr>&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Published versions including the current post, in link order.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_simplelang_drop_replaced_versions_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_simplelang_drop_replaced_versions_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">1.4.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, <abbr title="\WP_Post">WP_Post</abbr>&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Versions to annotate. Empty when the current post was replaced.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_jpkcom_simplelang_output_hreflang_tags">
         jpkcom_simplelang_output_hreflang_tags()
         <a href="namespaces/default.html#function_jpkcom_simplelang_output_hreflang_tags" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3162,7 +4839,7 @@ where every post links to all others in the set.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/hreflang-translations.php"><a href="files/includes-hreflang-translations.html"><abbr title="includes/hreflang-translations.php">hreflang-translations.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">488</span>
+    <span class="phpdocumentor-element-found-in__line">1507</span>
 
     </aside>
 
@@ -3225,7 +4902,7 @@ where every post links to all others in the set.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/meta-box.php"><a href="files/includes-meta-box.html"><abbr title="includes/meta-box.php">meta-box.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">56</span>
+    <span class="phpdocumentor-element-found-in__line">57</span>
 
     </aside>
 
@@ -3279,7 +4956,7 @@ where every post links to all others in the set.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/meta-box.php"><a href="files/includes-meta-box.html"><abbr title="includes/meta-box.php">meta-box.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">201</span>
+    <span class="phpdocumentor-element-found-in__line">202</span>
 
     </aside>
 
@@ -3349,7 +5026,7 @@ invented locales) and complete (every real one).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/meta-box.php"><a href="files/includes-meta-box.html"><abbr title="includes/meta-box.php">meta-box.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">282</span>
+    <span class="phpdocumentor-element-found-in__line">283</span>
 
     </aside>
 
@@ -3833,27 +5510,49 @@ invented locales) and complete (every real one).</p>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_ability_permission_list_languages">jpkcom_simplelang_ability_permission_list_languages()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_ability_required_capabilities">jpkcom_simplelang_ability_required_capabilities()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_ability_validate_input_keys">jpkcom_simplelang_ability_validate_input_keys()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_are_linked">jpkcom_simplelang_are_linked()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_drop_replaced_versions">jpkcom_simplelang_drop_replaced_versions()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_enabled_post_types_field">jpkcom_simplelang_enabled_post_types_field()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_ability_definitions">jpkcom_simplelang_get_ability_definitions()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_available_post_types">jpkcom_simplelang_get_available_post_types()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_bcp47">jpkcom_simplelang_get_bcp47()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_current_language">jpkcom_simplelang_get_current_language()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_effective_locale">jpkcom_simplelang_get_effective_locale()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_language_code">jpkcom_simplelang_get_language_code()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_language_name">jpkcom_simplelang_get_language_name()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_linked_ids">jpkcom_simplelang_get_linked_ids()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_linking_ids">jpkcom_simplelang_get_linking_ids()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_offered_ids">jpkcom_simplelang_get_offered_ids()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_offered_statuses">jpkcom_simplelang_get_offered_statuses()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_oxygen_language_options">jpkcom_simplelang_get_oxygen_language_options()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_post_language">jpkcom_simplelang_get_post_language()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_refused_key">jpkcom_simplelang_get_refused_key()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_removable">jpkcom_simplelang_get_removable()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_replaced">jpkcom_simplelang_get_replaced()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_site_default_locale">jpkcom_simplelang_get_site_default_locale()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_translation_label">jpkcom_simplelang_get_translation_label()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_translation_posts">jpkcom_simplelang_get_translation_posts()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_get_translation_set">jpkcom_simplelang_get_translation_set()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_group_ids_by_language">jpkcom_simplelang_group_ids_by_language()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_group_posts_by_language">jpkcom_simplelang_group_posts_by_language()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_holds_language">jpkcom_simplelang_holds_language()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_is_valid_locale">jpkcom_simplelang_is_valid_locale()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_locate_file">jpkcom_simplelang_locate_file()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_output_hreflang_tags">jpkcom_simplelang_output_hreflang_tags()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_oxygen_has_custom_language">jpkcom_simplelang_oxygen_has_custom_language()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_oxygen_post_language_is">jpkcom_simplelang_oxygen_post_language_is()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_oxygen_uses_default_language">jpkcom_simplelang_oxygen_uses_default_language()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_query_ids">jpkcom_simplelang_query_ids()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_read_translation_form">jpkcom_simplelang_read_translation_form()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_register_abilities">jpkcom_simplelang_register_abilities()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_register_ability_category">jpkcom_simplelang_register_ability_category()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_render_meta_box">jpkcom_simplelang_render_meta_box()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_render_refused_translations">jpkcom_simplelang_render_refused_translations()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_render_same_language">jpkcom_simplelang_render_same_language()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_render_translation_fields">jpkcom_simplelang_render_translation_fields()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_render_translation_options">jpkcom_simplelang_render_translation_options()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_render_translations_meta_box">jpkcom_simplelang_render_translations_meta_box()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_resolve_translation_set">jpkcom_simplelang_resolve_translation_set()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_sanitize_post_types">jpkcom_simplelang_sanitize_post_types()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_settings_page">jpkcom_simplelang_settings_page()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_simplelang_sync_translations">jpkcom_simplelang_sync_translations()</a></li>
