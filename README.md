@@ -3,7 +3,7 @@
 **Plugin Name:** JPKCom Simple Lang  
 **Plugin URI:** https://github.com/JPKCom/jpkcom-simple-lang  
 **Description:** Simple language selection for frontend pages.  
-**Version:** 1.3.4  
+**Version:** 1.4.0  
 **Author:** Jean Pierre Kolb <jpk@jpkc.com>  
 **Author URI:** https://www.jpkc.com/  
 **Contributors:** JPKCom  
@@ -12,7 +12,7 @@
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
 **Network:** true  
-**Stable tag:** 1.3.4  
+**Stable tag:** 1.4.0  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Text Domain:** jpkcom-simple-lang  
@@ -530,7 +530,7 @@ DELETE FROM wp_postmeta WHERE meta_key = '_jpkcom_simplelang_language';
 
 ## Changelog
 
-### 1.4.0 (unreleased)
+### 1.4.0
 * Fixed: a sticky post replaced the page in the site's default language (or added a language of its own) in the hreflang tags and `x-default` of every page with translation links. If you use sticky posts together with translation links, clear your page cache after the update
 * Fixed: linking a post to one member of an existing translation set broke that set. The whole set is now joined, with one post per language. Sets that earlier versions left incomplete are completed the next time one of their posts is saved; the `jpkcom-simple-lang/check-translation-sets` ability lists them
 * Security: saving an own post could change or delete the translation links of posts the user is not allowed to edit, for example a contributor's draft those of a published page. Links to such posts can now only be added, never removed or replaced
