@@ -2,40 +2,40 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: JPKCom Simple Lang 1.2.9\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jpkcom-simple-lang\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-11T13:43:20+02:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-22T09:59:49+00:00\n"
+"Project-Id-Version: JPKCom Simple Lang 1.3.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jpkcom-simple-lang\n"
 "X-Domain: jpkcom-simple-lang\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: jpkcom-simple-lang.php
+#: jpkcom-simple-lang.php:3
 msgid "JPKCom Simple Lang"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: jpkcom-simple-lang.php
+#: jpkcom-simple-lang.php:4
 msgid "https://github.com/JPKCom/jpkcom-simple-lang"
 msgstr ""
 
 #. Description of the plugin
-#: jpkcom-simple-lang.php
+#: jpkcom-simple-lang.php:5
 msgid "Simple language selection for frontend pages."
 msgstr ""
 
 #. Author of the plugin
-#: jpkcom-simple-lang.php
+#: jpkcom-simple-lang.php:7
 msgid "Jean Pierre Kolb <jpk@jpkc.com>"
 msgstr ""
 
 #. Author URI of the plugin
-#: jpkcom-simple-lang.php
+#: jpkcom-simple-lang.php:8
 msgid "https://www.jpkc.com/"
 msgstr ""
 
@@ -44,173 +44,173 @@ msgid "The language data on this site could not be read. This is a condition on 
 msgstr ""
 
 #. translators: 1: comma-separated rejected keys, 2: comma-separated accepted keys.
-#: includes/abilities.php:386
+#: includes/abilities.php:443
 #, php-format
 msgid "Unknown input key: %1$s. This ability accepts: %2$s. A key it does not declare is never read, so the request would be answered as though that key had not been sent."
 msgstr ""
 
-#: includes/abilities.php:388
+#: includes/abilities.php:445
 msgid "no input at all"
 msgstr ""
 
-#: includes/abilities.php:471
+#: includes/abilities.php:528
 msgid "This ability takes no parameters. Call it with no input at all."
 msgstr ""
 
-#: includes/abilities.php:820
+#: includes/abilities.php:877
 msgid "The input has to be an object, for example {\"per_page\": 50}. Both parameters are optional; calling this ability with no input at all returns the first page."
 msgstr ""
 
-#: includes/abilities.php:1001
+#: includes/abilities.php:1058
 msgid "WordPress locale, for example de_DE or de_DE_formal. Empty means the post carries no language of its own."
 msgstr ""
 
-#: includes/abilities.php:1002
+#: includes/abilities.php:1059
 msgid "The BCP 47 tag this locale produces in markup. de_DE and de_DE_formal both produce de-DE, which is why two such versions collide in one hreflang set."
 msgstr ""
 
-#: includes/abilities.php:1003
+#: includes/abilities.php:1060
 msgid "Native language name, where WordPress knows one."
 msgstr ""
 
-#: includes/abilities.php:1004
+#: includes/abilities.php:1061
 msgid "Whether the language pack is installed. When it is not, the front end deliberately does not switch: the page keeps the site language while its meta still claims another one."
 msgstr ""
 
-#: includes/abilities.php:1011
+#: includes/abilities.php:1068
 msgid "List the languages this site uses"
 msgstr ""
 
-#: includes/abilities.php:1012
+#: includes/abilities.php:1069
 msgid "Returns which post types have language selection enabled, the site default language, the installed language packs, and which locales published posts actually carry, with counts. Call this before jpkcom-simple-lang/check-translation-sets so locales and their BCP 47 tags never have to be guessed."
 msgstr ""
 
-#: includes/abilities.php:1032
+#: includes/abilities.php:1089
 msgid "Post types with language selection enabled. Everything else this plugin does is scoped to these."
 msgstr ""
 
-#: includes/abilities.php:1033
+#: includes/abilities.php:1090
 msgid "The site default language, read from WPLANG rather than from get_locale(), so a temporary locale switch cannot distort it."
 msgstr ""
 
-#: includes/abilities.php:1034
+#: includes/abilities.php:1091
 msgid "Language packs installed on this site. en_US is always available and is not listed here."
 msgstr ""
 
-#: includes/abilities.php:1037
+#: includes/abilities.php:1094
 msgid "Locales that published posts carry, most used first. A locale with installed=false is the case worth acting on: those posts claim a language the front end cannot actually serve."
 msgstr ""
 
-#: includes/abilities.php:1041
+#: includes/abilities.php:1098
 msgid "Published posts carrying this locale."
 msgstr ""
 
-#: includes/abilities.php:1045
+#: includes/abilities.php:1102
 msgid "Published posts in the enabled post types altogether."
 msgstr ""
 
-#: includes/abilities.php:1046
+#: includes/abilities.php:1103
 msgid "Published posts with no language of their own. This is not a gap: they are served in the site default language, and hreflang reads them as that language too."
 msgstr ""
 
-#: includes/abilities.php:1047
-#: includes/abilities.php:1093
+#: includes/abilities.php:1104
+#: includes/abilities.php:1150
 msgid "Locale this answer was read in."
 msgstr ""
 
-#: includes/abilities.php:1057
+#: includes/abilities.php:1114
 msgid "Check the translation sets for incomplete hreflang"
 msgstr ""
 
-#: includes/abilities.php:1058
+#: includes/abilities.php:1115
 msgid "Returns the translation sets whose hreflang annotation comes out incomplete, and why. The emitter keeps one entry per BCP 47 tag, so two versions resolving to the same tag - two de_DE pages, or de_DE together with de_DE_formal - produce a single entry and the other URL is annotated nowhere. That is deliberate, because a contradictory pair would be worse, but nothing in the admin says a page was dropped. This ability is what makes it visible. Also reports sets with no x-default, links to unpublished or deleted posts, one-way links, and members whose language pack is missing."
 msgstr ""
 
-#: includes/abilities.php:1068
+#: includes/abilities.php:1125
 msgid "Page number, starting at 1."
 msgstr ""
 
-#: includes/abilities.php:1074
+#: includes/abilities.php:1131
 msgid "Sets per page."
 msgstr ""
 
-#: includes/abilities.php:1085
+#: includes/abilities.php:1142
 msgid "The site default language. A set with no version in this language gets no x-default."
 msgstr ""
 
-#: includes/abilities.php:1086
+#: includes/abilities.php:1143
 msgid "How many translation sets exist altogether, so \"total\" can be read as a proportion."
 msgstr ""
 
-#: includes/abilities.php:1087
+#: includes/abilities.php:1144
 msgid "How many of those sets have at least one finding."
 msgstr ""
 
-#: includes/abilities.php:1088
+#: includes/abilities.php:1145
 msgid "The page that was returned."
 msgstr ""
 
-#: includes/abilities.php:1089
+#: includes/abilities.php:1146
 msgid "The page size that was applied after clamping."
 msgstr ""
 
-#: includes/abilities.php:1090
+#: includes/abilities.php:1147
 msgid "Number of pages available."
 msgstr ""
 
-#: includes/abilities.php:1091
+#: includes/abilities.php:1148
 msgid "True when this site has more linked posts than one call examines, so the answer describes only the part that was read. Reported rather than applied quietly, because an answer that stopped early while looking complete is the worse failure."
 msgstr ""
 
-#: includes/abilities.php:1092
+#: includes/abilities.php:1149
 msgid "How many linked posts one call examines."
 msgstr ""
 
-#: includes/abilities.php:1096
+#: includes/abilities.php:1153
 msgid "The sets with findings, on the requested page."
 msgstr ""
 
-#: includes/abilities.php:1100
+#: includes/abilities.php:1157
 msgid "Every post ID in this set, including ones that do not appear in the output."
 msgstr ""
 
-#: includes/abilities.php:1101
+#: includes/abilities.php:1158
 msgid "How many hreflang entries this set actually produces. Compare with the number of published members: a smaller number means versions were dropped."
 msgstr ""
 
-#: includes/abilities.php:1104
+#: includes/abilities.php:1161
 msgid "The published members and the tag each resolves to."
 msgstr ""
 
-#: includes/abilities.php:1108
+#: includes/abilities.php:1165
 msgid "Post ID."
 msgstr ""
 
-#: includes/abilities.php:1109
+#: includes/abilities.php:1166
 msgid "Post title."
 msgstr ""
 
-#: includes/abilities.php:1110
+#: includes/abilities.php:1167
 msgid "Locale stored on the post, empty when it carries none."
 msgstr ""
 
-#: includes/abilities.php:1111
+#: includes/abilities.php:1168
 msgid "True when the post carries no language of its own and is therefore read as the site default - which is how a version with no language collides with an explicit one in that language."
 msgstr ""
 
-#: includes/abilities.php:1112
+#: includes/abilities.php:1169
 msgid "The tag this version resolves to."
 msgstr ""
 
-#: includes/abilities.php:1118
+#: includes/abilities.php:1175
 msgid "What is wrong with this set. An \"unpublished_member\" entry alone does not put a set in this report - a draft translation is ordinary work in progress, and flagging every one of them would make the report unreadable; it is listed when the set qualifies on something else, because it explains a tag count below the member count. \"tag_collision\" lists the tag and the post IDs sharing it, with emitted=1 because only one of them is annotated; which one survives depends on the order the posts come back in, so no winner is named. \"no_x_default\" means no member carries the site default language. \"unpublished_member\" and \"dangling_member\" list linked posts that never appear because they are not published or no longer exist. \"one_way_link\" lists members that do not link back, which the editor sync would normally prevent. \"language_pack_missing\" lists members whose locale is no longer installed."
 msgstr ""
 
-#: includes/abilities.php:1165
+#: includes/abilities.php:1222
 msgid "JPKCom Content"
 msgstr ""
 
-#: includes/abilities.php:1166
+#: includes/abilities.php:1223
 msgid "Read-only access to content managed by the JPKCom content plugins."
 msgstr ""
 
@@ -231,145 +231,179 @@ msgid "Select which post types should have the frontend language selection dropd
 msgstr ""
 
 #: includes/admin-settings.php:71
-#: includes/admin-settings.php:131
+#: includes/admin-settings.php:147
 msgid "Enable Language Selection"
 msgstr ""
 
-#: includes/admin-settings.php:126
+#: includes/admin-settings.php:142
 msgid "No public post types found."
 msgstr ""
 
-#: includes/admin-settings.php:153
+#: includes/admin-settings.php:169
 msgid "Posts and Pages are enabled by default. Unchecking a post type will hide the language selector on its edit screen and disable language override in the frontend."
 msgstr ""
 
-#: includes/admin-settings.php:174
+#: includes/admin-settings.php:190
 msgid "Settings saved successfully."
 msgstr ""
 
-#: includes/admin-settings.php:189
+#: includes/admin-settings.php:205
 msgid "Save Settings"
 msgstr ""
 
-#: includes/admin-settings.php:194
+#: includes/admin-settings.php:210
 msgid "How to Add More Languages"
 msgstr ""
 
-#: includes/admin-settings.php:195
+#: includes/admin-settings.php:211
 msgid "The language dropdown in the post editor only shows languages that are already installed on your WordPress site. To add more languages:"
 msgstr ""
 
-#: includes/admin-settings.php:197
+#: includes/admin-settings.php:213
 msgid "Go to Settings → General in your WordPress admin"
 msgstr ""
 
-#: includes/admin-settings.php:198
+#: includes/admin-settings.php:214
 msgid "Find the \"Site Language\" dropdown"
 msgstr ""
 
-#: includes/admin-settings.php:199
+#: includes/admin-settings.php:215
 msgid "Select the language you want to add (e.g., French, Spanish, Italian)"
 msgstr ""
 
-#: includes/admin-settings.php:200
+#: includes/admin-settings.php:216
 msgid "Click \"Save Changes\" - WordPress will automatically download the language pack"
 msgstr ""
 
-#: includes/admin-settings.php:201
+#: includes/admin-settings.php:217
 msgid "Optional: Change the site language back to your preferred default language"
 msgstr ""
 
-#: includes/admin-settings.php:202
+#: includes/admin-settings.php:218
 msgid "The new language will now appear in the post editor dropdown!"
 msgstr ""
 
-#: includes/admin-settings.php:205
+#: includes/admin-settings.php:221
 msgid "Quick Access:"
 msgstr ""
 
-#: includes/admin-settings.php:207
+#: includes/admin-settings.php:223
 msgid "Go to General Settings"
 msgstr ""
 
 #. translators: %s: URL to WordPress translations page
-#: includes/admin-settings.php:214
+#: includes/admin-settings.php:230
 #, php-format
 msgid "WordPress supports over 200 languages. View the full list at %s"
 msgstr ""
 
-#: includes/class-plugin-updater.php:475
+#: includes/class-plugin-updater.php:744
+#: includes/class-plugin-updater.php:1114
+#: includes/class-plugin-updater.php:1149
 msgid "Security verification failed: the update manifest could not be loaded, so the package cannot be verified."
 msgstr ""
 
-#: includes/class-plugin-updater.php:482
+#: includes/class-plugin-updater.php:1121
 msgid "Security verification failed: the update manifest contains no SHA-256 checksum, so the package cannot be verified."
 msgstr ""
 
-#: includes/class-plugin-updater.php:492
+#. translators: %s: Error message from the failed download
+#: includes/class-plugin-updater.php:1161
 #, php-format
 msgid "Download failed: %s"
 msgstr ""
 
 #. translators: 1: expected SHA-256 hash, 2: calculated SHA-256 hash
-#: includes/class-plugin-updater.php:508
+#: includes/class-plugin-updater.php:1226
 #, php-format
 msgid "Security verification failed: Plugin checksum mismatch. Expected: %1$s, Got: %2$s"
 msgstr ""
 
 #: includes/hreflang-translations.php:61
-#: includes/meta-box.php:68
+#: includes/meta-box.php:69
 msgid "Default (Site Language)"
 msgstr ""
 
-#: includes/hreflang-translations.php:270
+#: includes/hreflang-translations.php:603
 msgid "Translation Links"
 msgstr ""
 
-#: includes/hreflang-translations.php:313
+#. translators: %d: post ID.
+#: includes/hreflang-translations.php:716
+#, php-format
+msgid "Post %d, not visible to you"
+msgstr ""
+
+#: includes/hreflang-translations.php:798
 msgid "No other posts available for translation linking."
 msgstr ""
 
-#: includes/hreflang-translations.php:320
+#: includes/hreflang-translations.php:805
 msgid "Select translations:"
 msgstr ""
 
-#: includes/hreflang-translations.php:350
+#: includes/hreflang-translations.php:810
+#: includes/hreflang-translations.php:811
+msgid "Search posts by title"
+msgstr ""
+
+#: includes/hreflang-translations.php:813
+msgid "The list shows the newest posts. Use the search to find others."
+msgstr ""
+
+#: includes/hreflang-translations.php:813
+msgid "No posts found."
+msgstr ""
+
+#: includes/hreflang-translations.php:813
+msgid "The search failed. Please reload the page and try again."
+msgstr ""
+
+#: includes/hreflang-translations.php:833
 msgid "Hold Ctrl (Cmd on Mac) to select multiple translations. Posts are grouped by language. Only published translations will appear in hreflang tags."
 msgstr ""
 
+#: includes/hreflang-translations.php:840
+msgid "Linked posts form a set with one post per language. Selecting a post adds its whole set, unless a language is taken; then only the selected post is added."
+msgstr ""
+
+#: includes/hreflang-translations.php:844
+msgid "Greyed out links can only be removed by someone who may edit all linked posts."
+msgstr ""
+
 #. translators: %d: number of linked translations.
-#: includes/hreflang-translations.php:364
+#: includes/hreflang-translations.php:855
 #, php-format
 msgid "%d translation linked"
 msgid_plural "%d translations linked"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/meta-box.php:36
+#: includes/meta-box.php:37
 msgid "Frontend Language Select"
 msgstr ""
 
 #. translators: %s: locale code, e.g. fr_FR.
-#: includes/meta-box.php:101
+#: includes/meta-box.php:102
 #, php-format
 msgid "%s — language pack not installed"
 msgstr ""
 
-#: includes/meta-box.php:109
+#: includes/meta-box.php:110
 msgid "Select the language for this page:"
 msgstr ""
 
-#: includes/meta-box.php:127
+#: includes/meta-box.php:128
 msgid "This will override the site language for this specific page in the frontend. Leave as \"Default\" to use the site-wide language setting."
 msgstr ""
 
 #. translators: %s: locale code wrapped in a <code> tag, e.g. fr_FR.
-#: includes/meta-box.php:254
+#: includes/meta-box.php:255
 #, php-format
 msgid "This content is set to the language %s, but that language pack is not installed. WordPress cannot switch to it, so the page is delivered in the site language and no hreflang is claimed for it."
 msgstr ""
 
-#: includes/meta-box.php:262
+#: includes/meta-box.php:263
 msgid "Install the language under Settings → General."
 msgstr ""
 
