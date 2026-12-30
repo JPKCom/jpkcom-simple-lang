@@ -1,98 +1,17 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>JPKCom Plugin Docs</title>
-  <style>
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      {   }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
-    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
-    code span.at { color: #7d9029; } /* Attribute */
-    code span.bn { color: #40a070; } /* BaseN */
-    code span.bu { color: #008000; } /* BuiltIn */
-    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #4070a0; } /* Char */
-    code span.cn { color: #880000; } /* Constant */
-    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
-    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
-    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
-    code span.dt { color: #902000; } /* DataType */
-    code span.dv { color: #40a070; } /* DecVal */
-    code span.er { color: #ff0000; font-weight: bold; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #40a070; } /* Float */
-    code span.fu { color: #06287e; } /* Function */
-    code span.im { color: #008000; font-weight: bold; } /* Import */
-    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
-    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
-    code span.op { color: #666666; } /* Operator */
-    code span.ot { color: #007020; } /* Other */
-    code span.pp { color: #bc7a00; } /* Preprocessor */
-    code span.sc { color: #4070a0; } /* SpecialChar */
-    code span.ss { color: #bb6688; } /* SpecialString */
-    code span.st { color: #4070a0; } /* String */
-    code span.va { color: #19177c; } /* Variable */
-    code span.vs { color: #4070a0; } /* VerbatimString */
-    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-  </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simpledotcss/2.3.7/simple.min.css" />
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>JPKCom Simple Lang</title>
+	<link rel="stylesheet" href="https://jpkcom.github.io/jpkcss/v1/jpkcss-brand.min.css">
 </head>
 <body>
-<header id="title-block-header">
-<h1 class="title">Plugin Documentation</h1>
+<a href="#_main">Skip to content</a>
+<header>
+<p><strong>Plugin Documentation</strong></p>
 </header>
+<main id="_main" tabindex="-1">
 <h1 id="jpkcom-simple-lang">JPKCom Simple Lang</h1>
 <p><strong>Plugin Name:</strong> JPKCom Simple Lang<br />
 <strong>Plugin URI:</strong>
@@ -120,6 +39,14 @@ https://www.gnu.org/licenses/gpl-2.0.html<br />
 https://github.com/JPKCom/jpkcom-simple-lang</p>
 <p>A plugin to provide per-post language selection that overrides the
 site-wide language setting in the frontend.</p>
+<nav aria-label="Contents">
+<ul>
+<li><a href="#description">Description</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#changelog">Changelog</a></li>
+</ul>
+</nav>
 <h2 id="description">Description</h2>
 <p><strong>JPKCom Simple Lang</strong> is a lightweight solution for
 displaying individual pages or posts in different languages than your
@@ -284,22 +211,33 @@ hreflang tags.</li>
 newest posts and has a search field for the others.</li>
 </ul>
 <h4 id="example-scenario">Example Scenario</h4>
-<p>You have three versions of the same page: - <strong>Post 1</strong>:
-German version (de_DE) - <strong>Post 2</strong>: English version
-(en_US) - <strong>Post 3</strong>: French version (fr_FR)</p>
-<p><strong>Steps:</strong> 1. Edit Post 1 (German) 2. In “Translation
-Links” select Post 2 and Post 3 3. Save Post 1</p>
-<p><strong>Result:</strong> - Post 1 now links to Posts 2 &amp; 3 - Post
-2 automatically links to Posts 1 &amp; 3 - Post 3 automatically links to
-Posts 1 &amp; 2 - All three posts display proper hreflang tags</p>
+<p>You have three versions of the same page:</p>
+<ul>
+<li><strong>Post 1</strong>: German version (de_DE)</li>
+<li><strong>Post 2</strong>: English version (en_US)</li>
+<li><strong>Post 3</strong>: French version (fr_FR)</li>
+</ul>
+<p><strong>Steps:</strong></p>
+<ol type="1">
+<li>Edit Post 1 (German)</li>
+<li>In “Translation Links” select Post 2 and Post 3</li>
+<li>Save Post 1</li>
+</ol>
+<p><strong>Result:</strong></p>
+<ul>
+<li>Post 1 now links to Posts 2 &amp; 3</li>
+<li>Post 2 automatically links to Posts 1 &amp; 3</li>
+<li>Post 3 automatically links to Posts 1 &amp; 2</li>
+<li>All three posts display proper hreflang tags</li>
+</ul>
 <p><strong>Generated HTML on each page</strong> (site default language
 <code>de_DE</code>):</p>
-<div class="sourceCode" id="cb1"><pre
+<div class="sourceCode" id="cb1"><pre tabindex="0"
 class="sourceCode html"><code class="sourceCode html"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Hreflang tags by JPKCom Simple Lang --&gt;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;alternate&quot;</span><span class="ot"> hreflang</span><span class="op">=</span><span class="st">&quot;de-DE&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;https://example.com/german-page/&quot;</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;alternate&quot;</span><span class="ot"> hreflang</span><span class="op">=</span><span class="st">&quot;en-US&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;https://example.com/english-page/&quot;</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;alternate&quot;</span><span class="ot"> hreflang</span><span class="op">=</span><span class="st">&quot;fr-FR&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;https://example.com/french-page/&quot;</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;alternate&quot;</span><span class="ot"> hreflang</span><span class="op">=</span><span class="st">&quot;x-default&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;https://example.com/german-page/&quot;</span><span class="ot"> </span><span class="dt">/&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;alternate&quot;</span> <span class="er">hreflang</span><span class="ot">=</span><span class="st">&quot;de-DE&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;https://example.com/german-page/&quot;</span> <span class="dt">/&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;alternate&quot;</span> <span class="er">hreflang</span><span class="ot">=</span><span class="st">&quot;en-US&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;https://example.com/english-page/&quot;</span> <span class="dt">/&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;alternate&quot;</span> <span class="er">hreflang</span><span class="ot">=</span><span class="st">&quot;fr-FR&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;https://example.com/french-page/&quot;</span> <span class="dt">/&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span> <span class="er">rel</span><span class="ot">=</span><span class="st">&quot;alternate&quot;</span> <span class="er">hreflang</span><span class="ot">=</span><span class="st">&quot;x-default&quot;</span> <span class="er">href</span><span class="ot">=</span><span class="st">&quot;https://example.com/german-page/&quot;</span> <span class="dt">/&gt;</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- End hreflang tags --&gt;</span></span></code></pre></div>
 <h4 id="tag-format">Tag format</h4>
 <p>Tags are proper BCP 47 and carry the region: <code>de-DE</code>,
@@ -342,7 +280,7 @@ links automatically updates all related pages</li>
 <h3 id="helper-functions">Helper Functions</h3>
 <h4 id="get-the-language-set-for-a-post">Get the language set for a
 post:</h4>
-<div class="sourceCode" id="cb2"><pre
+<div class="sourceCode" id="cb2"><pre tabindex="0"
 class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Get language for a specific post</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">$language</span> <span class="op">=</span> jpkcom_simplelang_get_post_language( <span class="va">$post_id</span> )<span class="ot">;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Returns: &#39;de_DE&#39;, &#39;fr_FR&#39;, etc. or null if using default</span></span>
@@ -351,13 +289,13 @@ class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#c
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="va">$language</span> <span class="op">=</span> jpkcom_simplelang_get_post_language()<span class="ot">;</span></span></code></pre></div>
 <h4 id="get-the-currently-active-frontend-language">Get the currently
 active frontend language:</h4>
-<div class="sourceCode" id="cb3"><pre
+<div class="sourceCode" id="cb3"><pre tabindex="0"
 class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Get the active language in frontend (after locale switch)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="va">$current_lang</span> <span class="op">=</span> jpkcom_simplelang_get_current_language()<span class="ot">;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Returns: &#39;de_DE&#39;, &#39;fr_FR&#39;, etc. or null if using site default</span></span></code></pre></div>
 <h4 id="convert-a-locale-to-a-bcp-47-tag">Convert a locale to a BCP 47
 tag:</h4>
-<div class="sourceCode" id="cb4"><pre
+<div class="sourceCode" id="cb4"><pre tabindex="0"
 class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Convert locale (de_DE) to a BCP 47 tag (de-DE) for lang / hreflang</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">$tag</span> <span class="op">=</span> jpkcom_simplelang_get_bcp47( <span class="st">&#39;de_DE&#39;</span> )<span class="ot">;</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Returns: &#39;de-DE&#39;</span></span>
@@ -370,7 +308,7 @@ attribute and the hreflang tags since 1.2.9. Prefer it for any language
 markup.</p>
 <h4 id="convert-locale-to-a-bare-language-code">Convert locale to a bare
 language code:</h4>
-<div class="sourceCode" id="cb5"><pre
+<div class="sourceCode" id="cb5"><pre tabindex="0"
 class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Convert locale (de_DE) to the language subtag (de)</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">$lang_code</span> <span class="op">=</span> jpkcom_simplelang_get_language_code( <span class="st">&#39;de_DE&#39;</span> )<span class="ot">;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Returns: &#39;de&#39;</span></span></code></pre></div>
@@ -404,7 +342,7 @@ custom language is selected.</p>
 default language pages.</p>
 <h3 id="filters">Filters</h3>
 <h4 id="modify-file-search-paths">Modify file search paths</h4>
-<div class="sourceCode" id="cb6"><pre
+<div class="sourceCode" id="cb6"><pre tabindex="0"
 class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Filter the file search paths for template overrides</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
@@ -419,7 +357,7 @@ class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#c
 <h4
 id="change-when-the-translation-links-meta-box-switches-to-a-search-field">Change
 when the “Translation Links” meta box switches to a search field</h4>
-<div class="sourceCode" id="cb7"><pre
+<div class="sourceCode" id="cb7"><pre tabindex="0"
 class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * Number of posts the meta box lists at once (default: 1000). Above it, the box</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"> * lists the newest posts and offers a search by title.</span></span>
@@ -440,12 +378,18 @@ translations of your content, manage language switchers, or handle
 complex translation workflows. It simply allows you to tell WordPress
 “display this specific post in German” without creating a duplicate post
 or managing translation relationships.</p>
-<p><strong>Use Simple Lang when:</strong> - You need occasional pages in
-different languages - Your site is primarily one language - You want
-minimal overhead and complexity</p>
-<p><strong>Use WPML/Polylang when:</strong> - You need full site
-translations - You want translation management workflows - You need
-language switchers and translation relationships</p>
+<p><strong>Use Simple Lang when:</strong></p>
+<ul>
+<li>You need occasional pages in different languages</li>
+<li>Your site is primarily one language</li>
+<li>You want minimal overhead and complexity</li>
+</ul>
+<p><strong>Use WPML/Polylang when:</strong></p>
+<ul>
+<li>You need full site translations</li>
+<li>You want translation management workflows</li>
+<li>You need language switchers and translation relationships</li>
+</ul>
 <h3 id="which-languages-are-available">Which languages are
 available?</h3>
 <p>Simple Lang uses WordPress’s built-in language system. Any language
@@ -472,11 +416,21 @@ content?</h3>
 (WordPress core strings, theme strings, plugin strings). Your post
 content remains exactly as you write it. You’re responsible for writing
 the content in the target language.</p>
-<p><strong>What gets translated:</strong> - WordPress admin bar links
-(if visible) - Post date formats - Comment form labels - Theme
-navigation elements - Plugin interface elements</p>
-<p><strong>What doesn’t get translated:</strong> - Your post title -
-Your post content - Your custom fields - Media captions</p>
+<p><strong>What gets translated:</strong></p>
+<ul>
+<li>WordPress admin bar links (if visible)</li>
+<li>Post date formats</li>
+<li>Comment form labels</li>
+<li>Theme navigation elements</li>
+<li>Plugin interface elements</li>
+</ul>
+<p><strong>What doesn’t get translated:</strong></p>
+<ul>
+<li>Your post title</li>
+<li>Your post content</li>
+<li>Your custom fields</li>
+<li>Media captions</li>
+</ul>
 <h3 id="can-i-use-this-with-page-builders-like-elementor-or-oxygen">Can
 I use this with page builders like Elementor or Oxygen?</h3>
 <p>Yes! Simple Lang works with any page builder. The locale change
@@ -498,19 +452,31 @@ together using the “Translation Links” meta box. The plugin outputs
 proper <code>&lt;link rel="alternate" hreflang="XX"&gt;</code> tags in
 the HTML <code>&lt;head&gt;</code> section for all linked
 translations.</p>
-<p><strong>What’s included:</strong> - Automatic hreflang tag generation
-- Proper BCP 47 tags with the region (<code>de-DE</code>,
-<code>de-AT</code>, <code>pt-BR</code>), since 1.2.9 - An
-<code>x-default</code> pointing at the version in the site’s default
-language, since 1.2.9 - Self-referencing hreflang tags (SEO best
-practice) - Bidirectional translation linking - Only published posts
-appear in hreflang tags - Tags sorted for consistency</p>
-<p><strong>SEO Plugin Compatibility:</strong> - Works alongside Yoast
-SEO, Rank Math, and other SEO plugins - SEO plugins automatically output
-correct <code>og:locale</code> meta tags - Hreflang tags appear early in
-<code>&lt;head&gt;</code> (before most SEO plugins)</p>
-<p><strong>What’s NOT included:</strong> - Automatic translation
-suggestions - Language switcher widgets</p>
+<p><strong>What’s included:</strong></p>
+<ul>
+<li>Automatic hreflang tag generation</li>
+<li>Proper BCP 47 tags with the region (<code>de-DE</code>,
+<code>de-AT</code>, <code>pt-BR</code>), since 1.2.9</li>
+<li>An <code>x-default</code> pointing at the version in the site’s
+default language, since 1.2.9</li>
+<li>Self-referencing hreflang tags (SEO best practice)</li>
+<li>Bidirectional translation linking</li>
+<li>Only published posts appear in hreflang tags</li>
+<li>Tags sorted for consistency</li>
+</ul>
+<p><strong>SEO Plugin Compatibility:</strong></p>
+<ul>
+<li>Works alongside Yoast SEO, Rank Math, and other SEO plugins</li>
+<li>SEO plugins automatically output correct <code>og:locale</code> meta
+tags</li>
+<li>Hreflang tags appear early in <code>&lt;head&gt;</code> (before most
+SEO plugins)</li>
+</ul>
+<p><strong>What’s NOT included:</strong></p>
+<ul>
+<li>Automatic translation suggestions</li>
+<li>Language switcher widgets</li>
+</ul>
 <h3 id="can-i-restrict-which-post-types-have-language-selection">Can I
 restrict which post types have language selection?</h3>
 <p>Yes! Go to <strong>Settings → Simple Lang</strong> and check/uncheck
@@ -522,24 +488,36 @@ boxes on their edit screen.</p>
 install additional WordPress languages?</h3>
 <p><strong>Important:</strong> The language dropdown only shows
 installed languages. Here’s how to add more:</p>
-<p><strong>Quick Method:</strong> 1. Go to <strong>Settings →
-General</strong> in WordPress admin 2. Find the <strong>Site
-Language</strong> dropdown 3. Select the language you want to install
-(e.g., “Deutsch”, “Français”) 4. Click <strong>Save Changes</strong> 5.
-WordPress automatically downloads the language pack (5-10 seconds) 6.
-Optional: Change back to your default language if needed 7. The new
-language now appears in Simple Lang’s dropdown!</p>
-<p><strong>Why only installed languages?</strong> - Language packs
-contain WordPress translations (buttons, menus, date formats, etc.) -
-Without the pack, switching language would only change the HTML
-<code>lang</code> attribute - Content would remain untranslated,
-creating a poor user experience - This approach ensures every selectable
-language actually works</p>
-<p><strong>Need help?</strong> - Go to <strong>Settings → Simple
-Lang</strong> for a detailed step-by-step guide - Click the “Go to
-General Settings” button for quick access - View all 200+ available
-languages at <a
-href="https://translate.wordpress.org/">translate.wordpress.org</a></p>
+<p><strong>Quick Method:</strong></p>
+<ol type="1">
+<li>Go to <strong>Settings → General</strong> in WordPress admin</li>
+<li>Find the <strong>Site Language</strong> dropdown</li>
+<li>Select the language you want to install (e.g., “Deutsch”,
+“Français”)</li>
+<li>Click <strong>Save Changes</strong></li>
+<li>WordPress automatically downloads the language pack (5-10
+seconds)</li>
+<li>Optional: Change back to your default language if needed</li>
+<li>The new language now appears in Simple Lang’s dropdown!</li>
+</ol>
+<p><strong>Why only installed languages?</strong></p>
+<ul>
+<li>Language packs contain WordPress translations (buttons, menus, date
+formats, etc.)</li>
+<li>Without the pack, switching language would only change the HTML
+<code>lang</code> attribute</li>
+<li>Content would remain untranslated, creating a poor user
+experience</li>
+<li>This approach ensures every selectable language actually works</li>
+</ul>
+<p><strong>Need help?</strong></p>
+<ul>
+<li>Go to <strong>Settings → Simple Lang</strong> for a detailed
+step-by-step guide</li>
+<li>Click the “Go to General Settings” button for quick access</li>
+<li>View all 200+ available languages at <a
+href="https://translate.wordpress.org/">translate.wordpress.org</a></li>
+</ul>
 <p><strong>Pro Tip:</strong> You can install multiple languages without
 changing your site’s default language. Just install each language and
 switch back to your preferred default afterward. All installed languages
@@ -550,9 +528,13 @@ WordPress Multisite?</h3>
 installations. Each site in the network can have language selection
 enabled independently.</p>
 <h3 id="will-this-slow-down-my-site">Will this slow down my site?</h3>
-<p>No. Simple Lang adds minimal overhead: - One meta query per post to
-check for custom language - Locale switching happens once per request -
-No additional database tables - No frontend JavaScript or CSS</p>
+<p>No. Simple Lang adds minimal overhead:</p>
+<ul>
+<li>One meta query per post to check for custom language</li>
+<li>Locale switching happens once per request</li>
+<li>No additional database tables</li>
+<li>No frontend JavaScript or CSS</li>
+</ul>
 <p>The plugin uses WordPress’s native locale switching functions which
 are highly optimized.</p>
 <h3 id="can-i-customize-the-plugin-files">Can I customize the plugin
@@ -625,7 +607,7 @@ Releases</a></li>
 </ol>
 <h3 id="method-3-github-installation-developers">Method 3: GitHub
 Installation (Developers)</h3>
-<div class="sourceCode" id="cb8"><pre
+<div class="sourceCode" id="cb8"><pre tabindex="0"
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/wordpress/wp-content/plugins/</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/JPKCom/jpkcom-simple-lang.git</span></code></pre></div>
 <p>Then activate via WordPress admin.</p>
@@ -720,7 +702,7 @@ version is released:</p>
 </ol>
 <p><strong>Note:</strong> Language selection meta data will remain in
 the database. If you want to remove this data, run:</p>
-<div class="sourceCode" id="cb9"><pre
+<div class="sourceCode" id="cb9"><pre tabindex="0"
 class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> wp_postmeta <span class="kw">WHERE</span> meta_key <span class="op">=</span> <span class="st">&#39;_jpkcom_simplelang_language&#39;</span>;</span></code></pre></div>
 <h2 id="changelog">Changelog</h2>
 <h3 id="section">1.4.0</h3>
@@ -1160,5 +1142,6 @@ compatibility)</li>
 <li>German translations included</li>
 <li>Full documentation and API docs</li>
 </ul>
+</main>
 </body>
 </html>
